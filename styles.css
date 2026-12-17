@@ -179,7 +179,7 @@ img { max-width: 100%; height: auto; }
   box-shadow: 0 -6px 0 var(--navy), 0 6px 0 var(--navy);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute;
@@ -765,6 +765,8 @@ table.data td.dim { color: var(--muted); }
   .card, .panel-body { padding: 18px; }
   .panel-head { padding: 15px 18px; }
   .page-head { padding: 26px 0 24px; }
+  .brand { font-size: 1rem; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
   .brand small { display: none; }
   table.data { font-size: 0.84rem; }
   table.data th, table.data td { padding: 8px 9px; }
