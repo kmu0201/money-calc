@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산집 — 2026 생활·금융 계산기 6종 (대출·전월세·퇴직금·실업급여·연봉·예적금)</title>
+<meta name="description" content="대출 이자, 전월세 전환율, 퇴직금, 실업급여, 연봉 실수령액, 예적금 복리까지. 2026년 요율과 법령 기준을 반영한 무료 계산기 6종을 한곳에서. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="대출이자계산기, 전월세전환율, 퇴직금계산기, 실업급여계산기, 연봉실수령액, 적금이자계산기">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://kmu0201.github.io/money-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산집">
+<meta property="og:title" content="계산집 — 2026 생활·금융 계산기 6종">
+<meta property="og:description" content="대출·전월세·퇴직금·실업급여·연봉·예적금을 2026년 기준으로 3초 만에 계산하세요.">
+<meta property="og:url" content="https://kmu0201.github.io/money-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kmu0201.github.io/money-calc/#website",
+      "url": "https://kmu0201.github.io/money-calc/",
+      "name": "계산집",
+      "description": "2026년 기준 생활·금융 계산기 6종 모음",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kmu0201.github.io/money-calc/#organization",
+      "name": "계산집",
+      "url": "https://kmu0201.github.io/money-calc/",
+      "logo": "https://kmu0201.github.io/money-calc/favicon.svg"
+    },
+    {
+      "@type": "ItemList",
+      "name": "생활·금융 계산기",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "대출 이자 계산기", "url": "https://kmu0201.github.io/money-calc/loan.html" },
+        { "@type": "ListItem", "position": 2, "name": "전월세 전환율 계산기", "url": "https://kmu0201.github.io/money-calc/jeonse.html" },
+        { "@type": "ListItem", "position": 3, "name": "퇴직금 계산기", "url": "https://kmu0201.github.io/money-calc/severance.html" },
+        { "@type": "ListItem", "position": 4, "name": "실업급여 계산기", "url": "https://kmu0201.github.io/money-calc/unemployment.html" },
+        { "@type": "ListItem", "position": 5, "name": "연봉 실수령액 계산기", "url": "https://kmu0201.github.io/money-calc/salary.html" },
+        { "@type": "ListItem", "position": 6, "name": "예적금 복리 계산기", "url": "https://kmu0201.github.io/money-calc/compound.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">계산집<small>생활·금융 계산기</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="./loan.html">대출 이자</a>
+      <a href="./jeonse.html">전월세</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./compound.html">예적금</a>
+      <a href="./about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">2026년 요율 · 법령 기준 반영</span>
+      <h1>돈 계산, 3초면 끝</h1>
+      <p class="lead">대출 이자부터 퇴직금·실업급여, 연봉 실수령액, 예적금 이자까지.<br>2026년 제도로 계산하고 계산 원리와 근거를 함께 보여드립니다.</p>
+      <div class="search-box">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <label class="sr-only" for="calc-search">계산기 검색</label>
+        <input id="calc-search" type="search" placeholder="어떤 계산이 필요하세요? 예: 퇴직금, 월세" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Google AdSense Slot: 메인 상단 (허브 소개 아래, 반응형 디스플레이) -->
+    <div class="ad-slot" data-ad-slot="index-top" aria-hidden="true"></div>
+
+    <section class="section-tight" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title" style="font-size:1.05rem;margin:0;">최근 사용한 계산기</h2>
+        <p class="small">이 브라우저에만 저장됩니다</p>
+      </div>
+      <div class="recent-list" id="recent-list"></div>
+      <p class="empty-note" id="recent-empty">아직 계산 기록이 없습니다. 아래에서 필요한 계산기를 골라 보세요.</p>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="calcs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="calcs-title">계산기 6종</h2>
+        <p>입력한 값은 서버로 보내지 않고 브라우저에서만 계산합니다</p>
+      </div>
+
+      <div class="calc-grid" id="calc-grid">
+        <a class="calc-card" href="./loan.html" data-keywords="대출 이자 원리금균등 원금균등 만기일시 중도상환 수수료 상환 스케줄 금리">
+          <span class="icon" aria-hidden="true">🏦</span>
+          <h3>대출 이자 계산기</h3>
+          <p>원리금균등·원금균등·만기일시 상환별 월 납입액과 총이자, 중도상환수수료까지 한 번에.</p>
+          <div class="tags"><span class="tag">월별 상환표</span><span class="tag em">중도상환</span></div>
+        </a>
+
+        <a class="calc-card" href="./jeonse.html" data-keywords="전월세 전환율 전세 월세 보증금 반전세 법정 전환율 기준금리">
+          <span class="icon" aria-hidden="true">🏠</span>
+          <h3>전월세 전환율 계산기</h3>
+          <p>보증금을 월세로, 월세를 보증금으로. 법정 전환율 상한과 실제 전환율을 비교합니다.</p>
+          <div class="tags"><span class="tag">법정 상한 5.25%</span><span class="tag em">양방향</span></div>
+        </a>
+
+        <a class="calc-card" href="./severance.html" data-keywords="퇴직금 계산 평균임금 상여금 연차수당 퇴직소득세 세후">
+          <span class="icon" aria-hidden="true">📄</span>
+          <h3>퇴직금 계산기</h3>
+          <p>입사일·퇴사일만 넣으면 평균임금과 퇴직금, 퇴직소득세까지 세전·세후로.</p>
+          <div class="tags"><span class="tag">3개월 평균임금</span><span class="tag em">세후</span></div>
+        </a>
+
+        <a class="calc-card" href="./unemployment.html" data-keywords="실업급여 구직급여 수급일수 고용보험 상한 하한 180일">
+          <span class="icon" aria-hidden="true">🧾</span>
+          <h3>실업급여 계산기</h3>
+          <p>나이와 고용보험 가입기간으로 예상 1일 급여, 수급일수, 총 수령액을 확인하세요.</p>
+          <div class="tags"><span class="tag">2026 상한 68,100원</span><span class="tag em">수급일수</span></div>
+        </a>
+
+        <a class="calc-card" href="./salary.html" data-keywords="연봉 실수령액 월급 실수령 4대보험 소득세 비과세 식대 부양가족">
+          <span class="icon" aria-hidden="true">💰</span>
+          <h3>연봉 실수령액 계산기</h3>
+          <p>2026년 4대보험 요율과 근로소득세를 반영한 월 실수령액과 공제 내역.</p>
+          <div class="tags"><span class="tag">4대보험 9.7%</span><span class="tag em">공제표</span></div>
+        </a>
+
+        <a class="calc-card" href="./compound.html" data-keywords="예금 적금 이자 계산 단리 월복리 복리 과세 세금우대 비과세">
+          <span class="icon" aria-hidden="true">📈</span>
+          <h3>예적금 복리 계산기</h3>
+          <p>예금·적금을 단리와 월복리로 비교하고, 일반과세·세금우대·비과세 수령액까지.</p>
+          <div class="tags"><span class="tag">단리/월복리</span><span class="tag em">세금 비교</span></div>
+        </a>
+      </div>
+
+      <p class="empty-note" id="search-empty">검색 결과가 없습니다. 다른 단어로 찾아보시거나 <a href="./index.html">전체 계산기</a>를 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 메인 중단 (계산기 목록 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="index-middle" aria-hidden="true"></div></div>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">왜 계산집인가요</h2>
+      <div class="calc-grid">
+        <div class="card">
+          <h3>2026년 기준을 직접 확인했습니다</h3>
+          <p class="small muted">4대보험 요율(국민연금 9.5%, 건강보험 7.19% 등), 구직급여 상·하한, 전월세 전환율 상한, 소득세율표를 국민연금공단·건강보험공단·고용노동부·국가법령정보센터 자료로 확인해 반영했습니다. 각 계산기 아래에 근거와 기준일을 적어 두었습니다.</p>
+        </div>
+        <div class="card">
+          <h3>계산 과정을 숨기지 않습니다</h3>
+          <p class="small muted">결과 숫자만 보여주는 대신 월별 상환 스케줄, 공제 내역, 적용 요율처럼 계산에 쓰인 값을 그대로 펼쳐 보여드립니다. 숫자가 이상하면 어디서 달라졌는지 직접 확인할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>입력값은 브라우저 밖으로 나가지 않습니다</h3>
+          <p class="small muted">모든 계산은 자바스크립트로 기기 안에서 이뤄집니다. 연봉이나 대출 금액을 서버에 저장하지 않으며, 최근 사용한 계산기 기록도 이 브라우저의 저장소에만 남습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="base-title">
+    <div class="wrap">
+      <h2 id="base-title">2026년 계산 기준 한눈에 보기</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>2026년 12월 기준. 제도가 바뀌면 각 계산기 상단의 기준일과 함께 안내합니다.</caption>
+          <thead>
+            <tr><th>항목</th><th>값</th><th>근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금(근로자)</td><td>4.75%</td><td class="dim">국민연금법 부칙(2026년 9.5%의 절반)</td></tr>
+            <tr><td>건강보험(근로자)</td><td>3.595%</td><td class="dim">건강보험료율 7.19%의 절반</td></tr>
+            <tr><td>장기요양보험</td><td>건강보험료의 13.14%</td><td class="dim">요율 0.9448% ÷ 7.19%</td></tr>
+            <tr><td>고용보험(근로자)</td><td>0.9%</td><td class="dim">실업급여분 1.8%의 절반</td></tr>
+            <tr><td>구직급여 1일 상한·하한</td><td>68,100원 / 66,048원</td><td class="dim">2026년 1월 1일 이후 이직자</td></tr>
+            <tr><td>법정 전월세 전환율</td><td>연 5.25%</td><td class="dim">기준금리 3.25% + 2%p (연 10%와 비교해 낮은 쪽)</td></tr>
+            <tr><td>2026년 최저임금</td><td>시급 10,320원</td><td class="dim">고용노동부 고시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">계산 결과는 참고용입니다. 실제 납부·수령 금액은 개인 조건과 기관의 고지에 따라 달라질 수 있습니다. 자세한 기준은 <a href="./about.html">사이트 소개 및 계산 기준</a>에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guide-title">
+    <div class="wrap">
+      <h2 id="guide-title">처음 오셨다면</h2>
+      <ol class="steps">
+        <li><strong>필요한 계산기를 고릅니다.</strong> 위 검색창에 “퇴직금”, “월세”, “실수령”처럼 한 단어만 넣어도 찾을 수 있습니다.</li>
+        <li><strong>회색 글씨로 적힌 기본값을 확인합니다.</strong> 대부분 2026년 기준값이 들어 있어 그대로 눌러도 결과가 나옵니다. 본인 조건과 다르면 고쳐 주세요.</li>
+        <li><strong>결과 아래 ‘계산 원리’를 읽어 봅니다.</strong> 어떤 공식과 요율로 계산했는지 적어 두었습니다. 회사·은행 문서와 숫자가 다르면 그 차이의 이유를 찾는 데 도움이 됩니다.</li>
+      </ol>
+      <div class="related">
+        <a href="./about.html">사이트 소개 및 계산 기준</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관 및 면책 고지</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">₩</span>
+          <span class="brand-text">계산집<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./compound.html">예적금 복리 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> 계산집. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>기준일 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script src="./common.js"></script>
+</body>
+</html>

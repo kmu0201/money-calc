@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예적금 복리 계산기 — 단리·월복리 이자와 세후 만기 수령액 (2026)</title>
+<meta name="description" content="예금과 적금을 단리·월복리로 계산하고, 일반과세 15.4%·세금우대 9.5%·비과세를 비교합니다. 2026년 기준 세후 이자와 만기 수령액, 실효수익률을 확인하세요.">
+<meta name="keywords" content="적금이자계산기, 예금이자계산기, 월복리, 단리, 이자과세 15.4%, 세금우대, 비과세, 만기수령액">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://kmu0201.github.io/money-calc/compound.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산집">
+<meta property="og:title" content="예적금 복리 계산기 — 단리·월복리와 세후 수령액">
+<meta property="og:description" content="예금·적금의 세전 이자, 세금, 세후 만기 수령액을 단리와 월복리로 비교합니다.">
+<meta property="og:url" content="https://kmu0201.github.io/money-calc/compound.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "예적금 복리 계산기",
+      "url": "https://kmu0201.github.io/money-calc/compound.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "예금·적금의 단리와 월복리 이자, 과세 방식별 세후 만기 수령액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "계산집", "item": "https://kmu0201.github.io/money-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "예적금 복리 계산기", "item": "https://kmu0201.github.io/money-calc/compound.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "단리와 복리는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "단리는 원금에만 이자를 계산하고, 복리는 원금에 붙은 이자까지 다시 이자 계산의 대상에 넣습니다. 같은 금리·기간이면 복리 이자가 더 많고, 기간이 길수록 차이가 커집니다. 은행 정기예금은 만기일시지급식 단리가 일반적이고, 일부 상품은 월복리나 분기복리를 적용합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "적금 이자가 예금보다 적어 보이는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "적금은 매달 나눠 넣기 때문에 첫 달에 넣은 돈만 1년 내내 이자가 붙고, 마지막 달에 넣은 돈은 한 달치 이자만 붙습니다. 그래서 같은 금리·금액이면 예치 기간이 평균 절반 수준이 되어, 목돈을 한 번에 넣는 예금보다 이자가 적게 보입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이자에 붙는 15.4%는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자소득에 붙는 소득세 14%와 지방소득세 1.4%를 합한 비율입니다. 은행이 이자를 지급할 때 미리 떼는 원천징수 방식이며, 만기 수령액은 세후 이자로 계산됩니다. 연간 금융소득이 2,000만 원을 넘으면 종합과세 대상이 되어 세율이 달라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "세금우대 9.5%는 아무나 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 9.5% 분리과세는 조세특례제한법상 요건을 갖춘 특정 상품에만 적용됩니다. 일반 정기예금·적금은 해당되지 않아 15.4%가 적용되며, 만 65세 이상·장애인 등이 가입하는 비과세종합저축이나 ISA는 별도 요건과 한도가 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "만기 전에 찾으면 이자는 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중도해지 이율이 적용되어 만기 이자보다 크게 줄어듭니다. 상품에 따라 약정 이율의 0.1~0.5% 수준이거나 이미 받은 이자를 일부 돌려내야 할 수도 있습니다. 세금은 실제로 받은 이자를 기준으로 다시 계산됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이자에 세금이 언제 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자를 지급하는 시점에 원천징수합니다. 만기일시지급식은 만기에 한꺼번에, 월이자지급식은 매달 이자를 받을 때마다 세금을 뗍니다. 그래서 월이자지급식은 매달 세후 이자를 받고, 만기일시지급식은 만기에 세후 원리금을 받습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">계산집<small>생활·금융 계산기</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="./loan.html">대출 이자</a>
+      <a href="./jeonse.html">전월세</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./compound.html">예적금</a>
+      <a href="./about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">계산집</a><span>›</span>예적금 복리 계산기</nav>
+      <h1>예적금 복리 계산기</h1>
+      <p class="sub">목돈 예금과 매달 넣는 적금을 단리·월복리로 계산합니다. 일반과세 15.4%, 세금우대 9.5%, 비과세를 나란히 비교해 세후 만기 수령액을 보여드립니다.</p>
+      <div class="meta"><span>기준일 2026-12-18</span><span>이자소득세 15.4% 반영</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="compound-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">상품 조건</h2>
+          <span class="hint">입력하면 바로 계산됩니다</span>
+        </div>
+        <div class="panel-body">
+          <form id="savings-form" novalidate>
+            <div class="field">
+              <span class="field-label">상품 종류</span>
+              <div class="segmented" role="radiogroup" aria-label="상품 종류">
+                <label><input type="radio" name="type" value="deposit" checked><span>예금 (목돈)</span></label>
+                <label><input type="radio" name="type" value="savings"><span>적금 (매달)</span></label>
+              </div>
+            </div>
+
+            <div class="field" id="principal-field">
+              <label for="principal">예치 원금</label>
+              <div class="input-unit">
+                <input id="principal" type="text" inputmode="numeric" data-won-input value="10,000,000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+
+            <div class="field hidden" id="monthly-field">
+              <label for="monthly">월 납입액</label>
+              <div class="input-unit">
+                <input id="monthly" type="text" inputmode="numeric" data-won-input value="500,000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="help">매달 초에 넣는다고 가정합니다.</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="rate">연 이자율</label>
+                <div class="input-unit">
+                  <input id="rate" type="number" step="0.01" min="0" max="30" value="3.5" inputmode="decimal">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="months">가입 기간</label>
+                <div class="input-unit">
+                  <input id="months" type="number" step="1" min="1" max="600" value="12" inputmode="numeric">
+                  <span class="unit">개월</span>
+                </div>
+                <span class="help">1년 = 12개월</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">이자 방식</span>
+              <div class="segmented" role="radiogroup" aria-label="이자 방식">
+                <label><input type="radio" name="compound" value="simple" checked><span>단리</span></label>
+                <label><input type="radio" name="compound" value="monthly"><span>월복리</span></label>
+              </div>
+              <span class="help">은행 정기예금은 대부분 단리(만기일시지급식)입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="tax">과세 방식</label>
+              <select id="tax">
+                <option value="general">일반과세 (15.4%)</option>
+                <option value="reduced">세금우대 (9.5%)</option>
+                <option value="none">비과세 (0%)</option>
+              </select>
+              <span class="help">일반 예적금은 일반과세입니다. 비과세·세금우대는 요건을 갖춘 상품만 해당됩니다.</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary btn-block" type="submit">계산하기</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">계산 결과</h2>
+            <span class="hint" id="product-badge">예금 · 단리</span>
+          </div>
+          <div class="panel-body">
+            <div class="result-hero accent">
+              <p class="label">만기 수령액 (세후)</p>
+              <p class="value"><span id="maturity">0</span><small>원</small></p>
+              <p class="sub" id="maturity-sub"></p>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <p class="k">세전 이자</p>
+                <p class="v"><span id="gross-interest">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">세금</p>
+                <p class="v"><span id="tax-amount">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">세후 이자</p>
+                <p class="v" style="color:var(--emerald-dark)"><span id="net-interest">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">연 실효수익률</p>
+                <p class="v"><span id="effective-rate">0.00</span><em>%</em></p>
+              </div>
+            </div>
+
+            <h3 style="font-size:0.95rem;margin:18px 0 8px;">과세 방식별 비교</h3>
+            <div class="tax-options" id="tax-compare"></div>
+
+            <h3 style="font-size:0.95rem;margin:18px 0 8px;">계산 내역</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <tbody id="detail-body"></tbody>
+              </table>
+            </div>
+            <p class="note">은행의 실제 이자 계산은 일 단위·세부 상품 조건에 따라 달라질 수 있습니다. 세금은 이자 전액에 원천징수한다고 가정했습니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google AdSense Slot: 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="compound-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#simple">단리와 복리</a>
+      <a href="#formula">계산 원리</a>
+      <a href="#tax-guide">이자 과세</a>
+      <a href="#example">계산 예시</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <h2 id="simple">단리와 복리, 기간이 길면 차이가 커집니다</h2>
+    <p><strong>단리</strong>는 처음 넣은 원금에만 이자를 계산합니다. <strong>복리</strong>는 원금에 붙은 이자까지 다시 이자 계산의 대상에 넣습니다. 1년짜리 상품에서는 차이가 작지만, 기간이 길어질수록 눈에 띄게 벌어집니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>1,000만 원 · 연 3.5% · 일반과세 기준</caption>
+        <thead><tr><th>방식</th><th>세전 이자</th><th>세후 만기 수령액</th></tr></thead>
+        <tbody>
+          <tr><td>1년 단리</td><td>350,000원</td><td>10,296,100원</td></tr>
+          <tr><td>1년 월복리</td><td>355,855원</td><td>10,300,896원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>1년만 봐도 월복리가 약 5,900원 유리합니다. 기간을 3년, 5년으로 늘려 위 계산기에 넣어 보면 차이가 더 커지는 것을 확인할 수 있습니다.</p>
+
+    <h2 id="formula">계산 원리</h2>
+    <h3>예금 (목돈)</h3>
+    <div class="formula">
+      <code>단리: 이자 = 원금 × 연이율 × (개월 ÷ 12)</code><br>
+      <code>월복리: 이자 = 원금 × ((1 + 월이율)<sup>개월</sup> − 1)</code>
+    </div>
+    <h3>적금 (매달 납입)</h3>
+    <div class="formula">
+      <code>단리: 이자 = 월 납입액 × 월이율 × n(n+1) ÷ 2</code><br>
+      <code>월복리: 이자 = 월 납입액 × ((1 + 월이율)<sup>n</sup> − 1) ÷ 월이율 × (1 + 월이율) − 월 납입액 × n</code>
+    </div>
+    <p>적금 단리 공식의 n(n+1)÷2는 ‘회차별로 이자가 붙는 개월 수의 합’입니다. 12개월 적금이면 첫 달 납입금은 12개월, 마지막 달 납입금은 1개월치 이자를 받아 합계가 78개월분이 됩니다.</p>
+
+    <h2 id="tax-guide">이자에 붙는 세금</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>과세 방식</th><th>세율</th><th>적용 대상</th></tr></thead>
+        <tbody>
+          <tr><td>일반과세</td><td>15.4%</td><td>소득세 14% + 지방소득세 1.4%. 대부분의 예적금</td></tr>
+          <tr><td>세금우대</td><td>9.5%</td><td>조세특례제한법상 요건을 갖춘 특정 상품</td></tr>
+          <tr><td>비 과세</td><td>0%</td><td>비과세종합저축(65세 이상 등), ISA 등 별도 요건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이자소득은 은행이 지급할 때 원천징수하므로, 통장에 들어오는 금액은 이미 세금이 빠진 금액입니다. 연간 이자·배당 등 금융소득이 2,000만 원을 넘으면 다른 소득과 합산해 종합과세되므로, 목돈이 큰 경우에는 세율이 달라질 수 있습니다.</p>
+
+    <h2 id="example">계산 예시</h2>
+    <p>매달 50만 원씩 1년 동안 연 3.5% 적금에 넣는 경우입니다.</p>
+    <ol class="steps">
+      <li>납입 총액은 50만 원 × 12개월 = <strong>600만 원</strong>입니다.</li>
+      <li>단리 이자는 50만 × (3.5%÷12) × 78 = <strong>113,750원</strong>입니다.</li>
+      <li>일반과세 15.4%를 떼면 세금 17,517원, 세후 이자는 96,232원입니다.</li>
+      <li>만기 수령액은 600만 원 + 96,232원 = <strong>6,096,232원</strong>입니다.</li>
+    </ol>
+    <p class="note">같은 600만 원을 1년 만기 예금에 한 번에 넣으면 이자가 약 21만 원으로 두 배가 넘습니다. 적금은 ‘목돈이 없을 때 모으는 수단’이고, 이미 목돈이 있다면 예금이 유리하다는 것을 보여주는 비교입니다.</p>
+
+    <h2 id="caveat">주의할 점</h2>
+    <ul>
+      <li><strong>예금자보호 한도는 5,000만 원</strong>입니다. 한 금융기관에 5,000만 원을 넘겨 맡기면 초과분은 보호되지 않습니다.</li>
+      <li><strong>중도해지 이율</strong>은 만기 이율보다 훨씬 낮습니다. 자금이 묶여도 되는지 먼저 확인하세요.</li>
+      <li><strong>우대금리 조건</strong>이 있는 상품은 조건을 채워야 표시 금리가 적용됩니다.</li>
+      <li><strong>결과는 참고용입니다.</strong> 실제 이자는 은행의 일 단위 계산과 상품 약관에 따릅니다.</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>단리와 복리는 어떻게 다른가요?</summary>
+        <div><p>단리는 원금에만 이자를 계산하고, 복리는 원금에 붙은 이자까지 다시 이자 계산의 대상에 넣습니다. 같은 금리·기간이면 복리 이자가 더 많고, 기간이 길수록 차이가 커집니다. 은행 정기예금은 만기일시지급식 단리가 일반적이고, 일부 상품은 월복리나 분기복리를 적용합니다.</p></div>
+      </details>
+      <details>
+        <summary>적금 이자가 예금보다 적어 보이는 이유는 무엇인가요?</summary>
+        <div><p>적금은 매달 나눠 넣기 때문에 첫 달에 넣은 돈만 1년 내내 이자가 붙고, 마지막 달에 넣은 돈은 한 달치 이자만 붙습니다. 그래서 같은 금리·금액이면 예치 기간이 평균 절반 수준이 되어, 목돈을 한 번에 넣는 예금보다 이자가 적게 보입니다.</p></div>
+      </details>
+      <details>
+        <summary>이자에 붙는 15.4%는 무엇인가요?</summary>
+        <div><p>이자소득에 붙는 소득세 14%와 지방소득세 1.4%를 합한 비율입니다. 은행이 이자를 지급할 때 미리 떼는 원천징수 방식이며, 만기 수령액은 세후 이자로 계산됩니다. 연간 금융소득이 2,000만 원을 넘으면 종합과세 대상이 되어 세율이 달라질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>세금우대 9.5%는 아무나 받을 수 있나요?</summary>
+        <div><p>아닙니다. 9.5% 분리과세는 조세특례제한법상 요건을 갖춘 특정 상품에만 적용됩니다. 일반 정기예금·적금은 해당되지 않아 15.4%가 적용되며, 만 65세 이상·장애인 등이 가입하는 비과세종합저축이나 ISA는 별도 요건과 한도가 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>만기 전에 찾으면 이자는 어떻게 되나요?</summary>
+        <div><p>중도해지 이율이 적용되어 만기 이자보다 크게 줄어듭니다. 상품에 따라 약정 이율의 0.1~0.5% 수준이거나 이미 받은 이자를 일부 돌려내야 할 수도 있습니다. 세금은 실제로 받은 이자를 기준으로 다시 계산됩니다.</p></div>
+      </details>
+      <details>
+        <summary>이자에 세금이 언제 붙나요?</summary>
+        <div><p>이자를 지급하는 시점에 원천징수합니다. 만기일시지급식은 만기에 한꺼번에, 월이자지급식은 매달 이자를 받을 때마다 세금을 뗍니다. 그래서 월이자지급식은 매달 세후 이자를 받고, 만기일시지급식은 만기에 세후 원리금을 받습니다.</p></div>
+      </details>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related">
+      <a href="./loan.html">대출 이자 계산기</a>
+      <a href="./salary.html">연봉 실수령액 계산기</a>
+      <a href="./severance.html">퇴직금 계산기</a>
+      <a href="./jeonse.html">전월세 전환율 계산기</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">₩</span>
+          <span class="brand-text">계산집<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./compound.html">예적금 복리 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> 계산집. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>기준일 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script src="./common.js"></script>
+<script src="./assets/compound.js"></script>
+</body>
+</html>

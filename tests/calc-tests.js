@@ -1,0 +1,331 @@
+/* =========================================================
+   계산집 — 계산식 단위 테스트
+   실행 1) Node.js:  node tests/calc-tests.js
+   실행 2) QuickJS:  tests/run-tests.py (Node 없이도 검증)
+   ========================================================= */
+(function (root) {
+  "use strict";
+
+  function run(FC) {
+    var results = { passed: 0, failed: 0, failures: [], total: 0 };
+
+    function check(name, fn) {
+      results.total++;
+      try {
+        fn();
+        results.passed++;
+      } catch (e) {
+        results.failed++;
+        results.failures.push(name + " → " + (e && e.message ? e.message : String(e)));
+      }
+    }
+    function ok(cond, msg) {
+      if (!cond) throw new Error(msg || "조건 실패");
+    }
+    function near(actual, expected, tol, label) {
+      var t = tol == null ? 1 : tol;
+      if (Math.abs(actual - expected) > t) {
+        throw new Error((label || "") + " 기대 " + expected + " ± " + t + ", 실제 " + actual + " (차 " + (actual - expected) + ")");
+      }
+    }
+    function between(actual, lo, hi, label) {
+      if (actual < lo || actual > hi) {
+        throw new Error((label || "") + " 기대 " + lo + "~" + hi + ", 실제 " + actual);
+      }
+    }
+
+    /* ---------- 대출 ---------- */
+    check("원리금균등: 1억·5%·60개월 월납입/총이자", function () {
+      var s = FC.loanSchedule({ principal: 100000000, annualRate: 5, months: 60, method: "equal" });
+      near(s.rows[0].payment, 1887123, 3, "월 납입");
+      near(s.totalInterest, 13227380, 20000, "총이자");
+      ok(s.rows.length === 60, "회차 수");
+      ok(s.rows[59].balance === 0, "잔액 0");
+    });
+
+    check("원리금균등: 원금 합계 = 대출금액", function () {
+      var s = FC.loanSchedule({ principal: 30000000, annualRate: 4.2, months: 36, method: "equal" });
+      var p = 0;
+      for (var i = 0; i < s.rows.length; i++) p += s.rows[i].principal;
+      near(p, 30000000, 2, "원금 합계");
+    });
+
+    check("원금균등: 1,200만·6%·12개월", function () {
+      var s = FC.loanSchedule({ principal: 12000000, annualRate: 6, months: 12, method: "equalPrincipal" });
+      near(s.rows[0].payment, 1060000, 1, "1회차");
+      near(s.rows[0].principal, 1000000, 1, "월 원금");
+      near(s.rows[11].payment, 1005000, 1, "마지막 회차");
+      near(s.totalInterest, 390000, 1, "총이자");
+      near(s.totalPayment, 12390000, 1, "총상환");
+    });
+
+    check("만기일시: 1,000만·4%·12개월", function () {
+      var s = FC.loanSchedule({ principal: 10000000, annualRate: 4, months: 12, method: "bullet" });
+      near(s.rows[0].payment, 33333, 1, "월 이자");
+      near(s.totalInterest, 400000, 400, "총이자");
+      near(s.rows[11].payment, 10033333, 2, "만기 상환");
+      ok(s.rows[11].principal === 10000000, "만기 원금");
+    });
+
+    check("금리 0%: 원리금균등 = 원금/회차", function () {
+      var s = FC.loanSchedule({ principal: 1200000, annualRate: 0, months: 12, method: "equal" });
+      near(s.rows[0].payment, 100000, 1, "월 납입");
+      near(s.totalInterest, 0, 0, "이자");
+    });
+
+    check("중도상환수수료: 남은 기간 비례", function () {
+      var r = FC.loanEarlyRepayment({
+        principal: 100000000, annualRate: 5, months: 60, method: "equal",
+        paidMonths: 24, repayAmount: 20000000, feeRate: 1.2
+      });
+      near(r.fee, 144000, 1, "수수료(2,000만×1.2%×36/60)");
+      ok(r.interestSaved > 0, "이자 절감액 > 0");
+      near(r.netBenefit, r.interestSaved - r.fee, 0, "순편익");
+      ok(r.newBalance < r.balanceAfterPaid, "잔액 감소");
+    });
+
+    check("중도상환수수료: 면제 선택 시 0원", function () {
+      var r = FC.loanEarlyRepayment({
+        principal: 50000000, annualRate: 4, months: 60, method: "equal",
+        paidMonths: 40, repayAmount: 10000000, feeRate: 1.4, feeExempt: true
+      });
+      ok(r.fee === 0, "면제");
+      ok(r.interestSaved > 0, "이자 절감");
+    });
+
+    check("중도상환: 상환액이 잔액보다 크면 잔액까지만", function () {
+      var r = FC.loanEarlyRepayment({
+        principal: 10000000, annualRate: 5, months: 12, method: "equal",
+        paidMonths: 6, repayAmount: 99000000, feeRate: 1
+      });
+      near(r.repayAmount, r.balanceAfterPaid, 1, "상환액 상한");
+      ok(r.newBalance === 0, "잔액 0");
+    });
+
+    /* ---------- 전월세 ---------- */
+    check("전월세: 법정 전환율 = 기준금리 + 2%p (3.25% → 5.25%)", function () {
+      var r = FC.rentConversion({ direction: "toMonthly", baseRate: 3.25, depositJeonse: 300000000, depositMonthly: 100000000 });
+      near(r.statutoryRate, 5.25, 0.001, "법정 전환율");
+      near(r.convertedAmount, 200000000, 1, "전환 대상");
+      near(r.legalMonthly, 875000, 1, "법정 월세 상한");
+    });
+
+    check("전월세: 전환율 상한은 연 10%", function () {
+      var r = FC.rentConversion({ direction: "toMonthly", baseRate: 9, depositJeonse: 100000000, depositMonthly: 0 });
+      near(r.statutoryRate, 10, 0.001, "상한");
+    });
+
+    check("전월세: 월세→전세 환산", function () {
+      var r = FC.rentConversion({ direction: "toJeonse", baseRate: 3.25, depositMonthly: 100000000, monthlyRent: 500000 });
+      near(r.statutoryRate, 5.25, 0.001, "법정 전환율");
+      near(r.jeonseAtLegal, 100000000 + (500000 * 12) / 0.0525, 2, "법정 전세 환산");
+      near(r.jeonseAmount, r.jeonseAtLegal, 2, "기본 적용");
+    });
+
+    check("전월세: 실제 전환율(역산)과 초과분", function () {
+      var r = FC.rentConversion({
+        direction: "toMonthly", baseRate: 3.25, depositJeonse: 300000000, depositMonthly: 100000000,
+        monthlyRent: 1000000
+      });
+      near(r.effectiveRate, 6, 0.001, "실제 전환율");
+      near(r.overLegal, 125000, 1, "법정 상한 초과분");
+    });
+
+    /* ---------- 퇴직금 ---------- */
+    check("퇴직금: 10년 근속·월 300만", function () {
+      var s = FC.severance({
+        startDate: "2016-01-01", endDate: "2026-01-01",
+        monthlySalary: 3000000, annualBonus: 0, annualLeave: 0
+      });
+      near(s.serviceDays, 3654, 0, "재직일수(양끝 포함)");
+      near(s.periodDays, 92, 0, "3개월 일수");
+      near(s.wages3m, 9000000, 1, "3개월 임금");
+      near(s.avgDaily, 9000000 / 92, 1, "1일 평균임금");
+      near(s.gross, (9000000 / 92) * 30 * (3654 / 365), 2, "퇴직금");
+      ok(s.isEligible, "1년 이상");
+    });
+
+    check("퇴직금: 상여금·연차수당 3개월분 반영", function () {
+      var base = FC.severance({ startDate: "2020-01-01", endDate: "2023-01-01", monthlySalary: 3000000 });
+      var withBonus = FC.severance({
+        startDate: "2020-01-01", endDate: "2023-01-01",
+        monthlySalary: 3000000, annualBonus: 12000000, annualLeave: 1200000
+      });
+      near(withBonus.wages3m - base.wages3m, 12000000 / 4 + 1200000 / 4, 1, "3개월분 가산");
+    });
+
+    check("퇴직금: 1년 미만은 지급 대상 아님", function () {
+      var s = FC.severance({ startDate: "2025-03-01", endDate: "2025-12-31", monthlySalary: 3000000 });
+      ok(!s.isEligible, "1년 미만");
+      ok(s.serviceDays < 365, "재직일수");
+    });
+
+    check("퇴직소득세: 2,000만·10년 → 0원", function () {
+      var t = FC.severanceTax(20000000, 10);
+      ok(t.tax === 0, "세금 0");
+      near(t.yearsDeduction, 15000000, 0, "근속연수공제");
+    });
+
+    check("퇴직소득세: 1억·20년", function () {
+      var t = FC.severanceTax(100000000, 20);
+      near(t.yearsDeduction, 40000000, 0, "근속연수공제");
+      near(t.convertedSalary, 36000000, 1, "환산급여");
+      near(t.convertedDeduction, 19200000, 1, "환산급여공제");
+      near(t.taxBase, 16800000, 1, "과세표준");
+      near(t.tax, 2100000, 2, "퇴직소득세");
+      near(t.localTax, 210000, 1, "지방소득세");
+    });
+
+    /* ---------- 실업급여 ---------- */
+    check("구직급여: 35세·5년·월 300만 → 하한 적용 210일", function () {
+      var u = FC.unemployment({ age: 35, insuredMonths: 60, monthlyWage: 3000000 });
+      near(u.dailyBenefit, 66048, 0, "1일 급여");
+      ok(u.capped === "min", "하한 적용");
+      ok(u.days === 210, "수급일수");
+      near(u.total, 66048 * 210, 0, "총 수령액");
+    });
+
+    check("구직급여: 52세·3년 → 50세 이상 표 적용", function () {
+      var u = FC.unemployment({ age: 52, insuredMonths: 36, monthlyWage: 3000000 });
+      ok(u.days === 210, "3~5년·50세 이상 = 210일");
+    });
+
+    check("구직급여: 월 500만 → 상한 적용", function () {
+      var u = FC.unemployment({ age: 40, insuredMonths: 120, monthlyWage: 5000000 });
+      near(u.dailyBenefit, 68100, 0, "1일 급여");
+      ok(u.capped === "max", "상한 적용");
+      ok(u.days === 240, "10년 이상·50세 미만 = 240일");
+    });
+
+    check("구직급여: 60% 구간(월 340만)", function () {
+      var u = FC.unemployment({ age: 30, insuredMonths: 24, monthlyWage: 3400000 });
+      ok(u.capped === "rate", "60% 그대로 적용");
+      near(u.dailyBenefit, Math.round((3400000 / 30) * 0.6), 1, "1일 급여");
+    });
+
+    check("구직급여: 1년 미만 가입 120일", function () {
+      var u = FC.unemployment({ age: 28, insuredMonths: 10, monthlyWage: 2800000 });
+      ok(u.days === 120, "120일");
+      ok(u.meetsInsuredPeriod, "10개월(약 300일)은 180일 이상");
+      var short = FC.unemployment({ age: 28, insuredMonths: 4, monthlyWage: 2800000 });
+      ok(!short.meetsInsuredPeriod, "4개월은 180일 미만");
+    });
+
+    /* ---------- 연봉 실수령액 ---------- */
+    check("실수령액: 연봉 3,000만·식대 20만", function () {
+      var s = FC.salaryNet({ annualSalary: 30000000, nontaxableMonthly: 200000, dependents: 0 });
+      near(s.monthlyGross, 2500000, 0, "월 급여");
+      near(s.taxableMonthly, 2300000, 0, "과세 대상");
+      near(s.pension, 109250, 10, "국민연금");
+      near(s.health, 82680, 10, "건강보험");
+      near(s.ltc, 10860, 10, "장기요양");
+      near(s.employment, 20700, 0, "고용보험");
+      between(s.incomeTax, 27000, 30000, "소득세");
+      between(s.netMonthly, 2240000, 2250000, "실수령액");
+    });
+
+    check("실수령액: 국민연금 상한 659만", function () {
+      var s = FC.salaryNet({ annualSalary: 120000000, nontaxableMonthly: 200000, dependents: 0 });
+      ok(s.pensionBase === 6590000, "기준소득월액 상한");
+      near(s.pension, 313020, 10, "국민연금 상한액");
+    });
+
+    check("실수령액: 부양가족 증가 시 소득세 감소", function () {
+      var a = FC.salaryNet({ annualSalary: 50000000, dependents: 0 });
+      var b = FC.salaryNet({ annualSalary: 50000000, dependents: 2 });
+      ok(b.incomeTax < a.incomeTax, "부양가족 2명 소득세 감소");
+    });
+
+    check("실수령액: 비과세 0원이면 과세 대상 = 월 급여", function () {
+      var s = FC.salaryNet({ annualSalary: 36000000, nontaxableMonthly: 0 });
+      near(s.taxableMonthly, 3000000, 0, "과세 대상");
+      near(s.health, 107850, 10, "건강보험 3.595%");
+    });
+
+    check("근로소득공제·세액공제 한도", function () {
+      near(FC.earnedIncomeDeduction(30000000), 9750000, 1, "총급여 3,000만 공제");
+      near(FC.earnedIncomeDeduction(80000000), 13750000, 1, "총급여 8,000만 공제");
+      near(FC.earnedIncomeDeduction(200000000), 16750000, 1, "총급여 2억 공제");
+      near(FC.earnedIncomeDeduction(500000000), 20000000, 1, "공제 한도 2,000만");
+      near(FC.earnedIncomeTaxCredit(1552500, 30000000), 740000, 1, "세액공제 한도 74만");
+      near(FC.earnedIncomeTaxCredit(9780000, 80000000), 500000, 1, "세액공제 한도 50만");
+    });
+
+    check("종합소득세율 구간 경계", function () {
+      near(FC.incomeTax(14000000), 840000, 0.01, "1,400만");
+      near(FC.incomeTax(50000000), 6240000, 0.01, "5,000만");
+      near(FC.incomeTax(88000000), 15360000, 0.01, "8,800만");
+    });
+
+    /* ---------- 예적금 ---------- */
+    check("예금 단리: 1,000만·3%·12개월", function () {
+      var d = FC.savings({ type: "deposit", principal: 10000000, annualRate: 3, months: 12, compound: false, tax: "general" });
+      near(d.grossInterest, 300000, 1, "세전이자");
+      near(d.tax, 46200, 1, "세금 15.4%");
+      near(d.netInterest, 253800, 1, "세후이자");
+      near(d.maturity, 10253800, 1, "만기 수령액");
+    });
+
+    check("예금 월복리: 1,000만·3%·12개월", function () {
+      var d = FC.savings({ type: "deposit", principal: 10000000, annualRate: 3, months: 12, compound: true });
+      near(d.grossInterest, 304150, 50, "월복리 이자");
+      ok(d.grossInterest > 300000, "단리보다 큼");
+    });
+
+    check("적금 단리: 월 50만·3%·12개월", function () {
+      var s = FC.savings({ type: "savings", monthly: 500000, annualRate: 3, months: 12, compound: false });
+      near(s.totalDeposit, 6000000, 0, "납입 총액");
+      near(s.grossInterest, 97500, 1, "세전이자");
+      near(s.maturity, 6000000 + 97500 * (1 - 0.154), 2, "만기 수령액");
+    });
+
+    check("적금 월복리 > 단리", function () {
+      var a = FC.savings({ type: "savings", monthly: 500000, annualRate: 3, months: 12, compound: false });
+      var b = FC.savings({ type: "savings", monthly: 500000, annualRate: 3, months: 12, compound: true });
+      ok(b.grossInterest > a.grossInterest, "복리 우위");
+    });
+
+    check("과세 비교: 비과세 > 세금우대 > 일반과세", function () {
+      var d = FC.savings({ type: "deposit", principal: 10000000, annualRate: 3, months: 12 });
+      ok(d.compare[2].maturity > d.compare[1].maturity, "비과세 우위");
+      ok(d.compare[1].maturity > d.compare[0].maturity, "세금우대 > 일반");
+      near(d.compare[1].tax, 300000 * 0.095, 1, "세금우대 9.5%");
+      near(d.compare[2].tax, 0, 0, "비과세 0");
+    });
+
+    check("금리 0% 예금", function () {
+      var d = FC.savings({ type: "deposit", principal: 5000000, annualRate: 0, months: 24 });
+      near(d.grossInterest, 0, 0, "이자 0");
+      near(d.maturity, 5000000, 0, "만기");
+    });
+
+    check("실효수익률 계산", function () {
+      var d = FC.savings({ type: "deposit", principal: 10000000, annualRate: 3, months: 12, tax: "none" });
+      near(d.effectiveRate, 3.0, 0.01, "세전 실효수익률");
+    });
+
+    /* ---------- 공통 ---------- */
+    check("금액 포맷", function () {
+      ok(FC.formatWon(1234567) === "1,234,567", "천단위");
+      ok(FC.formatWon(-5000) === "-5,000", "음수");
+      ok(FC.formatWon(0) === "0", "0");
+    });
+
+    return results;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    var FC = require("../assets/calc-core.js");
+    var r = run(FC);
+    var i;
+    if (r.failed) {
+      console.error("실패 " + r.failed + "건 / 전체 " + r.total + "건");
+      for (i = 0; i < r.failures.length; i++) console.error(" ✗ " + r.failures[i]);
+      process.exitCode = 1;
+    } else {
+      console.log("통과 " + r.passed + "건 / 전체 " + r.total + "건");
+    }
+  } else {
+    root.__runCalcTests = run;
+  }
+})(this);

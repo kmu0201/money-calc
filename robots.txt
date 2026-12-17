@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kmu0201.github.io/money-calc/sitemap.xml
