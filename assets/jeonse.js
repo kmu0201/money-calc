@@ -120,12 +120,19 @@
 
     form.addEventListener("input", render);
     form.addEventListener("change", render);
+    /* '계산하기' 버튼 없이 입력하는 즉시 계산합니다.
+       Enter 입력으로 폼이 제출되어 페이지가 새로고침되는 것만 막습니다. */
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       render();
-      var panel = document.querySelector(".result-panel");
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    var resetBtn = byId("reset-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        render();
+      });
+    }
 
     render();
   });

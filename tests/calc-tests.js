@@ -73,6 +73,50 @@
       near(s.totalInterest, 0, 0, "이자");
     });
 
+    check("체증식: 1억·4.5%·60개월·연 3%", function () {
+      var s = FC.loanSchedule({ principal: 100000000, annualRate: 4.5, months: 60, method: "graduated", annualIncrease: 3 });
+      ok(s.rows.length === 60, "회차 수");
+      ok(s.rows[59].balance === 0, "잔액 0");
+      near(s.firstPayment, 1760415, 2, "첫 달 납입");
+      near(s.totalInterest, 12155413, 5000, "총이자");
+      ok(s.firstPayment < s.rows[50].payment, "후반 납입액이 더 큼");
+      var eq = FC.loanSchedule({ principal: 100000000, annualRate: 4.5, months: 60, method: "equal" });
+      ok(s.totalInterest > eq.totalInterest, "원리금균등보다 총이자 많음");
+    });
+
+    check("체증식: 원금 합계 = 대출금액 (30년)", function () {
+      var s = FC.loanSchedule({ principal: 300000000, annualRate: 4.5, months: 360, method: "graduated", annualIncrease: 3 });
+      var p = 0;
+      for (var i = 0; i < s.rows.length; i++) p += s.rows[i].principal;
+      near(p, 300000000, 2, "원금 합계");
+      ok(s.rows.length === 360, "회차 수");
+      ok(s.firstPayment < s.lastPayment, "초기 회차 < 후기 회차");
+    });
+
+    check("체증식: 증가율 0%면 원리금균등과 같다", function () {
+      var g = FC.loanSchedule({ principal: 50000000, annualRate: 4, months: 36, method: "graduated", annualIncrease: 0 });
+      var e = FC.loanSchedule({ principal: 50000000, annualRate: 4, months: 36, method: "equal" });
+      near(g.firstPayment, e.firstPayment, 1, "첫 달 납입");
+      near(g.totalInterest, e.totalInterest, 100, "총이자");
+    });
+
+    check("체증식: 12개월마다 한 단계 상승", function () {
+      var s = FC.loanSchedule({ principal: 100000000, annualRate: 4.5, months: 60, method: "graduated", annualIncrease: 3 });
+      near(s.rows[11].payment, s.rows[0].payment, 1, "1년차 12회는 같은 수준");
+      ok(s.rows[12].payment > s.rows[0].payment, "2년차 > 1년차");
+      near(s.rows[12].payment / s.rows[0].payment, 1.03, 0.01, "2년차 증가율 3%");
+    });
+
+    check("체증식: 중도상환도 계산된다", function () {
+      var r = FC.loanEarlyRepayment({
+        principal: 100000000, annualRate: 4.5, months: 60, method: "graduated", annualIncrease: 3,
+        paidMonths: 24, repayAmount: 20000000, feeRate: 1.2
+      });
+      ok(r.interestSaved > 0, "이자 절감 > 0");
+      ok(r.newBalance < r.balanceAfterPaid, "잔액 감소");
+      near(r.netBenefit, r.interestSaved - r.fee, 0, "순편익");
+    });
+
     check("중도상환수수료: 남은 기간 비례", function () {
       var r = FC.loanEarlyRepayment({
         principal: 100000000, annualRate: 5, months: 60, method: "equal",

@@ -15,6 +15,9 @@
       months: byId("months"),
       useEarly: byId("use-early"),
       earlyFields: byId("early-fields"),
+      graduatedFields: byId("graduated-fields"),
+      increase: byId("increase-rate"),
+      resetBtn: byId("reset-btn"),
       paidMonths: byId("paid-months"),
       repay: byId("repay-amount"),
       feeRate: byId("fee-rate"),
@@ -39,7 +42,7 @@
       earlyNote: byId("early-note")
     };
 
-    var METHOD_LABEL = { equal: "원리금균등", equalPrincipal: "원금균등", bullet: "만기일시" };
+    var METHOD_LABEL = { equal: "원리금균등", equalPrincipal: "원금균등", bullet: "만기일시", graduated: "체증식" };
 
     function method() {
       var checked = form.querySelector('input[name="method"]:checked');
@@ -51,8 +54,13 @@
         principal: CalcHub.wonValue(el.principal),
         annualRate: Number(el.rate.value) || 0,
         months: Math.max(1, Math.round(Number(el.months.value) || 0)),
-        method: method()
+        method: method(),
+        annualIncrease: el.increase && el.increase.value !== "" ? Number(el.increase.value) : null
       };
+    }
+
+    function syncMethodFields() {
+      if (el.graduatedFields) el.graduatedFields.classList.toggle("hidden", method() !== "graduated");
     }
 
     function renderSchedule(schedule) {
@@ -83,6 +91,7 @@
         annualRate: input.annualRate,
         months: input.months,
         method: input.method,
+        annualIncrease: input.annualIncrease,
         paidMonths: Number(el.paidMonths.value) || 1,
         repayAmount: CalcHub.wonValue(el.repay),
         feeRate: Number(el.feeRate.value) || 0,
@@ -134,6 +143,11 @@
         el.heroValue.textContent = won(schedule.firstPayment);
         el.heroSub.textContent = "매달 원금 " + won(schedule.rows[0].principal) + "원씩 갚아, 마지막 달은 " +
           won(schedule.lastPayment) + "원입니다.";
+      } else if (input.method === "graduated") {
+        el.heroLabel.textContent = "첫 달 납입액";
+        el.heroValue.textContent = won(schedule.firstPayment);
+        el.heroSub.textContent = "매년 " + schedule.annualIncrease + "%씩 늘어 마지막 해는 " +
+          won(schedule.lastPayment) + "원이 됩니다. 매달 같은 금액인 원리금균등보다 초기 부담이 가볍습니다.";
       } else {
         el.heroLabel.textContent = "월 납입액";
         el.heroValue.textContent = won(schedule.firstPayment);
@@ -156,16 +170,26 @@
       if (e.target && e.target.id === "use-early") {
         el.earlyFields.classList.toggle("hidden", !el.useEarly.checked);
       }
+      syncMethodFields();
       render();
     });
+    /* '계산하기' 버튼 없이 입력하는 즉시 계산합니다.
+       Enter 입력으로 폼이 제출되어 페이지가 새로고침되는 것만 막습니다. */
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       render();
-      var panel = document.querySelector(".result-panel");
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    if (el.resetBtn) {
+      el.resetBtn.addEventListener("click", function () {
+        form.reset();
+        el.earlyFields.classList.add("hidden");
+        syncMethodFields();
+        render();
+      });
+    }
 
     el.earlyFields.classList.add("hidden");
+    syncMethodFields();
     render();
   });
 })();

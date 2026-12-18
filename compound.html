@@ -100,6 +100,7 @@
       <a href="./unemployment.html">실업급여</a>
       <a href="./salary.html">연봉 실수령</a>
       <a href="./compound.html">예적금</a>
+      <a href="./guides.html">가이드</a>
       <a href="./about.html">소개</a>
     </nav>
   </div>
@@ -190,7 +191,7 @@
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-primary btn-block" type="submit">계산하기</button>
+              <button class="btn btn-ghost btn-block" id="reset-btn" type="button">초기화</button>
             </div>
           </form>
         </div>
@@ -310,7 +311,7 @@
 
     <h2 id="caveat">주의할 점</h2>
     <ul>
-      <li><strong>예금자보호 한도는 5,000만 원</strong>입니다. 한 금융기관에 5,000만 원을 넘겨 맡기면 초과분은 보호되지 않습니다.</li>
+      <li><strong>예금자보호 한도는 1억 원</strong>입니다. 2025년 9월 1일부터 한 금융기관의 원금과 이자를 합쳐 1억 원까지 보호됩니다. 넘는 금액은 보호되지 않으니 금융기관을 나눠 예치하세요.</li>
       <li><strong>중도해지 이율</strong>은 만기 이율보다 훨씬 낮습니다. 자금이 묶여도 되는지 먼저 확인하세요.</li>
       <li><strong>우대금리 조건</strong>이 있는 상품은 조건을 채워야 표시 금리가 적용됩니다.</li>
       <li><strong>결과는 참고용입니다.</strong> 실제 이자는 은행의 일 단위 계산과 상품 약관에 따릅니다.</li>
@@ -342,6 +343,15 @@
         <summary>이자에 세금이 언제 붙나요?</summary>
         <div><p>이자를 지급하는 시점에 원천징수합니다. 만기일시지급식은 만기에 한꺼번에, 월이자지급식은 매달 이자를 받을 때마다 세금을 뗍니다. 그래서 월이자지급식은 매달 세후 이자를 받고, 만기일시지급식은 만기에 세후 원리금을 받습니다.</p></div>
       </details>
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">이 계산기와 함께 읽는 가이드</h2>
+      <p class="small muted">단리와 월복리의 격차, 이자소득세 15.4%와 세금우대 9.5%, 비과세종합저축·ISA 한도와 활용법을 정리했습니다.</p>
+      <div class="related">
+        <a href="./guide-compound.html">가이드 읽기</a>
+        <a href="./guides.html">가이드 전체 보기</a>
+      </div>
     </div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
@@ -378,6 +388,7 @@
       <div>
         <h3>안내</h3>
         <ul>
+          <li><a href="./guides.html">가이드</a></li>
           <li><a href="./about.html">사이트 소개</a></li>
           <li><a href="./privacy.html">개인정보처리방침</a></li>
           <li><a href="./terms.html">이용약관·면책 고지</a></li>

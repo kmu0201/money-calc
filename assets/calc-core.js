@@ -22,6 +22,8 @@ var FC = (function () {
     unemployment: { dailyMax: 68100, dailyMin: 66048, baseMax: 113500, rate: 0.6 },
     // 전월세전환율: 한국은행 기준금리(2026.11.26~) + 2%p, 연 10%와 비교해 낮은 쪽
     rent: { baseRate: 3.25, add: 2.0, absoluteCap: 10 },
+    // 체증식 분할상환 기본 연 증가율(%), 12개월마다 한 단계씩 오른다
+    loan: { graduation: 3.0, graduationMax: 10 },
     // 퇴직소득세 근속연수 공제(소득세법 §48)
     severanceDeduction: [
       { years: 5, base: 0, per: 1000000 },
@@ -95,13 +97,58 @@ var FC = (function () {
 
   /* =========================================================
      1. 대출 이자 · 상환 스케줄
-     method: "equal" (원리금균등) | "equalPrincipal" (원금균등) | "bullet" (만기일시)
+     method: "equal" (원리금균등) | "equalPrincipal" (원금균등) | "bullet" (만기일시) | "graduated" (체증식)
      ========================================================= */
+  /* 체증식: 매년(12개월마다) 원리금이 일정 비율씩 오르는 분할상환 방식.
+     초기 납입액을 낮추는 대신 후반 부담이 커지고 총이자는 원리금균등보다 많다.
+     첫 달 납입액은 (1) 회차별 납입액을 월 이자율로 할인한 합이 원금이 되는 값으로 역산하고,
+     (2) 그 값이 너무 낮아 초기에 원금이 늘어나는(음의 상각) 경우에는 이자만 내는 것으로 보고,
+     기간 말 잔액이 0이 되는 납입액을 이진탐색으로 다시 구한다. */
+  function graduatedPayment(principal, annualRate, months, increasePct) {
+    var i = annualRate / 100 / 12;
+    var g = 1 + clamp(num(increasePct, RATES.loan.graduation), 0, RATES.loan.graduationMax) / 100;
+    var pv = 0;
+    for (var k = 1; k <= months; k++) {
+      pv += Math.pow(g, Math.floor((k - 1) / 12)) / Math.pow(1 + i, k);
+    }
+    var base = pv > 0 ? principal / pv : 0;
+
+    /* 실제 상각 시뮬레이션: 초기 납입액이 이자보다 작으면 원금이 늘지 않도록 이자만 내고,
+       기간 말(months회차)에 정확히 잔액이 0이 되는 첫 달 납입액을 이진탐색으로 찾는다. */
+    function simulate(b) {
+      var bal = principal;
+      for (var k = 1; k <= months; k++) {
+        var interest = bal * i;
+        var target = b * Math.pow(g, Math.floor((k - 1) / 12));
+        bal -= Math.max(0, Math.min(target - interest, bal));
+        if (bal <= 0.5) return k;
+      }
+      return 0;
+    }
+
+    var at = simulate(base);
+    if (at !== months) {
+      var lo = 0;      // 기간 안에 다 깊지 못하는 납입액
+      var hi = base > 0 ? base : principal; // 기간 전에 다 깊는 납입액
+      for (var t = 0; t < 50; t++) {
+        var mid = (lo + hi) / 2;
+        var closed = simulate(mid);
+        if (closed === 0) lo = mid;
+        else hi = mid;
+      }
+      base = lo > 0 ? lo : base;
+    }
+    return base;
+  }
+
   function loanSchedule(input) {
     var principal = Math.max(0, num(input.principal));
     var annualRate = Math.max(0, num(input.annualRate));
     var months = Math.max(1, Math.round(num(input.months)));
     var method = input.method || "equal";
+    var increasePct = input.annualIncrease == null || input.annualIncrease === ""
+      ? (method === "graduated" ? RATES.loan.graduation : 0)
+      : clamp(num(input.annualIncrease), 0, RATES.loan.graduationMax);
     var r = annualRate / 100 / 12;
     var rows = [];
     var balance = principal;
@@ -114,6 +161,8 @@ var FC = (function () {
       monthlyPayment = round(monthlyPayment);
     } else if (method === "equalPrincipal") {
       monthlyPayment = round(principal / months);
+    } else if (method === "graduated") {
+      monthlyPayment = round(graduatedPayment(principal, annualRate, months, increasePct));
     }
 
     for (var i = 1; i <= months; i++) {
@@ -124,6 +173,10 @@ var FC = (function () {
         principalPart = i === months ? balance : 0;
       } else if (method === "equalPrincipal") {
         principalPart = i === months ? balance : Math.min(monthlyPayment, balance);
+      } else if (method === "graduated") {
+        var step = Math.pow(1 + increasePct / 100, Math.floor((i - 1) / 12));
+        var target = round(monthlyPayment * step);
+        principalPart = i === months ? balance : Math.max(0, Math.min(target - interest, balance));
       } else {
         principalPart = i === months ? balance : Math.min(monthlyPayment - interest, balance);
         if (principalPart < 0) principalPart = 0;
@@ -146,6 +199,7 @@ var FC = (function () {
     return {
       rows: rows,
       months: months,
+      annualIncrease: increasePct,
       monthlyPayment: method === "bullet" ? round(principal * r) : rows[0].payment,
       firstPayment: rows[0] ? rows[0].payment : 0,
       lastPayment: rows[rows.length - 1] ? rows[rows.length - 1].payment : 0,
@@ -163,12 +217,13 @@ var FC = (function () {
     var annualRate = Math.max(0, num(input.annualRate));
     var months = Math.max(1, Math.round(num(input.months)));
     var method = input.method || "equal";
+    var increasePct = input.annualIncrease == null || input.annualIncrease === "" ? null : num(input.annualIncrease);
     var paidMonths = clamp(Math.round(num(input.paidMonths)), 1, months);
     var repayAmount = Math.max(0, num(input.repayAmount));
     var feeRate = Math.max(0, num(input.feeRate));
     var feeExempt = !!input.feeExempt;
 
-    var original = loanSchedule({ principal: principal, annualRate: annualRate, months: months, method: method });
+    var original = loanSchedule({ principal: principal, annualRate: annualRate, months: months, method: method, annualIncrease: increasePct });
     var paidRows = original.rows.slice(0, paidMonths);
     var balanceAfterPaid = paidRows.length ? paidRows[paidRows.length - 1].balance : principal;
     var repay = Math.min(repayAmount, balanceAfterPaid);
@@ -185,7 +240,7 @@ var FC = (function () {
     for (var i = paidMonths; i < original.rows.length; i++) oldRemainingInterest += original.rows[i].interest;
 
     var after = remainingMonths > 0
-      ? loanSchedule({ principal: newBalance, annualRate: annualRate, months: remainingMonths, method: method })
+      ? loanSchedule({ principal: newBalance, annualRate: annualRate, months: remainingMonths, method: method, annualIncrease: increasePct })
       : { rows: [], totalInterest: 0, totalPayment: 0, monthlyPayment: 0, firstPayment: 0, lastPayment: 0 };
 
     var interestSaved = Math.max(0, oldRemainingInterest - after.totalInterest);
@@ -581,6 +636,7 @@ var FC = (function () {
     formatNumber: formatNumber,
     num: num,
     loanSchedule: loanSchedule,
+    graduatedPayment: graduatedPayment,
     loanEarlyRepayment: loanEarlyRepayment,
     rentConversion: rentConversion,
     severance: severance,
