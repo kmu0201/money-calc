@@ -6,7 +6,6 @@
   function won(n) { return CalcHub.formatWon(n); }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.CalcHub) CalcHub.recordRecent("jeonse");
     var form = byId("rent-form");
     if (!form || !window.FC) return;
 

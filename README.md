@@ -9,7 +9,7 @@
 ## 구성
 
 ```
-index.html            메인 허브 (검색, 최근 사용, 계산기 6종)
+index.html            메인 허브 (계산기 6종 컴팩트 목록)
 loan.html             대출 이자 · 중도상환수수료
 jeonse.html           전월세 전환율
 severance.html        퇴직금 (세후 퇴직소득세)
@@ -21,7 +21,7 @@ privacy.html          개인정보처리방침 (AdSense 쿠키 안내 포함)
 terms.html            이용약관 및 면책 고지
 404.html              GitHub Pages 404 페이지
 styles.css            공통 스타일 (화이트 + 네이비 + 에메랄드, 반응형)
-common.js             내비게이션 · 최근 사용(localStorage) · 검색 · 입력 도우미
+common.js             내비게이션 · 입력 도우미
 assets/calc-core.js   계산 코어 (브라우저/Node 공용, 의존성 없음)
 assets/*.js           페이지별 화면 스크립트
 tests/                계산 단위 테스트 · 파이썬 교차 검증 · 사이트 검사

@@ -7,7 +7,6 @@
   function won2(n) { return Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.CalcHub) CalcHub.recordRecent("compound");
     var form = byId("savings-form");
     if (!form || !window.FC) return;
 

@@ -206,50 +206,27 @@ img { max-width: 100%; height: auto; }
     radial-gradient(900px 340px at 92% 0%, rgba(28, 77, 128, 0.55), transparent 60%),
     linear-gradient(160deg, #0b2545 0%, #10365e 58%, #0d2c4f 100%);
   color: #fff;
-  padding: 56px 0 64px;
+  padding: 28px 0 30px;
 }
-.hero h1 { color: #fff; margin-bottom: 14px; }
-.hero p.lead { color: #d7e3f4; font-size: 1.06rem; max-width: 640px; margin: 0 auto 0; }
+.hero h1 { color: #fff; margin-bottom: 8px; font-size: clamp(1.4rem, 3.6vw, 1.95rem); }
+.hero p.lead { color: #d7e3f4; font-size: 0.95rem; line-height: 1.55; max-width: 720px; margin: 0 auto 0; }
 .hero .eyebrow {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #b6f0dc;
   background: rgba(14, 159, 110, 0.16);
   border: 1px solid rgba(14, 159, 110, 0.35);
-  padding: 5px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 .hero-inner { text-align: center; }
 
-.search-box {
-  margin: 26px auto 0;
-  max-width: 560px;
-  position: relative;
-}
-.search-box input {
-  width: 100%;
-  padding: 15px 18px 15px 46px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 1rem;
-  font-family: inherit;
-}
-.search-box input::placeholder { color: #c3d3e8; }
-.search-box input:focus { background: rgba(255, 255, 255, 0.18); outline: none; border-color: #7fe0c0; }
-.search-box .ico {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #c3d3e8;
-  font-size: 1.05rem;
-  pointer-events: none;
-}
+/* 계산기 목록 섹션은 히어로 바로 아래에서 시작하므로 위 여백을 줄인다 */
+.section-calcs { padding: 20px 0 34px; }
+.section-calcs .section-head { margin-bottom: 12px; }
 
 .section { padding: 44px 0; }
 .section-tight { padding: 28px 0; }
@@ -285,6 +262,38 @@ img { max-width: 100%; height: auto; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
   gap: 18px;
+}
+
+/* 메인 허브: 6종 카드가 첫 화면에 들어오도록 2열(모바일) / 3열(PC) 컴팩트 배치 */
+.calc-grid.is-home {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.is-home .calc-card { gap: 6px; padding: 13px 13px 12px; border-radius: 14px; }
+.is-home .calc-card .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 0.98rem;
+}
+.is-home .calc-card h3 { margin: 0; font-size: 0.9rem; line-height: 1.35; }
+.is-home .calc-card p {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.is-home .calc-card .tags { display: none; }
+
+@media (min-width: 720px) {
+  .calc-grid.is-home { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .is-home .calc-card { gap: 8px; padding: 17px 17px 15px; }
+  .is-home .calc-card .icon { width: 38px; height: 38px; border-radius: 11px; font-size: 1.1rem; }
+  .is-home .calc-card h3 { font-size: 1rem; }
+  .is-home .calc-card p { font-size: 0.86rem; -webkit-line-clamp: 3; }
+  .is-home .calc-card .tags { display: flex; padding-top: 4px; }
 }
 
 .calc-card {
@@ -760,8 +769,12 @@ table.data td.dim { color: var(--muted); }
 
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
-  .hero { padding: 40px 0 46px; }
+  .hero { padding: 18px 0 22px; }
+  .hero p.lead { font-size: 0.88rem; }
   .section { padding: 32px 0; }
+  .section-calcs { padding: 14px 0 26px; }
+  .section-calcs .section-head { align-items: center; }
+  .section-calcs .section-head p { font-size: 0.82rem; }
   .card, .panel-body { padding: 18px; }
   .panel-head { padding: 15px 18px; }
   .page-head { padding: 26px 0 24px; }
@@ -779,25 +792,6 @@ table.data td.dim { color: var(--muted); }
   body { background: #fff; }
   .panel, .card { box-shadow: none; border: 1px solid #ccc; }
 }
-
-/* ---------------- 최근 사용한 계산기 ---------------- */
-.recent-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.recent-list a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: none;
-  box-shadow: var(--shadow-sm);
-}
-.recent-list a:hover { border-color: #bfe9d9; background: #fbfefc; text-decoration: none; }
-.recent-list .recent-time { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
 
 /* 소정급여일수 표에서 현재 조건 강조 */
 table.data tr.is-current td {

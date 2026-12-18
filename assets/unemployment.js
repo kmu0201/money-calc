@@ -14,7 +14,6 @@
   ];
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.CalcHub) CalcHub.recordRecent("unemployment");
     var form = byId("unemployment-form");
     if (!form || !window.FC) return;
 

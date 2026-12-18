@@ -1,12 +1,9 @@
 /* =========================================================
    생활·금융 간편계산기 — 공통 스크립트 (common.js)
-   내비게이션, 최근 사용한 계산기(localStorage), 검색 필터, 입력 도우미
+   내비게이션, 입력 도우미
    ========================================================= */
 (function () {
   "use strict";
-
-  var RECENT_KEY = "calcHub.recent.v1";
-  var RECENT_MAX = 4;
 
   var CALCS = [
     { id: "loan", name: "대출 이자 계산기", href: "./loan.html", icon: "🏦" },
@@ -43,98 +40,6 @@
     qsa(".site-nav a").forEach(function (a) {
       var href = (a.getAttribute("href") || "").split("/").pop();
       if (href === path) a.setAttribute("aria-current", "page");
-    });
-  }
-
-  /* ---------- 최근 사용한 계산기 ---------- */
-  function getRecent() {
-    try {
-      var raw = localStorage.getItem(RECENT_KEY);
-      if (!raw) return [];
-      var list = JSON.parse(raw);
-      if (!Array.isArray(list)) return [];
-      return list.filter(function (item) {
-        return item && calcsById(item.id);
-      }).slice(0, RECENT_MAX);
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function recordRecent(id) {
-    var calc = calcsById(id);
-    if (!calc) return;
-    try {
-      var list = getRecent().filter(function (item) { return item.id !== id; });
-      list.unshift({ id: id, ts: Date.now() });
-      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
-    } catch (e) { /* 저장 불가 환경은 무시 */ }
-  }
-
-  function calcsById(id) {
-    for (var i = 0; i < CALCS.length; i++) if (CALCS[i].id === id) return CALCS[i];
-    return null;
-  }
-
-  function timeAgo(ts) {
-    var diff = Date.now() - ts;
-    if (!ts || diff < 0) return "";
-    var min = Math.floor(diff / 60000);
-    if (min < 1) return "방금 전";
-    if (min < 60) return min + "분 전";
-    var hour = Math.floor(min / 60);
-    if (hour < 24) return hour + "시간 전";
-    var day = Math.floor(hour / 24);
-    return day + "일 전";
-  }
-
-  function renderRecent() {
-    var box = byId("recent-list");
-    if (!box) return;
-    var empty = byId("recent-empty");
-    var list = getRecent();
-    box.innerHTML = "";
-    if (!list.length) {
-      if (empty) empty.classList.add("is-visible");
-      return;
-    }
-    if (empty) empty.classList.remove("is-visible");
-    list.forEach(function (item) {
-      var calc = calcsById(item.id);
-      if (!calc) return;
-      var a = document.createElement("a");
-      a.href = calc.href;
-      a.innerHTML = '<span class="recent-name">' + calc.icon + " " + calc.name + "</span>" +
-        '<span class="recent-time">' + timeAgo(item.ts) + "</span>";
-      box.appendChild(a);
-    });
-  }
-
-  /* ---------- 계산기 검색 ---------- */
-  function initSearch() {
-    var input = byId("calc-search");
-    if (!input) return;
-    var cards = qsa(".calc-card");
-    var empty = byId("search-empty");
-    input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase().replace(/\s+/g, "");
-      var shown = 0;
-      cards.forEach(function (card) {
-        var hay = (card.getAttribute("data-keywords") || "") + " " + (card.textContent || "");
-        hay = hay.toLowerCase().replace(/\s+/g, "");
-        var match = !q || hay.indexOf(q) !== -1;
-        card.style.display = match ? "" : "none";
-        if (match) shown++;
-      });
-      if (empty) empty.classList.toggle("is-visible", shown === 0);
-      var grid = byId("calc-grid");
-      if (grid) grid.style.display = shown === 0 ? "none" : "";
-    });
-    input.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        input.value = "";
-        input.dispatchEvent(new Event("input"));
-      }
     });
   }
 
@@ -191,17 +96,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     markCurrent();
-    initSearch();
-    renderRecent();
     initYear();
     qsa("[data-won-input]").forEach(bindWonInput);
   });
 
   window.CalcHub = {
     CALCS: CALCS,
-    getRecent: getRecent,
-    recordRecent: recordRecent,
-    renderRecent: renderRecent,
     bindWonInput: bindWonInput,
     wonValue: wonValue,
     setText: setText,
