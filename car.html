@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차 취득세·월 유지비 계산기 — 중고차 취득세와 자동차세 (2026)</title>
+<meta name="description" content="중고차 매입가와 시가표준액으로 취득세(승용 7%·경차 4%·승합·화물 5%, 경차·전기차 감면)를 계산하고, 배기량·차령별 자동차세와 연료비·보험료·정비비를 더해 월 평균 유지비를 확인하세요.">
+<meta name="keywords" content="중고차취득세, 자동차취득세계산기, 취등록세, 경차취득세감면, 전기차취득세감면, 자동차세계산, 차령경감, 월유지비계산">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://kmu0201.github.io/money-calc/car.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활·금융 간편계산기">
+<meta property="og:title" content="자동차 취득세·월 유지비 계산기 — 중고차 취득세와 자동차세">
+<meta property="og:description" content="중고차 취득세(경차·전기차 감면 포함)와 자동차세, 연료·보험·정비비를 합친 월 평균 유지비를 2026년 기준으로 계산합니다.">
+<meta property="og:url" content="https://kmu0201.github.io/money-calc/car.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "자동차 취득세·월 유지비 계산기",
+      "url": "https://kmu0201.github.io/money-calc/car.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "중고차 취득세(비영업용 승용차 7%·경차 4%·승합·화물 5%, 경차·전기차 감면)와 자동차세, 월 평균 유지비를 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "생활·금융 간편계산기", "item": "https://kmu0201.github.io/money-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "자동차 취득세·월 유지비 계산기", "item": "https://kmu0201.github.io/money-calc/car.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "중고차를 싸게 샀는데 취득세가 더 나오는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "취득세 과세표준은 신고한 매입가와 시가표준액 중 큰 금액입니다. 지방세법 제10조의5에 따라 신고가액이 시가표준액보다 낮으면 시가표준액으로 과세되므로, 1,000만 원에 샀어도 시가표준액이 1,500만 원이면 1,500만 원의 7%인 105만 원이 취득세가 됩니다. 계약 전에 위택스에서 해당 차량의 시가표준액을 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "경차와 전기차 취득세 감면은 2026년에도 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "경형 승용차는 세율 4%에 산출 취득세 75만 원까지 감면되며 2027년 12월 31일까지 유지됩니다. 전기자동차는 산출 취득세 140만 원까지 감면되고 2026년 12월 31일까지 취득분이 대상입니다. 2027년 이후 전기차 감면은 70만 원으로 줄이는 개편안이 국회 심의 중이지만 아직 확정되지 않았습니다. 하이브리드 감면은 2024년 12월 31일로 종료되었습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차 취득세에 지방교육세도 붙나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 지방세법 제150조 제1호가 자동차 취득세를 지방교육세 납세의무에서 제외하고 있어 비영업용 승용차는 7%만 냅니다. 부동산 취득세에 붙는 지방교육세와 농어촌특별세를 자동차에 더해 8% 이상으로 계산하는 안내는 맞지 않습니다. 매년 내는 자동차세에는 지방교육세 30%가 따로 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차세는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비영업용 승용차는 배기량에 cc당 세액(1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원)을 곱한 뒤, 차령 3년차부터 (차령−2)×5%씩 최대 50%(12년차 이상)를 경감합니다. 여기에 지방교육세 30%를 더합니다. 예를 들어 1,598cc·5년차 차량은 본세 223,720원의 15%를 깎은 190,162원에 지방교육세 57,049원을 더해 연 247,211원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "전기차 자동차세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전기·수소 승용차는 배기량이 없어 비영업용 연 100,000원 정액으로 과세되고 여기에 지방교육세 30%인 30,000원이 붙어 연 130,000원입니다. 차령 경감은 배기량 기준 비영업용 승용차에만 적용되므로 전기차는 차령과 관계없이 130,000원입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">생활·금융 간편계산기<small>무료 계산기 8종</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="./loan.html">대출 이자</a>
+      <a href="./jeonse.html">전월세</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./compound.html">예적금</a>
+      <a href="./car.html">자동차</a>
+      <a href="./card.html">카드공제</a>
+      <a href="./guides.html">가이드</a>
+      <a href="./about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>자동차 취득세·월 유지비 계산기</nav>
+      <h1>자동차 취득세·월 유지비 계산기</h1>
+      <p class="sub">중고차 매입가(또는 시가표준액)로 취득세를 계산하고, 배기량·차령별 자동차세와 연료비·보험료·정비비를 더해 한 달에 얼마 드는지 확인하세요. 경차·전기차·수소차 감면은 2026년 기준으로 반영했습니다.</p>
+      <div class="meta"><span>기준일 2026-12-23</span><span>취득세율·자동차세 2026년 기준</span><span>전기차 감면 2026-12-31까지</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="car-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">차량 조건</h2>
+          <span class="hint">입력하면 바로 계산됩니다</span>
+        </div>
+        <div class="panel-body">
+          <form id="car-form" novalidate>
+            <div class="field">
+              <label for="car-type">차량 구분</label>
+              <select id="car-type">
+                <option value="sedan" selected>비영업용 승용차 (7%)</option>
+                <option value="compact">경형 승용차 (4%, 75만 원 감면)</option>
+                <option value="van">승합·화물 (비영업용, 5%)</option>
+                <option value="ev">전기자동차 (7%, 140만 원 감면)</option>
+                <option value="hydrogen">수소전기자동차 (7%, 140만 원 감면)</option>
+                <option value="hybrid">하이브리드 (7%, 감면 종료)</option>
+              </select>
+              <span class="help" id="exemption-note">비영업용 승용차 세율 7%(지방세법 제12조 제1항 제2호 가목). 자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않습니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="price">차량 매입가</label>
+              <div class="input-unit">
+                <input id="price" type="text" inputmode="numeric" data-won-input value="15,000,000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="help">중고차 계약서상 매매가(부가세 별도 신차는 공급가액)를 넣으세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="std-value">시가표준액 (선택)</label>
+              <div class="input-unit">
+                <input id="std-value" type="text" inputmode="numeric" data-won-input value="" placeholder="모르면 비워 두세요" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="help">위택스에서 조회한 차량 시가표준액. 매입가보다 크면 시가표준액으로 과세됩니다(개인 간 직거래).</span>
+            </div>
+
+            <div class="field">
+              <label for="extra-cost">공채·등록 부대비용 (선택)</label>
+              <div class="input-unit">
+                <input id="extra-cost" type="text" inputmode="numeric" data-won-input value="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="help">지역개발채권 할인 손실, 등록 대행료 등 실제로 부담하는 금액. 시·도 조례에 따라 달라집니다.</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="car-age">차령 (년차)</label>
+                <div class="input-unit">
+                  <input id="car-age" type="number" step="1" min="1" max="30" value="5" inputmode="numeric">
+                  <span class="unit">년</span>
+                </div>
+                <span class="help">2026 − 최초등록연도 + 1 (예: 2022년 등록 → 5년차)</span>
+              </div>
+              <div class="field" id="cc-field">
+                <label for="cc">배기량</label>
+                <div class="input-unit">
+                  <input id="cc" type="number" step="1" min="0" max="10000" value="1598" inputmode="numeric">
+                  <span class="unit">cc</span>
+                </div>
+                <span class="help">자동차세 계산에 쓰입니다.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="annual-km">연간 주행거리</label>
+                <div class="input-unit">
+                  <input id="annual-km" type="number" step="500" min="0" max="200000" value="12000" inputmode="numeric">
+                  <span class="unit">km</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="efficiency" id="efficiency-label">연비 (km/L)</label>
+                <div class="input-unit">
+                  <input id="efficiency" type="number" step="0.1" min="0" max="100" value="12.5" inputmode="decimal">
+                  <span class="unit">km/L</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="fuel-price" id="fuel-price-label">유가 (원/L)</label>
+                <div class="input-unit">
+                  <input id="fuel-price" type="number" step="10" min="0" max="10000" value="1650" inputmode="numeric">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="insurance">연 자동차보험료</label>
+                <div class="input-unit">
+                  <input id="insurance" type="text" inputmode="numeric" data-won-input value="1,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="maintenance">연간 정비·소모품비</label>
+              <div class="input-unit">
+                <input id="maintenance" type="text" inputmode="numeric" data-won-input value="500,000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="help">엔진오일·타이어·보험 자기부담금 등. 중고차는 연 50만~100만 원을 기본으로 잡아 볼 수 있습니다.</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-block" id="reset-btn" type="button">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">계산 결과</h2>
+            <span class="hint" id="type-badge">비영업용 승용차</span>
+          </div>
+          <div class="panel-body">
+            <div class="result-hero accent">
+              <p class="label">월 평균 총 유지비</p>
+              <p class="value"><span id="hero-value">0</span><small>원</small></p>
+              <p class="sub" id="hero-sub"></p>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <p class="k">납부 취득세</p>
+                <p class="v"><span id="stat-acq">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">초기 구매 총비용</p>
+                <p class="v"><span id="stat-initial">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">연간 유지비 합계</p>
+                <p class="v"><span id="stat-annual">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">자동차세 (연, 교육세 포함)</p>
+                <p class="v"><span id="stat-cartax">0</span><em>원</em></p>
+              </div>
+            </div>
+
+            <h3 style="font-size:0.95rem;margin:18px 0 8px;">취득세·초기 비용</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <tbody id="acq-body"></tbody>
+              </table>
+            </div>
+
+            <h3 style="font-size:0.95rem;margin:18px 0 8px;">월 유지비 내역</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <tbody id="cost-body"></tbody>
+              </table>
+            </div>
+            <p class="note warn hidden" id="van-note">승합·화물차의 자동차세는 차종·적재량별 별도 세율이 적용됩니다. 자동차세 항목은 비영업용 승용차 세율 기준 참고값이니 실제 고지서를 확인하세요.</p>
+            <p class="note">자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않습니다. 자동차세는 지자체 조례에 따라 표준세율의 50% 범위에서 달라질 수 있어 실제 고지서와 차이가 날 수 있습니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google AdSense Slot: 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="car-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#acq">취득세 과세표준</a>
+      <a href="#exemption">경차·전기차 감면</a>
+      <a href="#cartax">자동차세</a>
+      <a href="#cost">월 유지비</a>
+      <a href="#example">계산 예시</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <h2 id="acq">중고차 취득세 — 매입가와 시가표준액 중 큰 금액</h2>
+    <p>자동차를 사면 이전등록 때 <strong>취득세</strong>를 냅니다. 과세표준은 실제로 지급한 매입가와 지자체가 정한 <strong>시가표준액</strong> 중 큰 금액입니다(지방세법 제10조의5). 개인 간 직거래는 매입가가 시가표준액보다 낮게 신고되기 쉬워, 시가표준액 기준으로 과세되는 경우가 많습니다. 시가표준액은 차종·제조연도별 기준가격에 경과연수별 잔가율을 곱해 산정하며, 위택스에서 차량 정보로 조회할 수 있습니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>차량 취득세 세율 (2026년, 지방세법 제12조 제1항 제2호)</caption>
+        <thead><tr><th>구분</th><th>세율</th><th>감면 (지방세특례제한법)</th></tr></thead>
+        <tbody>
+          <tr><td>비영업용 승용차</td><td>7%</td><td>없음 (하이브리드 포함)</td></tr>
+          <tr><td>경형 승용차 (경차)</td><td>4%</td><td>산출세액 75만 원까지 감면 (2027-12-31까지)</td></tr>
+          <tr><td>비영업용 승합·화물</td><td>5%</td><td>없음</td></tr>
+          <tr><td>전기자동차</td><td>7%</td><td>산출세액 140만 원까지 감면 (2026-12-31까지 취득분)</td></tr>
+          <tr><td>수소전기자동차</td><td>7%</td><td>산출세액 140만 원까지 감면 (2027-12-31까지)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>신차 견적서의 차량 가격에 부가가치세가 포함되어 있다면, 부가가치세를 뺀 공급가액(가격 ÷ 11 × 10)이 과세표준입니다. 자동차 취득세에는 부동산 취득세와 달리 <strong>지방교육세·농어촌특별세가 붙지 않습니다</strong>(지방세법 제150조 제1호). 비영업용 승용차의 실제 부담률은 7% 그대로입니다.</p>
+
+    <h2 id="exemption">경차·전기차·수소차 감면 — 한도와 끝나는 날</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>2026년 기준 자동차 취득세 감면</caption>
+        <thead><tr><th>대상</th><th>감면 내용</th><th>취득 기한</th></tr></thead>
+        <tbody>
+          <tr><td>경형 승용차 (비영업용)</td><td>75만 원 이하 면제, 초과 시 75만 원 공제</td><td>2027-12-31</td></tr>
+          <tr><td>전기자동차</td><td>140만 원 이하 면제, 초과 시 140만 원 공제</td><td>2026-12-31</td></tr>
+          <tr><td>수소전기자동차 (화물 제외)</td><td>140만 원 이하 면제, 초과 시 140만 원 공제</td><td>2027-12-31</td></tr>
+          <tr><td>하이브리드자동차</td><td>감면 종료</td><td>2024-12-31 종료</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>경차는 세율이 4%로 낮고 75만 원까지 감면되어, 과세표준 1,875만 원까지는 취득세가 0원입니다. 경차 감면은 신차·중고차 구분 없이 적용되며, 취득일부터 1년 안에 영업용으로 쓰면 감면액을 추징합니다. 전기차 140만 원 감면은 <strong>2026년 12월 31일까지 취득한 차</strong>에만 적용됩니다. 행정안전부가 2026년 8월에 낸 지방세제 개편안은 전기차 감면 한도를 70만 원으로 낮춰 2029년까지 연장하는 내용이지만, 2026년 12월 현재 국회 심의 중이라 확정된 값은 아닙니다.</p>
+    <p>감면이 두 가지 이상 겹치면 감면액이 큰 하나만 적용됩니다(지방세특례제한법 제180조). 경형 전기차라면 전기차 감면 140만 원과 경차 감면 75만 원 중 큰 쪽을 받습니다. 감면은 등록할 때 신청해야 받을 수 있으므로, 중고차라면 이전등록 전에 관할 지자체에 감면 적용 여부를 확인하는 것이 좋습니다.</p>
+
+    <h2 id="cartax">자동차세 — 배기량과 차령으로 매년 6월·12월</h2>
+    <p>자동차세는 소유 기간에 따라 매년 6월과 12월에 절반씩 부과됩니다. 비영업용 승용차는 배기량에 cc당 세액을 곱한 뒤 차령에 따라 경감하고, 그 금액의 30%를 지방교육세로 더합니다(지방세법 제127조·제151조).</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>비영업용 승용차 자동차세 표준세율</caption>
+        <thead><tr><th>배기량</th><th>cc당 세액</th><th>1년차 기준 연세액 예시</th></tr></thead>
+        <tbody>
+          <tr><td>1,000cc 이하</td><td>80원</td><td>1,000cc → 80,000원 (+ 지방교육세 24,000원)</td></tr>
+          <tr><td>1,000cc 초과 1,600cc 이하</td><td>140원</td><td>1,598cc → 223,720원 (+ 지방교육세 67,116원)</td></tr>
+          <tr><td>1,600cc 초과</td><td>200원</td><td>2,000cc → 400,000원 (+ 지방교육세 120,000원)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">
+      <code>차령 경감률 = (차령 − 2) × 5% (차령 3년차부터, 최대 50% · 12년차 이상)</code><br>
+      <code>연세액 = 배기량 × cc당 세액 × (1 − 경감률) × 1.3 (지방교육세 30% 포함)</code>
+    </div>
+    <p>차령 1~2년차는 경감이 없고, 3년차 5%부터 매년 5%포인트씩 늘어 12년차에 50%로 멈춥니다. 차령은 연식이 아니라 최초등록일 기준 경과 연수로 계산하며, 하반기 등록 차량은 상·하반기 고지서의 차령이 한 해 다를 수 있습니다. 전기·수소 승용차는 배기량이 없어 비영업용 연 100,000원 정액에 지방교육세 30,000원을 더한 <strong>130,000원</strong>이며 차령 경감은 적용되지 않습니다.</p>
+
+    <h2 id="cost">월 유지비 — 연료비·자동차세·보험료·정비비</h2>
+    <div class="formula">
+      <code>연간 연료비 = 연간 주행거리(km) ÷ 연비(km/L) × 유가(원/L)</code><br>
+      <code>월 평균 유지비 = (연료비 + 자동차세 + 보험료 + 정비비) ÷ 12개월</code>
+    </div>
+    <p>차량을 사고 나서 실제로 지출되는 돈은 보험료와 기름값이 대부분입니다. 중고차는 차령이 높아 자동차세는 줄어들지만, 정비·소모품비가 늘어나는 경우가 많으므로 두 항목을 함께 넣어 비교해 보세요. 초기 구매 총비용에는 차량가, 취득세, 공채·등록 부대비용을 더합니다.</p>
+
+    <h2 id="example">계산 예시 — 1,598cc 5년차 중고차, 1,500만 원</h2>
+    <ol class="steps">
+      <li><strong>취득세:</strong> 매입가 1,500만 원(시가표준액이 더 높으면 그 금액) × 7% = <strong>1,050,000원</strong>.</li>
+      <li><strong>자동차세:</strong> 1,598cc × 140원 = 223,720원. 5년차 경감 15% → 190,162원 + 지방교육세 57,049원 = <strong>247,211원</strong>.</li>
+      <li><strong>연료비:</strong> 연 12,000km ÷ 12.5km/L × 1,650원 = <strong>1,584,000원</strong>.</li>
+      <li><strong>보험·정비:</strong> 보험 100만 원 + 정비 50만 원 = 1,500,000원.</li>
+      <li><strong>연간 합계:</strong> 1,584,000 + 247,211 + 1,500,000 = <strong>3,331,211원</strong>, 월 평균 약 <strong>277,601원</strong>.</li>
+    </ol>
+    <p class="note">초기 구매 총비용은 차량가 1,500만 원 + 취득세 1,050,000원 = 16,050,000원입니다(공채·부대비용 제외).</p>
+
+    <h2 id="caveat">주의할 점</h2>
+    <ul>
+      <li><strong>시가표준액은 매년 바뀝니다.</strong> 이전등록 전에 위택스(서울은 이택스)에서 해당 연식·차종의 시가표준액을 조회해 입력하세요.</li>
+      <li><strong>지자체 조례에 따라 달라집니다.</strong> 자동차세는 조례로 표준세율의 50%까지 올릴 수 있고, 지역개발채권 매입률·면제도 시·도마다 다릅니다.</li>
+      <li><strong>감면은 신청해야 받습니다.</strong> 경차·전기차 감면은 등록 시 신청하지 않으면 고지서에 반영되지 않을 수 있습니다.</li>
+      <li><strong>전기차 감면은 2026년 말 일몰입니다.</strong> 취득일은 잔금지급일과 인도일 중 빠른 날이므로, 연말 등록 일정을 확인하세요.</li>
+      <li><strong>결과는 참고용입니다.</strong> 실제 취득세·자동차세는 관할 지자체의 고지서와 차량 등록 정보를 기준으로 확인하세요.</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>중고차를 싸게 샀는데 취득세가 더 나오는 이유는 무엇인가요?</summary>
+        <div><p>취득세 과세표준은 신고한 매입가와 시가표준액 중 큰 금액입니다. 지방세법 제10조의5에 따라 신고가액이 시가표준액보다 낮으면 시가표준액으로 과세되므로, 1,000만 원에 샀어도 시가표준액이 1,500만 원이면 1,500만 원의 7%인 105만 원이 취득세가 됩니다. 계약 전에 위택스에서 해당 차량의 시가표준액을 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>경차와 전기차 취득세 감면은 2026년에도 있나요?</summary>
+        <div><p>경형 승용차는 세율 4%에 산출 취득세 75만 원까지 감면되며 2027년 12월 31일까지 유지됩니다. 전기자동차는 산출 취득세 140만 원까지 감면되고 2026년 12월 31일까지 취득분이 대상입니다. 2027년 이후 전기차 감면은 70만 원으로 줄이는 개편안이 국회 심의 중이지만 아직 확정되지 않았습니다. 하이브리드 감면은 2024년 12월 31일로 종료되었습니다.</p></div>
+      </details>
+      <details>
+        <summary>자동차 취득세에 지방교육세도 붙나요?</summary>
+        <div><p>아닙니다. 지방세법 제150조 제1호가 자동차 취득세를 지방교육세 납세의무에서 제외하고 있어 비영업용 승용차는 7%만 냅니다. 부동산 취득세에 붙는 지방교육세와 농어촌특별세를 자동차에 더해 8% 이상으로 계산하는 안내는 맞지 않습니다. 매년 내는 자동차세에는 지방교육세 30%가 따로 붙습니다.</p></div>
+      </details>
+      <details>
+        <summary>자동차세는 어떻게 계산하나요?</summary>
+        <div><p>비영업용 승용차는 배기량에 cc당 세액(1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원)을 곱한 뒤, 차령 3년차부터 (차령−2)×5%씩 최대 50%(12년차 이상)를 경감합니다. 여기에 지방교육세 30%를 더합니다. 예를 들어 1,598cc·5년차 차량은 본세 223,720원의 15%를 깎은 190,162원에 지방교육세 57,049원을 더해 연 247,211원입니다.</p></div>
+      </details>
+      <details>
+        <summary>전기차 자동차세는 얼마인가요?</summary>
+        <div><p>전기·수소 승용차는 배기량이 없어 비영업용 연 100,000원 정액으로 과세되고 여기에 지방교육세 30%인 30,000원이 붙어 연 130,000원입니다. 차령 경감은 배기량 기준 비영업용 승용차에만 적용되므로 전기차는 차령과 관계없이 130,000원입니다.</p></div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">이 계산기와 함께 읽는 가이드</h2>
+      <p class="small muted">중고차 취득세 과세표준과 시가표준액, 경차·전기차 감면 일몰, 자동차세 차령 경감과 유지비 계산법을 정리했습니다.</p>
+      <div class="related">
+        <a href="./guide-car.html">자동차 취득세·유지비 가이드</a>
+        <a href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related">
+      <a href="./card.html">카드 소득공제 계산기</a>
+      <a href="./salary.html">연봉 실수령액 계산기</a>
+      <a href="./loan.html">대출 이자 계산기</a>
+      <a href="./jeonse.html">전월세 전환율 계산기</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">₩</span>
+          <span class="brand-text">생활·금융 간편계산기<small>무료 계산기 8종</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./compound.html">예적금 복리 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./card.html">카드 소득공제 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>기준일 2026-12-23</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script src="./common.js"></script>
+<script src="./assets/car.js"></script>
+</body>
+</html>

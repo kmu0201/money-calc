@@ -20,6 +20,8 @@ PAGES = {
     "unemployment.html": "assets/unemployment.js",
     "salary.html": "assets/salary.js",
     "compound.html": "assets/compound.js",
+    "car.html": "assets/car.js",
+    "card.html": "assets/card.js",
 }
 
 
@@ -175,7 +177,8 @@ for page, script in PAGES.items():
 
     problems = []
     hero_id = {"loan.html": "hero-value", "jeonse.html": "hero-value", "severance.html": "gross-pay",
-               "unemployment.html": "daily", "salary.html": "net-monthly", "compound.html": "maturity"}[page]
+               "unemployment.html": "daily", "salary.html": "net-monthly", "compound.html": "maturity",
+               "car.html": "hero-value", "card.html": "hero-value"}[page]
     hero_text = json.loads(ctx.eval(f"JSON.stringify((__els[{hero_id!r}]||{{}}).textContent || '')"))
     out["hero"] = hero_text
     if not hero_text.strip():
@@ -188,7 +191,8 @@ for page, script in PAGES.items():
         if not out["detail"].strip() and "early" not in out["schedule"]:
             pass
     detail_id = {"jeonse.html": "detail-body", "severance.html": "detail-body",
-                 "salary.html": "deduction-body", "compound.html": "detail-body"}.get(page)
+                 "salary.html": "deduction-body", "compound.html": "detail-body",
+                 "car.html": "acq-body", "card.html": "detail-body"}.get(page)
     if detail_id:
         detail_html = json.loads(ctx.eval(f"JSON.stringify((__els[{detail_id!r}]||{{}}).innerHTML || '')"))
         if not detail_html.strip():
@@ -198,6 +202,8 @@ for page, script in PAGES.items():
             problems.append("수급일수 표 강조 없음")
     if page == "compound.html" and out["compare"].count("tax-option") < 3:
         problems.append("과세 비교 미생성")
+    if page == "card.html" and "소득공제" not in out["detail"]:
+        problems.append("상세 내역 미생성")
 
     results.append((page, out["hero"], len(out["detail"]), len(out["schedule"])))
     if problems:

@@ -11,7 +11,9 @@
     { id: "severance", name: "퇴직금 계산기", href: "./severance.html", icon: "📄" },
     { id: "unemployment", name: "실업급여 계산기", href: "./unemployment.html", icon: "🧾" },
     { id: "salary", name: "연봉 실수령액 계산기", href: "./salary.html", icon: "💰" },
-    { id: "compound", name: "예적금 복리 계산기", href: "./compound.html", icon: "📈" }
+    { id: "compound", name: "예적금 복리 계산기", href: "./compound.html", icon: "📈" },
+    { id: "car", name: "자동차 취득세·월 유지비 계산기", href: "./car.html", icon: "🚗" },
+    { id: "card", name: "카드 소득공제 계산기", href: "./card.html", icon: "💳" }
   ];
 
   function byId(id) { return document.getElementById(id); }

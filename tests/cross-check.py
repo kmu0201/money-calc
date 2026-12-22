@@ -77,6 +77,72 @@ checks.append(("전월세 법정 월세", s["legalMonthly"], 250_000_000 * 0.052
 s = js("FC.unemployment({age:58,insuredMonths:150,monthlyWage:4100000})")
 checks.append(("구직급여 총액", s["total"], 68_100 * 270, 1))
 
+# 9) 자동차 취득세·자동차세 (파이썬 독립 계산)
+def car_tax_acq(price, std, rate, limit):
+    base = max(price, std)
+    gross = int(base * rate // 10) * 10
+    return gross, max(0, gross - min(gross, limit))
+
+gross, tax = car_tax_acq(15_000_000, 0, 0.07, 0)
+s = js("FC.carCost({carType:'sedan',price:15000000})")
+checks.append(("자동차 취득세(승용 7%)", s["acquisitionTax"], tax, 0))
+
+gross, tax = car_tax_acq(22_000_000, 0, 0.04, 750_000)
+s = js("FC.carCost({carType:'compact',price:22000000})")
+checks.append(("경차 취득세(4%−75만)", s["acquisitionTax"], tax, 0))
+
+gross, tax = car_tax_acq(40_000_000, 0, 0.07, 1_400_000)
+s = js("FC.carCost({carType:'ev',price:40000000})")
+checks.append(("전기차 취득세(7%−140만)", s["acquisitionTax"], tax, 0))
+
+cc, age = 1598, 5
+base_tax = cc * 140
+disc = min(0.5, max(0.0, (age - 2) * 0.05)) if age >= 3 else 0.0
+expected_car_tax = round(base_tax * (1 - disc) * 1.3)
+s = js(f"FC.carCost({{carType:'sedan',cc:{cc},age:{age}}})")
+checks.append(("자동차세 1,598cc 5년차", s["annualCarTax"], expected_car_tax, 0))
+
+s = js("FC.carCost({carType:'ev',cc:0,age:10})")
+checks.append(("전기차 자동차세 정액", s["annualCarTax"], 130_000, 0))
+
+s = js("FC.carCost({carType:'sedan',price:15000000,cc:1598,age:5,annualKm:12000,efficiency:12.5,fuelPrice:1650,insurance:1000000,maintenance:500000})")
+checks.append(("연간 연료비", s["fuelCost"], 12000 / 12.5 * 1650, 1))
+
+# 10) 카드 소득공제 (파이썬 독립 계산)
+def card_ded(salary, credit, debit, trad, transit, culture=0, children=0):
+    low = salary <= 70_000_000
+    if not low:
+        culture = 0
+    threshold = salary * 0.25
+    buckets = [
+        (credit, 0.15), (debit, 0.30), (culture, 0.30), (trad, 0.40), (transit, 0.40),
+    ]
+    remaining = min(threshold, credit + debit + trad + transit + culture)
+    ded = 0.0
+    for amount, rate in buckets:
+        used = min(amount, remaining)
+        remaining -= used
+        ded += (amount - used) * rate
+    base = ([3_000_000, 3_500_000, 4_000_000] if low else [2_500_000, 2_750_000, 3_000_000])[min(children, 2)]
+    extra_lim = 3_000_000 if low else 2_000_000
+    special = trad * 0.40 + transit * 0.40 + culture * 0.30
+    base_ded = min(ded, base)
+    extra = min(max(0.0, ded - base), special, extra_lim)
+    return ded, base_ded + extra
+
+for args in [
+    (40_000_000, 6_000_000, 3_000_000, 0, 0),
+    (40_000_000, 4_000_000, 4_000_000, 4_000_000, 0),
+    (50_000_000, 18_000_000, 6_000_000, 2_000_000, 1_000_000),
+    (50_000_000, 12_500_000, 20_000_000, 10_000_000, 2_000_000),
+    (80_000_000, 20_000_000, 10_000_000, 3_000_000, 1_000_000),
+]:
+    salary, credit, debit, trad, transit = args
+    ded, total = card_ded(*args)
+    s = js(f"FC.cardDeduction({{totalSalary:{salary},credit:{credit},debit:{debit},traditional:{trad},transit:{transit}}})")
+    checks.append((f"카드공제 공제가능금액 {salary/10000:.0f}만", s["deductionBeforeLimit"], ded, 1))
+    checks.append((f"카드공제 최종 {salary/10000:.0f}만", s["totalDeduction"], total, 1))
+
 fails = 0
 for name, actual, expected, tol in checks:
     diff = abs(actual - expected)

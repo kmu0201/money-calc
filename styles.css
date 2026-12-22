@@ -179,7 +179,7 @@ img { max-width: 100%; height: auto; }
   box-shadow: 0 -6px 0 var(--navy), 0 6px 0 var(--navy);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute;
@@ -264,7 +264,7 @@ img { max-width: 100%; height: auto; }
   gap: 18px;
 }
 
-/* 메인 허브: 6종 카드가 첫 화면에 들어오도록 2열(모바일) / 3열(PC) 컴팩트 배치 */
+/* 메인 허브: 8종 카드를 첫 화면에 들어오게 2열(모바일) / 3열(태블릿) / 4열×2행(PC) 컴팩트 배치 */
 .calc-grid.is-home {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -294,6 +294,10 @@ img { max-width: 100%; height: auto; }
   .is-home .calc-card h3 { font-size: 1rem; }
   .is-home .calc-card p { font-size: 0.86rem; -webkit-line-clamp: 3; }
   .is-home .calc-card .tags { display: flex; padding-top: 4px; }
+}
+
+@media (min-width: 1040px) {
+  .calc-grid.is-home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .calc-card {

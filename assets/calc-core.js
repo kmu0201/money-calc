@@ -30,7 +30,41 @@ var FC = (function () {
       { years: 10, base: 5000000, per: 2000000, from: 5 },
       { years: 20, base: 15000000, per: 2500000, from: 10 },
       { years: Infinity, base: 40000000, per: 3000000, from: 20 }
-    ]
+    ],
+    // 자동차세(지방세법 §127①1·2·3, §151①7): 비영업용 승용차 cc당 세액, 차령 3년차부터 연 5% 최대 50%(12년차)
+    car: {
+      ccBrackets: [
+        { upTo: 1000, rate: 80 },
+        { upTo: 1600, rate: 140 },
+        { upTo: Infinity, rate: 200 }
+      ],
+      flatEvAnnual: 100000,   // 전기·수소 승용차 정액(비영업용)
+      educationRate: 0.3,     // 자동차세액의 30% 지방교육세
+      ageDiscountStart: 3,    // 차령 3년 이상부터 경감
+      ageDiscountStep: 0.05,  // 매년 5%p
+      ageDiscountMax: 0.5,    // 최대 50%
+      ageCap: 12              // 차령 12년 초과는 12년으로 봄
+    },
+    // 신용카드 등 사용금액 소득공제(조세특례제한법 §126의2, 2026년 귀속)
+    card: {
+      thresholdRate: 0.25,    // 최저사용금액 = 총급여의 25%
+      rates: { credit: 0.15, debit: 0.30, traditional: 0.40, transit: 0.40, culture: 0.30 },
+      incomeSplit: 70000000,
+      baseLimitLow: [3000000, 3500000, 4000000],   // 총급여 7천만 원 이하: 자녀등 0 / 1 / 2명 이상
+      baseLimitHigh: [2500000, 2750000, 3000000],  // 총급여 7천만 원 초과
+      extraLimitLow: 3000000,
+      extraLimitHigh: 2000000
+    }
+  };
+
+  // 자동차 취득세 차종 구분(지방세법 §12①2, 지방세특례제한법 §66④·§67①, 2026년 기준)
+  var CAR_TYPES = {
+    sedan: { name: "비영업용 승용차", rate: 0.07, exemption: 0, flatTax: false },
+    compact: { name: "경형 승용차", rate: 0.04, exemption: 750000, flatTax: false },
+    van: { name: "승합·화물(비영업용)", rate: 0.05, exemption: 0, flatTax: false },
+    ev: { name: "전기자동차", rate: 0.07, exemption: 1400000, flatTax: true },
+    hydrogen: { name: "수소전기자동차", rate: 0.07, exemption: 1400000, flatTax: true },
+    hybrid: { name: "하이브리드", rate: 0.07, exemption: 0, flatTax: false }
   };
 
   // 소득세 기본세율 (2026년 귀속, 소득세법 §55)
@@ -627,9 +661,211 @@ var FC = (function () {
     };
   }
 
+  /* =========================================================
+     7. 자동차 취득세·자동차세·월 유지비 (2026)
+     - 취득세: 과세표준 = max(매입가, 시가표준액), 세율 7%(승용)·5%(승합·화물)·4%(경차)
+       경차 75만 원, 전기차 140만 원(2026-12-31까지), 수소차 140만 원(2027-12-31까지) 감면
+       하이브리드 감면은 2024-12-31 종료(일반 승용 7%)
+     - 자동차세: 배기량×cc당 세액, 차령 3년차부터 (n-2)×5% 경감(최대 50%), 지방교육세 30%
+       전기·수소 승용차는 정액 100,000원 + 지방교육세 30%(차령 경감 없음)
+     ========================================================= */
+  function carCost(input) {
+    var type = CAR_TYPES[input.carType] ? input.carType : "sedan";
+    var def = CAR_TYPES[type];
+    var price = Math.max(0, num(input.price));
+    var standardValue = Math.max(0, num(input.standardValue));
+    var taxableBase = Math.max(price, standardValue);
+    var grossTax = floorUnit(taxableBase * def.rate, 10);
+    var exemption = Math.min(grossTax, def.exemption);
+    var acquisitionTax = Math.max(0, grossTax - exemption);
+    var extraCost = Math.max(0, num(input.extraCost));
+    var initialTotal = price + acquisitionTax + extraCost;
+
+    var age = Math.max(1, Math.round(num(input.age, 1)));
+    var cc = Math.max(0, num(input.cc));
+    var baseAnnualTax, discountRate = 0, discountedTax, educationTax, annualCarTax;
+    if (def.flatTax) {
+      baseAnnualTax = RATES.car.flatEvAnnual;
+      discountedTax = baseAnnualTax;
+    } else {
+      var perCc = 200;
+      for (var i = 0; i < RATES.car.ccBrackets.length; i++) {
+        if (cc <= RATES.car.ccBrackets[i].upTo) { perCc = RATES.car.ccBrackets[i].rate; break; }
+      }
+      baseAnnualTax = cc * perCc;
+      var n = clamp(age, 2, RATES.car.ageCap);
+      discountRate = n >= RATES.car.ageDiscountStart
+        ? Math.min(RATES.car.ageDiscountMax, (n - 2) * RATES.car.ageDiscountStep)
+        : 0;
+      discountedTax = baseAnnualTax * (1 - discountRate);
+    }
+    educationTax = discountedTax * RATES.car.educationRate;
+    annualCarTax = round(discountedTax + educationTax);
+
+    var annualKm = Math.max(0, num(input.annualKm));
+    var efficiency = Math.max(0, num(input.efficiency));
+    var fuelPrice = Math.max(0, num(input.fuelPrice));
+    var fuelCost = efficiency > 0 ? (annualKm / efficiency) * fuelPrice : 0;
+    var insurance = Math.max(0, num(input.insurance));
+    var maintenance = Math.max(0, num(input.maintenance));
+    var annualTotal = fuelCost + annualCarTax + insurance + maintenance;
+
+    return {
+      carType: type,
+      typeName: def.name,
+      rate: def.rate,
+      price: price,
+      standardValue: standardValue,
+      taxableBase: taxableBase,
+      grossTax: grossTax,
+      exemptionLimit: def.exemption,
+      exemption: exemption,
+      acquisitionTax: acquisitionTax,
+      extraCost: extraCost,
+      initialTotal: initialTotal,
+      age: age,
+      cc: cc,
+      flatTax: def.flatTax,
+      baseAnnualTax: baseAnnualTax,
+      discountRate: discountRate,
+      discountedTax: discountedTax,
+      educationTax: educationTax,
+      annualCarTax: annualCarTax,
+      annualKm: annualKm,
+      efficiency: efficiency,
+      fuelPrice: fuelPrice,
+      fuelCost: fuelCost,
+      insurance: insurance,
+      maintenance: maintenance,
+      annualTotal: annualTotal,
+      monthlyTotal: annualTotal / 12,
+      isVan: type === "van"
+    };
+  }
+
+  /* =========================================================
+     8. 신용카드 등 사용금액 소득공제 (2026년 귀속)
+     - 최저사용금액(총급여 25%)을 공제율이 낮은 순서(신용 15% → 체크·현금·문화체육 30%
+       → 전통시장·대중교통 40%)로 차감한 뒤 공제가능금액 계산
+     - 기본 한도(총급여 7천만 원 이하 300만 / 초과 250만, 자녀등 1명 50만·25만, 2명 이상 100만·50만 가산)
+     - 추가공제 = min(한도 초과금액, 전통시장·대중교통(+문화체육) 공제액, 추가 한도 300만/200만)
+     ========================================================= */
+  function cardDeduction(input) {
+    var C = RATES.card;
+    var totalSalary = Math.max(0, num(input.totalSalary));
+    var children = clamp(Math.round(num(input.children)), 0, 2);
+    var lowIncome = totalSalary <= C.incomeSplit;
+    var credit = Math.max(0, num(input.credit));
+    var debit = Math.max(0, num(input.debit));
+    var traditional = Math.max(0, num(input.traditional));
+    var transit = Math.max(0, num(input.transit));
+    var culture = lowIncome ? Math.max(0, num(input.culture)) : 0;
+
+    var threshold = totalSalary * C.thresholdRate;
+    var totalUse = credit + debit + traditional + transit + culture;
+    var overThreshold = Math.max(0, totalUse - threshold);
+
+    var remaining = Math.min(threshold, totalUse);
+    function consume(amount) {
+      var used = Math.min(amount, remaining);
+      remaining -= used;
+      return amount - used;
+    }
+    var creditExcess = consume(credit);
+    var debitExcess = consume(debit);
+    var cultureExcess = consume(culture);
+    var traditionalExcess = consume(traditional);
+    var transitExcess = consume(transit);
+
+    var deductionBeforeLimit = creditExcess * C.rates.credit + debitExcess * C.rates.debit +
+      cultureExcess * C.rates.culture + traditionalExcess * C.rates.traditional + transitExcess * C.rates.transit;
+
+    var baseLimit = lowIncome ? C.baseLimitLow[children] : C.baseLimitHigh[children];
+    var extraLimit = lowIncome ? C.extraLimitLow : C.extraLimitHigh;
+    var baseDeduction = Math.min(deductionBeforeLimit, baseLimit);
+    var limitExcess = Math.max(0, deductionBeforeLimit - baseLimit);
+    var specialDeduction = traditional * C.rates.traditional + transit * C.rates.transit +
+      culture * C.rates.culture;
+    var extraDeduction = Math.min(limitExcess, specialDeduction, extraLimit);
+    var totalDeduction = baseDeduction + extraDeduction;
+    var remainingBase = Math.max(0, baseLimit - deductionBeforeLimit);
+    var remainingExtra = Math.max(0, extraLimit - extraDeduction);
+
+    var tips = [];
+    if (totalSalary <= 0) {
+      tips.push({ type: "info", text: "총급여를 입력하면 예상 소득공제액을 계산합니다." });
+    } else if (totalUse <= threshold) {
+      tips.push({
+        type: "warn",
+        text: "아직 최저사용금액(총급여의 25%)보다 " + formatWon(threshold - totalUse) + "원 적게 썼습니다. 공제는 25%를 넘는 금액부터 시작되므로 지금은 소득공제가 0원입니다. 문턱을 채우기 전까지는 카드 포인트·할인 혜택 위주로 쓰는 편이 유리합니다."
+      });
+      tips.push({
+        type: "info",
+        text: "문턱을 넘긴 금액부터는 체크카드·현금영수증(30%)이 신용카드(15%)보다 두 배 유리하고, 전통시장·대중교통은 40%입니다."
+      });
+    } else if (deductionBeforeLimit < baseLimit) {
+      var need = Math.ceil(remainingBase / C.rates.debit);
+      tips.push({
+        type: "good",
+        text: "기본 한도까지 " + formatWon(remainingBase) + "원 여유가 있습니다. 체크카드·현금영수증(30%)으로 약 " + formatWon(need) + "원을 더 쓰면 기본 한도를 채울 수 있습니다. 전통시장·대중교통(40%)이면 더 적은 지출로 채워집니다."
+      });
+    } else if (remainingExtra > 0) {
+      var needSpecial = Math.ceil(remainingExtra / C.rates.traditional);
+      tips.push({
+        type: "good",
+        text: "기본 한도를 채웠고 추가 공제로 " + formatWon(extraDeduction) + "원이 더 인정됩니다. 추가 한도가 " + formatWon(remainingExtra) + "원 남아 있습니다. 전통시장·대중교통(40%)으로 약 " + formatWon(needSpecial) + "원을 더 쓰면 추가 한도까지 채울 수 있습니다."
+      });
+    } else {
+      tips.push({
+        type: "info",
+        text: "기본 한도와 추가 한도를 모두 채웠습니다. 더 쓴 금액은 소득공제가 늘지 않으니 카드 포인트·할인 혜택 위주로 고르세요."
+      });
+    }
+    if (lowIncome && culture <= 0) {
+      tips.push({
+        type: "info",
+        text: "도서·신문·공연·영화·박물관·미술관·수영장·체력단련장 이용료(문화체육 사용분)도 30% 공제 대상이며, 추가 한도(300만 원)에 함께 포함됩니다."
+      });
+    }
+
+    return {
+      totalSalary: totalSalary,
+      children: children,
+      lowIncome: lowIncome,
+      credit: credit,
+      debit: debit,
+      traditional: traditional,
+      transit: transit,
+      culture: culture,
+      threshold: threshold,
+      totalUse: totalUse,
+      overThreshold: overThreshold,
+      excess: {
+        credit: creditExcess,
+        debit: debitExcess,
+        culture: cultureExcess,
+        traditional: traditionalExcess,
+        transit: transitExcess
+      },
+      deductionBeforeLimit: deductionBeforeLimit,
+      baseLimit: baseLimit,
+      extraLimit: extraLimit,
+      baseDeduction: baseDeduction,
+      limitExcess: limitExcess,
+      specialDeduction: specialDeduction,
+      extraDeduction: extraDeduction,
+      totalDeduction: totalDeduction,
+      remainingBase: remainingBase,
+      remainingExtra: remainingExtra,
+      excessRate: totalUse > 0 ? totalDeduction / totalUse : 0,
+      tips: tips
+    };
+  }
+
   /* ---------------- 노출 ---------------- */
   return {
     RATES: RATES,
+    CAR_TYPES: CAR_TYPES,
     TAX_BRACKETS: TAX_BRACKETS,
     TAX_TYPES: TAX_TYPES,
     formatWon: formatWon,
@@ -646,7 +882,9 @@ var FC = (function () {
     savings: savings,
     incomeTax: incomeTax,
     earnedIncomeDeduction: earnedIncomeDeduction,
-    earnedIncomeTaxCredit: earnedIncomeTaxCredit
+    earnedIncomeTaxCredit: earnedIncomeTaxCredit,
+    carCost: carCost,
+    cardDeduction: cardDeduction
   };
 })();
 

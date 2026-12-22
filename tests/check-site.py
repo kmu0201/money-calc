@@ -209,7 +209,8 @@ for path in ROOT.rglob("*"):
 
 # 9) 계산기 페이지에 광고 슬롯 주석이 있는지
 for name in ["index.html", "loan.html", "jeonse.html", "severance.html",
-             "unemployment.html", "salary.html", "compound.html"]:
+             "unemployment.html", "salary.html", "compound.html",
+             "car.html", "card.html"]:
     body = (ROOT / name).read_text(encoding="utf-8")
     if "Google AdSense Slot:" not in body:
         errors.append(f"{name}: AdSense 슬롯 주석 없음")
@@ -224,6 +225,7 @@ PAGE_SCRIPTS = {
     "loan.html": "assets/loan.js", "jeonse.html": "assets/jeonse.js",
     "severance.html": "assets/severance.js", "unemployment.html": "assets/unemployment.js",
     "salary.html": "assets/salary.js", "compound.html": "assets/compound.js",
+    "car.html": "assets/car.js", "card.html": "assets/card.js",
 }
 for name, script in PAGE_SCRIPTS.items():
     src = (ROOT / script).read_text(encoding="utf-8")

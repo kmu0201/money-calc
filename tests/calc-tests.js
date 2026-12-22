@@ -348,6 +348,118 @@
       near(d.effectiveRate, 3.0, 0.01, "세전 실효수익률");
     });
 
+    /* ---------- 자동차 취득세·유지비 ---------- */
+    check("취득세: 비영업용 승용 7%와 시가표준액 과세", function () {
+      var a = FC.carCost({ carType: "sedan", price: 15000000 });
+      near(a.grossTax, 1050000, 0, "1,500만×7%");
+      near(a.acquisitionTax, 1050000, 0, "납부 취득세");
+      var b = FC.carCost({ carType: "sedan", price: 10000000, standardValue: 15000000 });
+      ok(b.taxableBase === 15000000, "시가표준액이 더 크면 시가표준액");
+      near(b.acquisitionTax, 1050000, 0, "시가표준액 기준 세액");
+    });
+
+    check("취득세: 경차 4%와 75만 원 감면", function () {
+      var a = FC.carCost({ carType: "compact", price: 15000000 });
+      near(a.grossTax, 600000, 0, "1,500만×4%");
+      near(a.acquisitionTax, 0, 0, "75만 이하 전액 면제");
+      var b = FC.carCost({ carType: "compact", price: 22000000 });
+      near(b.grossTax, 880000, 0, "2,200만×4%");
+      near(b.acquisitionTax, 130000, 0, "75만 원 공제 후");
+    });
+
+    check("취득세: 승합·화물 5%, 전기·수소 140만 원 감면, 하이브리드 감면 없음", function () {
+      near(FC.carCost({ carType: "van", price: 20000000 }).acquisitionTax, 1000000, 0, "승합·화물 5%");
+      near(FC.carCost({ carType: "ev", price: 40000000 }).acquisitionTax, 1400000, 0, "전기차 2,800,000 − 1,400,000");
+      near(FC.carCost({ carType: "hydrogen", price: 20000000 }).acquisitionTax, 0, 0, "수소차 140만 이하 면제");
+      near(FC.carCost({ carType: "hybrid", price: 40000000 }).acquisitionTax, 2800000, 0, "하이브리드 7% 그대로");
+    });
+
+    check("자동차세: 1,598cc 5년차 경감 15% + 지방교육세 30%", function () {
+      var r = FC.carCost({ carType: "sedan", cc: 1598, age: 5 });
+      near(r.baseAnnualTax, 223720, 0, "본세");
+      near(r.discountRate, 0.15, 0.0001, "경감률");
+      near(r.annualCarTax, 247211, 0, "연세액");
+      var n = FC.carCost({ carType: "sedan", cc: 2000, age: 12 });
+      near(n.discountRate, 0.5, 0.0001, "12년차 50%");
+      near(n.annualCarTax, 260000, 0, "2,000cc 12년차");
+      var y = FC.carCost({ carType: "sedan", cc: 1000, age: 2 });
+      near(y.discountRate, 0, 0.0001, "2년차 경감 없음");
+      near(y.annualCarTax, 104000, 0, "1,000cc 2년차");
+    });
+
+    check("자동차세: 전기차는 정액 13만 원(차령 경감 없음)", function () {
+      var r = FC.carCost({ carType: "ev", cc: 0, age: 10 });
+      near(r.baseAnnualTax, 100000, 0, "정액 본세");
+      near(r.discountRate, 0, 0, "경감 없음");
+      near(r.annualCarTax, 130000, 0, "연 130,000원");
+    });
+
+    check("월 유지비: 연료비와 초기 구매 총비용", function () {
+      var r = FC.carCost({ carType: "sedan", price: 15000000, extraCost: 300000, age: 5, cc: 1598,
+        annualKm: 12000, efficiency: 12.5, fuelPrice: 1650, insurance: 1000000, maintenance: 500000 });
+      near(r.fuelCost, 1584000, 0, "연료비");
+      near(r.initialTotal, 16350000, 0, "초기 구매 총비용");
+      near(r.annualTotal, 1584000 + 247211 + 1000000 + 500000, 1, "연간 합계");
+      near(r.monthlyTotal, r.annualTotal / 12, 0.01, "월 평균");
+    });
+
+    /* ---------- 카드 소득공제 (2026년 귀속) ---------- */
+    check("카드공제: 최저사용금액 25% 미달이면 0원", function () {
+      var r = FC.cardDeduction({ totalSalary: 40000000, credit: 6000000, debit: 3000000 });
+      near(r.threshold, 10000000, 0, "최저사용금액");
+      near(r.totalDeduction, 0, 0, "공제 0");
+      ok(r.tips[0].type === "warn", "미달 팁");
+    });
+
+    check("카드공제: 25% 초과분에 공제율 적용, 기본 한도 이내", function () {
+      var r = FC.cardDeduction({ totalSalary: 40000000, credit: 12000000, debit: 2000000 });
+      near(r.deductionBeforeLimit, 2000000 * 0.15 + 2000000 * 0.30, 1, "공제가능금액");
+      near(r.totalDeduction, 900000, 1, "최종 공제");
+      near(r.remainingBase, 2100000, 1, "남은 기본 한도");
+    });
+
+    check("카드공제: 신용 → 체크 → 전통시장 순으로 25% 차감", function () {
+      var r = FC.cardDeduction({ totalSalary: 40000000, credit: 4000000, debit: 4000000, traditional: 4000000 });
+      near(r.excess.credit, 0, 0, "신용 초과분 0");
+      near(r.excess.debit, 0, 0, "체크 초과분 0");
+      near(r.excess.traditional, 2000000, 0, "전통시장 초과분 200만");
+      near(r.deductionBeforeLimit, 800000, 1, "2,000,000×40%");
+      near(r.totalDeduction, 800000, 1, "최종 공제");
+    });
+
+    check("카드공제: 기본 한도 + 추가 공제(전통시장·대중교통)", function () {
+      var r = FC.cardDeduction({ totalSalary: 50000000, credit: 18000000, debit: 6000000, traditional: 2000000, transit: 1000000 });
+      near(r.deductionBeforeLimit, 3825000, 1, "공제가능금액");
+      near(r.baseDeduction, 3000000, 0, "기본 공제 300만");
+      near(r.limitExcess, 825000, 1, "한도 초과금액");
+      near(r.specialDeduction, 1200000, 0, "전통·대중 공제액");
+      near(r.extraDeduction, 825000, 1, "추가 공제");
+      near(r.totalDeduction, 3825000, 1, "최종 공제");
+    });
+
+    check("카드공제: 추가 한도 300만 원 상한", function () {
+      var r = FC.cardDeduction({ totalSalary: 50000000, credit: 12500000, debit: 20000000, traditional: 10000000, transit: 2000000 });
+      near(r.deductionBeforeLimit, 6000000 + 4000000 + 800000, 1, "공제가능금액");
+      near(r.extraDeduction, 3000000, 0, "추가 공제 300만 상한");
+      near(r.totalDeduction, 6000000, 0, "기본 300만 + 추가 300만");
+    });
+
+    check("카드공제: 2026년 자녀 가산 한도와 고소득 구간", function () {
+      var low = FC.cardDeduction({ totalSalary: 50000000, children: 2 });
+      near(low.baseLimit, 4000000, 0, "7천만 이하 자녀 2명");
+      near(FC.cardDeduction({ totalSalary: 80000000, children: 0 }).baseLimit, 2500000, 0, "7천만 초과 0명");
+      near(FC.cardDeduction({ totalSalary: 80000000, children: 1 }).baseLimit, 2750000, 0, "7천만 초과 1명");
+      near(FC.cardDeduction({ totalSalary: 80000000, children: 2 }).baseLimit, 3000000, 0, "7천만 초과 2명 이상");
+      near(FC.cardDeduction({ totalSalary: 80000000, children: 0 }).extraLimit, 2000000, 0, "추가 한도 200만");
+    });
+
+    check("카드공제: 문화체육은 7천만 이하만 30% 별도 적용", function () {
+      var low = FC.cardDeduction({ totalSalary: 50000000, credit: 12500000, culture: 2000000 });
+      near(low.deductionBeforeLimit, 600000, 0, "문화체육 200만×30%");
+      var high = FC.cardDeduction({ totalSalary: 80000000, credit: 20000000, culture: 2000000 });
+      near(high.culture, 0, 0, "7천만 초과는 별도 적용 안 함");
+    });
+
     /* ---------- 공통 ---------- */
     check("금액 포맷", function () {
       ok(FC.formatWon(1234567) === "1,234,567", "천단위");
