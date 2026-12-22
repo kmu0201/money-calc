@@ -20,8 +20,10 @@
       annualKm: byId("annual-km"),
       efficiency: byId("efficiency"),
       efficiencyLabel: byId("efficiency-label"),
+      efficiencyUnit: byId("efficiency-unit"),
       fuelPrice: byId("fuel-price"),
       fuelPriceLabel: byId("fuel-price-label"),
+      fuelPriceUnit: byId("fuel-price-unit"),
       insurance: byId("insurance"),
       maintenance: byId("maintenance"),
       badge: byId("type-badge"),
@@ -63,8 +65,14 @@
       if (el.efficiencyLabel) {
         el.efficiencyLabel.textContent = type === "ev" ? "전비 (km/kWh)" : (type === "hydrogen" ? "연료 효율 (km/kg)" : "연비 (km/L)");
       }
+      if (el.efficiencyUnit) {
+        el.efficiencyUnit.textContent = type === "ev" ? "km/kWh" : (type === "hydrogen" ? "km/kg" : "km/L");
+      }
       if (el.fuelPriceLabel) {
         el.fuelPriceLabel.textContent = type === "ev" ? "전기요금 (원/kWh)" : (type === "hydrogen" ? "수소 가격 (원/kg)" : "유가 (원/L)");
+      }
+      if (el.fuelPriceUnit) {
+        el.fuelPriceUnit.textContent = type === "ev" ? "원/kWh" : (type === "hydrogen" ? "원/kg" : "원/L");
       }
 
       var input = {

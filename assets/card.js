@@ -72,7 +72,7 @@
         row("전통시장 공제 (초과분 × 40%)", won(Math.round(r.excess.traditional * 0.40)) + "원 <span class=\"muted small\">· 초과분 " + won(Math.round(r.excess.traditional)) + "원</span>") +
         row("대중교통 공제 (초과분 × 40%)", won(Math.round(r.excess.transit * 0.40)) + "원 <span class=\"muted small\">· 초과분 " + won(Math.round(r.excess.transit)) + "원</span>") +
         row("공제가능금액 (한도 적용 전)", won(Math.round(r.deductionBeforeLimit)) + "원", "em") +
-        row("기본 한도", "자녀등 " + r.children + (r.children >= 2 ? "명 이상" : "명") + " · " + won(r.baseLimit) + "원") +
+        row("기본 한도", (r.children === 0 ? "자녀등 없음" : (r.children === 1 ? "자녀등 1명" : "자녀등 2명 이상")) + " · " + won(r.baseLimit) + "원") +
         row("기본 공제액", won(Math.round(r.baseDeduction)) + "원", "em") +
         row("기본 한도 초과금액", won(Math.round(r.limitExcess)) + "원") +
         row("추가 공제 대상 (전통시장·대중교통·문화체육 공제액)", won(Math.round(r.specialDeduction)) + "원") +
