@@ -130,7 +130,7 @@ var localStorage = {
   removeItem: function (k) { delete this._d[k]; }
 };
 
-var location = { pathname: "/money-calc/PAGE", href: "https://kmu0201.github.io/money-calc/PAGE" };
+var location = { pathname: "/PAGE", href: "https://calculator.modudot.com/PAGE" };
 var navigator = { userAgent: "stub" };
 var window = globalThis;
 window.document = document;

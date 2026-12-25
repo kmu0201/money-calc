@@ -3,7 +3,7 @@
 2026년 한국 제도(4대보험·소득세·퇴직금·구직급여·전월세 전환율)를 반영한 **정적 계산기 웹사이트**입니다.
 빌드 도구 없이 HTML/CSS/JS만으로 동작하며, GitHub Pages에 그대로 올릴 수 있습니다.
 
-- 배포 주소(예정): <https://kmu0201.github.io/money-calc/>
+- 배포 주소: <https://calculator.modudot.com/>
 - 계산 결과에는 항상 기준일과 근거를 함께 표시합니다.
 
 ## 구성
@@ -53,7 +53,7 @@ python3 tests/check-site.py
 
 1. 저장소(`kmu0201/money-calc`)에 `main` 브랜치로 푸시합니다.
 2. GitHub → Settings → Pages → Source를 **Deploy from a branch**, Branch를 `main` / `/ (root)`로 지정합니다.
-3. 1~2분 뒤 `https://kmu0201.github.io/money-calc/` 에서 확인합니다.
+3. 1~2분 뒤 `https://calculator.modudot.com/` 에서 확인합니다.
 
 ```bash
 git init -b main
@@ -63,13 +63,13 @@ git remote add origin https://github.com/kmu0201/money-calc.git
 git push -u origin main
 ```
 
-## 도메인 주소 바꾸기
+## 도메인 주소
 
-모든 절대 URL은 `https://kmu0201.github.io/money-calc/` 기준입니다. 커스텀 도메인으로 옮길 때는 아래처럼 한 번에 바꿉니다.
+모든 절대 URL은 커스텀 도메인 `https://calculator.modudot.com/` 기준입니다(저장소 루트 `CNAME` + Cloudflare DNS CNAME `calculator` → `kmu0201.github.io`, DNS only). 도메인을 바꿀 때는 아래처럼 한 번에 바꿉니다.
 
 ```bash
-grep -rl "https://kmu0201.github.io/money-calc" . --include="*.html" --include="*.xml" --include="*.txt" \
-  | xargs sed -i 's|https://kmu0201.github.io/money-calc|https://your-domain.com|g'
+grep -rl "https://calculator.modudot.com" . --include="*.html" --include="*.xml" --include="*.txt" \
+  | xargs sed -i 's|https://calculator.modudot.com|https://your-domain.com|g'
 ```
 
 ## Google AdSense 넣기

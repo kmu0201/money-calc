@@ -790,7 +790,7 @@ table.data td.dim { color: var(--muted); }
 }
 
 @media print {
-  .site-header, .site-footer, .btn-row, .ad-slot, .site-nav { display: none !important; }
+  .modudot-bar, .site-header, .site-footer, .btn-row, .ad-slot, .site-nav { display: none !important; }
   .hero, .page-head { background: none !important; color: #000 !important; padding: 0 0 12px; }
   .hero h1, .page-head h1, .page-head .sub { color: #000 !important; }
   body { background: #fff; }
@@ -802,4 +802,50 @@ table.data tr.is-current td {
   background: var(--emerald-soft);
   color: var(--emerald-dark);
   font-weight: 800;
+}
+
+/* ---------------- modudot 패밀리 이동 바 ----------------
+   앱 순서: 계산기 · 네트워크 툴 · 오늘뭐먹지(항상 마지막).
+   새 앱은 '오늘뭐먹지' 앞에 추가하고, 모든 HTML 페이지의 이동 바를 함께 고칩니다. */
+.modudot-bar {
+  background: linear-gradient(90deg, #0b2545 0%, #123a66 100%);
+  color: #d5e2f3;
+  font-size: 0.76rem;
+  line-height: 1;
+}
+.modudot-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.modudot-brand {
+  flex: 0 0 auto;
+  margin-right: auto;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  opacity: 0.92;
+}
+.modudot-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+.modudot-links a {
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 999px;
+  color: #c7d6ea;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.modudot-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.10); text-decoration: none; }
+.modudot-links a[aria-current="page"] { color: #eafff6; background: rgba(14, 159, 110, 0.34); }
+.modudot-links a:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 1px; }
+@media (max-width: 400px) {
+  .modudot-bar { font-size: 0.71rem; }
+  .modudot-bar-inner { gap: 6px; }
+  .modudot-brand { font-size: 0.69rem; }
+  .modudot-links a { padding: 6px 5px; }
 }

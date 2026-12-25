@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE = "https://kmu0201.github.io/money-calc/"
+BASE = "https://calculator.modudot.com/"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "param", "source", "track", "wbr"}
 
