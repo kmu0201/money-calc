@@ -1,3 +1,1 @@
-# Google AdSense ads.txt
-# 게시자 ID(pub-...)를 발급받은 뒤 아래 줄의 주석을 풀고 XXXX 부분을 실제 ID로 바꾸세요.
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-3354868182171200, DIRECT, f08c47fec0942fa0
