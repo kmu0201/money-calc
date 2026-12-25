@@ -85,17 +85,62 @@
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 
-<!-- modudot 패밀리 이동 바 · 새 앱은 '오늘뭐먹지' 앞에 추가합니다('오늘뭐먹지'는 항상 마지막). -->
+<!-- modudot 패밀리 이동 바 · 분류 규칙: 실생활·생산성 앱은 '실생활 툴', 재미·캐주얼 앱은 '미니게임' 아래에 둡니다. -->
 <nav class="modudot-bar" aria-label="modudot 앱 이동">
   <div class="wrap modudot-bar-inner">
     <span class="modudot-brand">modudot</span>
-    <div class="modudot-links">
-      <a href="https://calculator.modudot.com/" aria-current="page">계산기</a>
-      <a href="https://networktool.modudot.com/">네트워크 툴</a>
-      <a href="https://menupick.modudot.com/">오늘뭐먹지</a>
+    <div class="modudot-groups">
+      <div class="modudot-group">
+        <button type="button" class="modudot-toggle is-active" aria-expanded="false" aria-haspopup="true" aria-controls="modudot-menu-life">실생활 툴 <span class="modudot-caret" aria-hidden="true">▾</span></button>
+        <div class="modudot-menu" id="modudot-menu-life" hidden>
+          <a href="https://calculator.modudot.com/" aria-current="page">계산기</a>
+          <a href="https://networktool.modudot.com/">네트워크 툴</a>
+        </div>
+      </div>
+      <div class="modudot-group">
+        <button type="button" class="modudot-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="modudot-menu-fun">미니게임 <span class="modudot-caret" aria-hidden="true">▾</span></button>
+        <div class="modudot-menu" id="modudot-menu-fun" hidden>
+          <a href="https://menupick.modudot.com/">오늘뭐먹지</a>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
+<script>
+/* modudot 패밀리 이동 바 드롭다운 — 클릭/탭으로 열고, 바깥 클릭·Escape·다른 분류 열기 시 닫힘 */
+(function () {
+  var bar = document.querySelector('.modudot-bar');
+  if (!bar) return;
+  var toggles = Array.prototype.slice.call(bar.querySelectorAll('.modudot-toggle'));
+  function closeAll(except) {
+    toggles.forEach(function (btn) {
+      if (btn === except) return;
+      btn.setAttribute('aria-expanded', 'false');
+      var menu = document.getElementById(btn.getAttribute('aria-controls'));
+      if (menu) menu.hidden = true;
+    });
+  }
+  toggles.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeAll();
+      if (!wasOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        var menu = document.getElementById(btn.getAttribute('aria-controls'));
+        if (menu) menu.hidden = false;
+      }
+    });
+  });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openBtn = toggles.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+    closeAll();
+    if (openBtn) openBtn.focus();
+  });
+})();
+</script>
 
 <header class="site-header">
   <div class="wrap header-inner">
