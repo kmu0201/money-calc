@@ -836,7 +836,13 @@ table.data tr.is-current td {
   letter-spacing: 0.01em;
   color: #fff;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
 }
+.modudot-brand:hover, .modudot-brand:focus { color: #fff; text-decoration: none; }
+.modudot-brand:hover { opacity: 0.82; }
+.modudot-brand:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; border-radius: 6px; }
 .modudot-brand::before {
   content: "";
   width: 10px;
