@@ -252,6 +252,38 @@ for script in ["assets/refinance.js", "assets/overseas-stock-tax.js"]:
         if m.group(1).strip() not in ('""', "''"):
             errors.append(f"{script}: innerHTML에 값을 넣음 → {m.group(1)[:40]}")
 
+# 12) PWA: manifest·아이콘·서비스 워커·설치 버튼
+pwa_pages = ['index.html', 'loan.html', 'jeonse.html', 'severance.html', 'unemployment.html', 'salary.html', 'compound.html', 'car.html', 'card.html', 'refinance.html', 'overseas-stock-tax.html', 'guides.html', 'about.html', 'privacy.html', 'terms.html', '404.html']
+man = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+if not (man.get("id") == "/" and man.get("start_url") == "/" and man.get("scope") == "/" and man.get("display") == "standalone"):
+    errors.append("PWA manifest: id·start_url·scope '/' · display standalone 아님")
+if man.get("short_name") != "모두닷 계산기":
+    errors.append(f"PWA manifest: short_name {man.get('short_name')!r} != '모두닷 계산기'")
+pwa_icons = [i.get("src", "").lstrip("./") for i in man.get("icons", [])]
+if not ({"icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"} <= set(pwa_icons)
+        and all((ROOT / s).is_file() for s in pwa_icons)):
+    errors.append("PWA manifest: 아이콘 5종 파일 누락")
+if not all(any(i.get("purpose") == p for i in man.get("icons", [])) for p in ("any", "maskable")):
+    errors.append("PWA manifest: purpose any·maskable 누락")
+sw_js = (ROOT / "sw.js").read_text(encoding="utf-8") if (ROOT / "sw.js").is_file() else ""
+pwa_core = re.findall(r"'\./[^']*'", sw_js.split("const CORE = [")[1].split("];")[0]) if "const CORE = [" in sw_js else []
+if not (len(pwa_core) >= 10 and all(c == "'./'" or (ROOT / c.strip("'").lstrip("./")).exists() for c in pwa_core)):
+    errors.append(f"PWA sw.js: 프리캐시 CORE {len(pwa_core)}개 중 없는 로컬 파일 존재")
+if not ("skipWaiting" in sw_js and "clients.claim" in sw_js and "caches.delete" in sw_js):
+    errors.append("PWA sw.js: skipWaiting·clients.claim·옛 캐시 삭제 누락")
+pwa_js = (ROOT / "pwa.js").read_text(encoding="utf-8") if (ROOT / "pwa.js").is_file() else ""
+if not ("beforeinstallprompt" in pwa_js and "serviceWorker.register" in pwa_js and "innerHTML" not in pwa_js):
+    errors.append("PWA pwa.js: 설치 버튼·서비스 워커 등록·innerHTML 미사용 아님")
+for pname in pwa_pages:
+    body = (ROOT / pname).read_text(encoding="utf-8")
+    if not ('<link rel="manifest" href="./manifest.json">' in body
+            and '<link rel="apple-touch-icon" href="./apple-touch-icon.png">' in body
+            and '<meta name="apple-mobile-web-app-capable" content="yes">' in body
+            and 'name="apple-mobile-web-app-title" content="모두닷 계산기"' in body
+            and 'id="pwaInstallBar"' in body and '<script src="./pwa.js" defer></script>' in body):
+        errors.append(f"PWA {pname}: manifest·apple 아이콘·설치 바·pwa.js 연결 누락")
+print(f"PWA 검사: manifest·아이콘 5종·sw.js·pwa.js·페이지 {len(pwa_pages)}개")
+
 print(f"검사한 페이지 {len(pages)}개 · 링크 {sum(len(p.hrefs) + len(p.srcs) for p in pages.values())}개")
 for w in warnings:
     print("  ! 경고:", w)

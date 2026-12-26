@@ -17,8 +17,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./favicon.svg">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="모두닷 계산기">
 <link rel="stylesheet" href="./styles.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -170,6 +172,13 @@
     </nav>
   </div>
 </header>
+
+<!-- PWA 앱 설치 바 (설치 가능할 때만 표시) -->
+<div class="pwa-install-bar" id="pwaInstallBar" hidden>
+  <button type="button" class="pwa-install-btn" id="pwaInstallBtn">📲 앱 설치</button>
+  <p class="pwa-install-tip" id="pwaInstallTip" hidden><b>Safari 아래쪽 공유(⬆️) 버튼</b>을 누르고 <b>홈 화면에 추가</b>를 고르면 앱처럼 설치됩니다.</p>
+</div>
+
 
 <main id="main">
   <section class="page-head">
@@ -439,5 +448,6 @@
 <script src="./assets/calc-core.js"></script>
 <script src="./common.js"></script>
 <script src="./assets/severance.js"></script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>

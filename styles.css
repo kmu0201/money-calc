@@ -996,3 +996,27 @@ table.data tr.is-current td {
 .stock-row-grid .field > label { font-size: 0.8rem; margin-bottom: 4px; }
 .stock-row-grid .field .help { font-size: 0.74rem; }
 @media (max-width: 480px) { .stock-row-grid { grid-template-columns: 1fr; } }
+
+/* ── PWA 앱 설치 바 (설치 가능할 때만 보임) ─────────── */
+.pwa-install-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  padding: 7px 14px;
+  background: var(--emerald-soft, #e6f7f0);
+  border-bottom: 1px solid var(--line, #e4e9f2);
+  font-size: 0.82rem; line-height: 1.45; color: var(--text-2, #344054);
+}
+.pwa-install-bar[hidden] { display: none; }
+.pwa-install-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--emerald-dark, #0a7d57); background: #fff;
+  border: 1px solid var(--emerald, #0e9f6e); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pwa-install-btn:hover { background: var(--emerald, #0e9f6e); color: #fff; }
+.pwa-install-btn:active { transform: translateY(1px); }
+.pwa-install-tip { margin: 0; width: 100%; text-align: center; font-size: 0.78rem; color: var(--text-2, #344054); }
+.pwa-install-tip[hidden] { display: none; }
+.pwa-install-tip b { color: var(--emerald-dark, #0a7d57); font-weight: 700; }

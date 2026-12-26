@@ -29,7 +29,11 @@ common.js             내비게이션 · 입력 도우미
 assets/calc-core.js   계산 코어 (브라우저/Node 공용, 의존성 없음)
 assets/*.js           페이지별 화면 스크립트
 tests/                계산 단위 테스트 · 파이썬 교차 검증 · 사이트 검사
-robots.txt sitemap.xml ads.txt manifest.webmanifest .nojekyll
+pwa.js                PWA 공통 스크립트 (앱 설치 버튼 · 서비스 워커 등록)
+sw.js                 서비스 워커 (로컬 자산 프리캐시 · 오프라인 · 자동 업데이트)
+manifest.json         PWA 매니페스트 (홈 화면 앱 이름 '모두닷 계산기', id·start_url·scope '/', standalone)
+icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png apple-touch-icon.png
+robots.txt sitemap.xml ads.txt .nojekyll
 ```
 
 ## 계산 신뢰성
