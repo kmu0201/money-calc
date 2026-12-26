@@ -287,7 +287,7 @@
         if (result.taxSaved > 0) changeText = won(result.taxSaved) + "원 절세";
         else if (result.taxSaved < 0) changeText = won(-result.taxSaved) + "원 증가";
         else changeText = "세금 변화 없음";
-        el.simResult.textContent = adLabel + " 반영 → 양도소득금액 " + signedWon(result.netAfter) +
+        el.simResult.textContent = adLabel + " 반영 → 양도소득금액 " + won(result.netAfter) +
           "원, 예상 납부세액 " + won(result.taxAfter) + "원 (" + changeText + ")";
       }
     }

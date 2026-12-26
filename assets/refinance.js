@@ -130,8 +130,13 @@
       } else if (r.verdict === "stay") {
         el.verdictCard.classList.add("is-bad");
         el.verdictTitle.textContent = "유지하는 게 유리합니다";
-        el.verdictSub.textContent = "총이자 절감액 " + won(r.interestSaving) + "원이 전환비용 " + won(r.switchingCost) +
-          "원보다 " + won(-r.netSaving) + "원 적습니다. 남은 기간에 비용을 회수하지 못하거나 오히려 손해입니다.";
+        if (r.interestSaving >= 0) {
+          el.verdictSub.textContent = "총이자 절감액 " + won(r.interestSaving) + "원이 전환비용 " + won(r.switchingCost) +
+            "원보다 " + won(-r.netSaving) + "원 적습니다. 남은 기간에 비용을 회수하지 못하거나 오히려 손해입니다.";
+        } else {
+          el.verdictSub.textContent = "신규 금리가 기존보다 높아 이자가 오히려 " + won(-r.interestSaving) + "원 늘어납니다. 전환비용 " +
+            won(r.switchingCost) + "원까지 합치면 " + won(-r.netSaving) + "원 손해입니다.";
+        }
         el.hero.classList.add("is-loss");
       } else {
         el.verdictTitle.textContent = "갈아타나 유지하나 같습니다";
