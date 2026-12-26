@@ -460,6 +460,131 @@
       near(high.culture, 0, 0, "7천만 초과는 별도 적용 안 함");
     });
 
+    /* ---------- 대환(갈아타기) 손익분기 ---------- */
+    check("대환: 3억·5.0→3.9%·60개월 원리금균등 순절감과 손익분기", function () {
+      var r = FC.refinance({ principal: 300000000, oldRate: 5, newRate: 3.9, months: 60, method: "equal", feeRate: 1.2, feeMode: "prorated", feeYears: 3, extraCost: 0 });
+      near(r.oldTotalInterest, 39682205, 30, "기존 유지 총이자");
+      near(r.newTotalInterest, 30685717, 30, "대환 후 총이자");
+      near(r.interestSaving, r.oldTotalInterest - r.newTotalInterest, 0, "이자 절감");
+      near(r.fee, 3600000, 0, "수수료 100%");
+      near(r.netSaving, 5396488, 100, "순절감액");
+      near(r.oldMonthly, 5661370, 2, "기존 월납입");
+      near(r.newMonthly, 5511429, 2, "대환 월납입");
+      near(r.monthlySaving, 149941, 3, "월 절감액");
+      ok(r.breakEvenMonth === 25, "손익분기 25개월 차 (실제 " + r.breakEvenMonth + ")");
+      ok(r.verdict === "switch", "판정 대환 유리");
+      ok(r.yearly.length === 5, "연도별 5구간");
+      near(r.yearly[4].cumulativeNet, r.netSaving, 0, "누적 순절감 = 순절감액");
+    });
+
+    check("대환: 잔여기간 비례 일할 수수료와 부대비용", function () {
+      var r = FC.refinance({ principal: 100000000, oldRate: 5, newRate: 3.7, months: 24, method: "equal", feeRate: 1.2, feeMode: "prorated", feeYears: 3, extraCost: 500000 });
+      near(r.feeRatio, 2 / 3, 1e-9, "24/36");
+      near(r.fee, 800000, 1, "수수료");
+      near(r.switchingCost, 1300000, 0, "전환비용");
+      near(r.interestSaving, 1391690, 30, "이자 절감");
+      near(r.netSaving, 91690, 200, "순절감액");
+      near(r.monthlySaving, 57987, 5, "월 절감액");
+      ok(r.breakEvenMonth === 23, "손익분기 23개월 차 (실제 " + r.breakEvenMonth + ")");
+      ok(r.verdict === "switch", "판정 대환 유리");
+    });
+
+    check("대환: 신규 금리가 더 높으면 유지 유리, 면제 옵션은 수수료 0", function () {
+      var bad = FC.refinance({ principal: 300000000, oldRate: 5, newRate: 5.5, months: 60, method: "equal", feeRate: 1.2 });
+      ok(bad.netSaving < 0, "순절감 음수");
+      ok(bad.verdict === "stay", "판정 유지 유리");
+      ok(bad.breakEvenMonth === null, "손익분기 없음");
+      near(bad.fee, 3600000, 0, "수수료");
+      var free = FC.refinance({ principal: 300000000, oldRate: 5, newRate: 3.9, months: 60, method: "equal", feeRate: 1.2, feeMode: "exempt" });
+      ok(free.fee === 0, "면제 수수료 0");
+      near(free.netSaving, free.interestSaving, 0, "순절감 = 이자 절감");
+      ok(free.breakEvenMonth === 0, "비용 0이면 즉시 손익분기");
+    });
+
+    check("대환: 원금균등·만기일시의 월 절감액과 손익분기", function () {
+      var eq = FC.refinance({ principal: 300000000, oldRate: 5, newRate: 3.9, months: 60, method: "equalPrincipal", feeRate: 1.2 });
+      near(eq.monthlySaving, 275000, 5, "원금균등 첫 달 절감");
+      near(eq.netSaving, 4787500, 200, "원금균등 순절감");
+      ok(eq.breakEvenMonth === 15, "원금균등 손익분기 (실제 " + eq.breakEvenMonth + ")");
+      var bl = FC.refinance({ principal: 300000000, oldRate: 5, newRate: 3.9, months: 60, method: "bullet", feeRate: 1.2 });
+      near(bl.monthlySaving, 275000, 5, "만기일시 월 이자 절감");
+      near(bl.interestSaving, 16500000, 200, "만기일시 이자 절감");
+      ok(bl.breakEvenMonth === 14, "만기일시 손익분기 (실제 " + bl.breakEvenMonth + ")");
+    });
+
+    check("대환: 부대비용이 절감액을 넘으면 유지 유리", function () {
+      var r = FC.refinance({ principal: 100000000, oldRate: 5, newRate: 3.7, months: 24, method: "equal", feeRate: 1.2, extraCost: 1500000 });
+      ok(r.netSaving < 0, "순절감 음수");
+      ok(r.verdict === "stay", "판정 유지 유리");
+      ok(r.breakEvenMonth === null, "손익분기 없음");
+      var zero = FC.refinance({ principal: 0, oldRate: 5, newRate: 3.9, months: 60 });
+      ok(zero.oldTotalInterest === 0 && zero.netSaving === 0, "원금 0이면 0");
+    });
+
+    /* ---------- 해외주식 양도소득세 ---------- */
+    check("해외주식: 기본공제 250만 원 이하면 0원", function () {
+      var a = FC.overseasStockTax({ items: [{ name: "A", currency: "KRW", gain: 2500000, fee: 0 }] });
+      near(a.netGain, 2500000, 0, "양도소득금액");
+      near(a.deductionUsed, 2500000, 0, "공제 적용");
+      near(a.taxableBase, 0, 0, "과세표준");
+      ok(a.tax === 0, "세금 0원");
+      var b = FC.overseasStockTax({ items: [{ gain: 1800000, fee: 0 }] });
+      ok(b.tax === 0, "180만 세금 0원");
+      near(b.remainingAllowance, 700000, 0, "남은 공제 여력 70만");
+    });
+
+    check("해외주식: 250만 원 초과분에 22% (양도소득세 20% + 지방소득세 2%)", function () {
+      var r = FC.overseasStockTax({ items: [{ gain: 5000000, fee: 0 }] });
+      near(r.taxableBase, 2500000, 0, "과세표준");
+      near(r.nationalTax, 500000, 0, "양도소득세 20%");
+      near(r.localTax, 50000, 0, "지방소득세 2%");
+      near(r.tax, 550000, 0, "합계 22%");
+      var edge = FC.overseasStockTax({ items: [{ gain: 3500000, fee: 0 }] });
+      near(edge.taxableBase, 1000000, 0, "경계 과세표준");
+      near(edge.tax, 220000, 0, "경계 세액");
+    });
+
+    check("해외주식: 연간 손익통산 (이익 − 손실)", function () {
+      var r = FC.overseasStockTax({ items: [{ gain: 10000000, fee: 0 }, { gain: -8000000, fee: 0 }] });
+      near(r.totalProfit, 10000000, 0, "이익 합계");
+      near(r.totalLoss, 8000000, 0, "손실 합계");
+      near(r.netGain, 2000000, 0, "통산");
+      ok(r.tax === 0, "200만은 비과세");
+      near(r.remainingAllowance, 500000, 0, "남은 여력 50만");
+      var l = FC.overseasStockTax({ items: [{ gain: -1000000, fee: 0 }] });
+      ok(l.tax === 0, "손실만 있으면 0원");
+      near(l.netGain, -1000000, 0, "손실");
+      near(l.remainingAllowance, 3500000, 0, "손실 100만 + 공제 250만까지 비과세");
+    });
+
+    check("해외주식: 외화+환율 환산과 수수료 필요경비 공제", function () {
+      var items = [{ name: "애플(AAPL)", currency: "FX", gain: 5000, rate: 1400, fee: 10 }, { name: "테슬라(TSLA)", currency: "KRW", gain: -2000000, fee: 20000 }];
+      var r = FC.overseasStockTax({ items: items, deductFees: true });
+      near(r.rows[0].gainWon, 7000000, 0, "외화 환산");
+      near(r.rows[0].feeWon, 14000, 0, "외화 수수료");
+      near(r.rows[0].adjusted, 6986000, 0, "애플 반영 손익");
+      near(r.rows[1].adjusted, -2020000, 0, "테슬라 반영 손익");
+      near(r.totalFees, 34000, 0, "수수료 합계");
+      near(r.netGain, 4966000, 0, "통산");
+      near(r.taxableBase, 2466000, 0, "과세표준");
+      near(r.tax, 542520, 0, "세액");
+      var off = FC.overseasStockTax({ items: items, deductFees: false });
+      near(off.netGain, 5000000, 0, "수수료 미공제 시 통산");
+      near(off.tax, 550000, 0, "수수료 미공제 세액");
+    });
+
+    check("해외주식: 연말 추가 손실 상계 시뮬레이션", function () {
+      var base = FC.overseasStockTax({ items: [{ gain: 10000000, fee: 0 }] });
+      near(base.tax, 1650000, 0, "기본 세액");
+      var sim = FC.overseasStockTax({ items: [{ gain: 10000000, fee: 0 }], additional: -1000000 });
+      near(sim.taxAfter, 1430000, 0, "손실 100만 상계 후");
+      near(sim.taxSaved, 220000, 0, "절세액 22만");
+      var gain = FC.overseasStockTax({ items: [{ gain: 3000000, fee: 0 }], additional: 300000 });
+      near(gain.tax, 110000, 0, "추가 전 세액");
+      near(gain.taxAfter, 176000, 0, "추가 이익 30만 → 과세표준 80만");
+      near(gain.taxSaved, -66000, 0, "증가한 세금 66,000원");
+    });
+
     /* ---------- 공통 ---------- */
     check("금액 포맷", function () {
       ok(FC.formatWon(1234567) === "1,234,567", "천단위");

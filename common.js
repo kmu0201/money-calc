@@ -13,7 +13,9 @@
     { id: "salary", name: "연봉 실수령액 계산기", href: "./salary.html", icon: "💰" },
     { id: "compound", name: "예적금 복리 계산기", href: "./compound.html", icon: "📈" },
     { id: "car", name: "자동차 취득세·월 유지비 계산기", href: "./car.html", icon: "🚗" },
-    { id: "card", name: "카드 소득공제 계산기", href: "./card.html", icon: "💳" }
+    { id: "card", name: "카드 소득공제 계산기", href: "./card.html", icon: "💳" },
+    { id: "refinance", name: "대환 손익분기 계산기", href: "./refinance.html", icon: "🔁" },
+    { id: "overseas-stock-tax", name: "해외주식 양도소득세 계산기", href: "./overseas-stock-tax.html", icon: "🌎" }
   ];
 
   function byId(id) { return document.getElementById(id); }

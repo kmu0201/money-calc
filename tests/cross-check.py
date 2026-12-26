@@ -143,6 +143,91 @@ for args in [
     checks.append((f"카드공제 공제가능금액 {salary/10000:.0f}만", s["deductionBeforeLimit"], ded, 1))
     checks.append((f"카드공제 최종 {salary/10000:.0f}만", s["totalDeduction"], total, 1))
 
+# 11) 대환 손익분기 (파이썬 독립 계산)
+def amort_sched(principal, annual_rate, months, method):
+    r = annual_rate / 100 / 12
+    rows = []
+    bal = principal
+    if method == "equal":
+        pay = principal * r / (1 - (1 + r) ** -months) if r else principal / months
+    elif method == "equalPrincipal":
+        pay = principal / months
+    for i in range(months):
+        interest = bal * r
+        if method == "equal":
+            princ = bal if i == months - 1 else min(pay - interest, bal)
+        elif method == "equalPrincipal":
+            princ = bal if i == months - 1 else min(pay, bal)
+        else:  # bullet
+            princ = bal if i == months - 1 else 0
+        rows.append((princ + interest, interest))
+        bal = max(0.0, bal - princ)
+    return rows, sum(x[1] for x in rows)
+
+
+for p, old, new, n, method, fee_rate, extra in [
+    (300_000_000, 5.0, 3.9, 60, "equal", 1.2, 0),
+    (100_000_000, 5.0, 3.7, 24, "equal", 1.2, 500_000),
+    (300_000_000, 5.0, 3.9, 60, "equalPrincipal", 1.2, 0),
+]:
+    old_rows, old_int = amort_sched(p, old, n, method)
+    new_rows, new_int = amort_sched(p, new, n, method)
+    fee = round(p * fee_rate / 100 * min(n, 36) / 36)
+    cost = fee + extra
+    net = (old_int - new_int) - cost
+    cum = 0.0
+    be = None
+    for i in range(n):
+        cum += old_rows[i][0] - new_rows[i][0]
+        if cum >= cost:
+            be = i + 1
+            break
+    s = js(f"FC.refinance({{principal:{p},oldRate:{old},newRate:{new},months:{n},method:'{method}',feeRate:{fee_rate},feeMode:'prorated',feeYears:3,extraCost:{extra}}})")
+    checks.append((f"대환 이자 절감 {p/100000000:g}억·{method}", s["interestSaving"], round(old_int - new_int), max(60, n)))
+    checks.append((f"대환 중도상환수수료 {p/100000000:g}억·{n}개월", s["fee"], fee, 1))
+    checks.append((f"대환 전환비용 {p/100000000:g}억·{n}개월", s["switchingCost"], cost, 0))
+    checks.append((f"대환 순절감액 {p/100000000:g}억·{method}", s["netSaving"], round(net), max(60, n)))
+    checks.append((f"대환 손익분기 {p/100000000:g}억·{method}", s["breakEvenMonth"], be, 0))
+
+# 12) 해외주식 양도소득세 (파이썬 독립 계산)
+def overseas_tax(items, deduct=True, additional=0):
+    profit = loss = fees = 0
+    for cur, gain, rate, fee in items:
+        mult = rate if cur == "FX" else 1
+        g = round(gain * mult)
+        f = round(fee * mult)
+        if g > 0:
+            profit += g
+        else:
+            loss += -g
+        fees += f
+    net = profit - loss - (fees if deduct else 0)
+    base = max(0, net - 2_500_000)
+    base_after = max(0, net + additional - 2_500_000)
+    tax = round(base * 0.20) + round(base * 0.02)
+    tax_after = round(base_after * 0.20) + round(base_after * 0.02)
+    return net, base, tax, tax_after
+
+
+for items, deduct, add in [
+    ([("KRW", 2_500_000, 1, 0)], True, 0),
+    ([("KRW", 5_000_000, 1, 0)], True, 0),
+    ([("KRW", 10_000_000, 1, 0), ("KRW", -8_000_000, 1, 0)], True, 0),
+    ([("FX", 5_000, 1_400, 10), ("KRW", -2_000_000, 1, 20_000)], True, 0),
+    ([("FX", 5_000, 1_400, 10), ("KRW", -2_000_000, 1, 20_000)], False, 0),
+    ([("KRW", 10_000_000, 1, 0)], True, -1_000_000),
+]:
+    net, base, tax, tax_after = overseas_tax(items, deduct, add)
+    pay_items = ",".join(
+        "{name:'x',currency:'%s',gain:%d,rate:%s,fee:%s}" % (c, g, r, f) for c, g, r, f in items
+    )
+    s = js("FC.overseasStockTax({items:[%s],deductFees:%s,additional:%d})" % (pay_items, "true" if deduct else "false", add))
+    tag = f"{len(items)}종목·공제{'Y' if deduct else 'N'}·추가{add}"
+    checks.append((f"해외주식 양도소득금액 ({tag})", s["netGain"], net, 0))
+    checks.append((f"해외주식 과세표준 ({tag})", s["taxableBase"], base, 0))
+    checks.append((f"해외주식 세액 22% ({tag})", s["tax"], tax, 0))
+    checks.append((f"해외주식 추가실현 세액 ({tag})", s["taxAfter"], tax_after, 0))
+
 fails = 0
 for name, actual, expected, tol in checks:
     diff = abs(actual - expected)

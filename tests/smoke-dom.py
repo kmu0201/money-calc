@@ -22,6 +22,8 @@ PAGES = {
     "compound.html": "assets/compound.js",
     "car.html": "assets/car.js",
     "card.html": "assets/card.js",
+    "refinance.html": "assets/refinance.js",
+    "overseas-stock-tax.html": "assets/overseas-stock-tax.js",
 }
 
 
@@ -178,7 +180,8 @@ for page, script in PAGES.items():
     problems = []
     hero_id = {"loan.html": "hero-value", "jeonse.html": "hero-value", "severance.html": "gross-pay",
                "unemployment.html": "daily", "salary.html": "net-monthly", "compound.html": "maturity",
-               "car.html": "hero-value", "card.html": "hero-value"}[page]
+               "car.html": "hero-value", "card.html": "hero-value",
+               "refinance.html": "hero-value", "overseas-stock-tax.html": "hero-value"}[page]
     hero_text = json.loads(ctx.eval(f"JSON.stringify((__els[{hero_id!r}]||{{}}).textContent || '')"))
     out["hero"] = hero_text
     if not hero_text.strip():
@@ -204,6 +207,18 @@ for page, script in PAGES.items():
         problems.append("과세 비교 미생성")
     if page == "card.html" and "소득공제" not in out["detail"]:
         problems.append("상세 내역 미생성")
+    if page == "refinance.html":
+        breakeven = json.loads(ctx.eval("JSON.stringify((__els['stat-breakeven']||{}).textContent || '')"))
+        verdict = json.loads(ctx.eval("JSON.stringify((__els['verdict-title']||{}).textContent || '')"))
+        if "개월" not in breakeven and "불가" not in breakeven:
+            problems.append(f"손익분기 표시 이상 ({breakeven})")
+        if "유리" not in verdict:
+            problems.append(f"판정 카드 이상 ({verdict})")
+        if out["hero"].strip() in ("", "0"):
+            problems.append("기본 조건 순절감액이 0")
+    if page == "overseas-stock-tax.html":
+        if out["hero"].strip() in ("", "0"):
+            problems.append("기본 예시 세액이 0")
 
     results.append((page, out["hero"], len(out["detail"]), len(out["schedule"])))
     if problems:

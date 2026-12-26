@@ -54,6 +54,18 @@ var FC = (function () {
       baseLimitHigh: [2500000, 2750000, 3000000],  // 총급여 7천만 원 초과
       extraLimitLow: 3000000,
       extraLimitHigh: 2000000
+    },
+    // 대환(갈아타기): 중도상환수수료 약정 기간 기본값(년)
+    refinance: {
+      feeYears: 3
+    },
+    // 해외주식 양도소득세(소득세법 §94·§103·§104, 2026년 기준): 기본공제 연 250만 원, 20% + 지방소득세 2%
+    overseasStock: {
+      basicDeduction: 2500000,
+      taxRate: 0.20,
+      localRate: 0.02,
+      filingMonth: 5,
+      dueDay: 31
     }
   };
 
@@ -862,6 +874,251 @@ var FC = (function () {
     };
   }
 
+  /* =========================================================
+     9. 대환(갈아타기) 손익분기
+     기존 대출을 신규 금리 대출로 바꿀 때의 이자 절감액과 전환비용(중도상환수수료 + 인지세·부대비용)을
+     비교해 순절감액과 손익분기점(몇 개월 차에 본전)을 계산한다.
+     method: "equal" (원리금균등) | "equalPrincipal" (원금균등) | "bullet" (만기일시)
+     feeMode: "prorated" (잔여기간 비례 일할) | "exempt" (수수료 면제)
+     ========================================================= */
+  function refinance(input) {
+    input = input || {};
+    var principal = Math.max(0, num(input.principal));
+    var oldRate = Math.max(0, num(input.oldRate));
+    var newRate = Math.max(0, num(input.newRate));
+    var months = Math.max(1, Math.round(num(input.months)));
+    var method = input.method || "equal";
+    var feeRate = Math.max(0, num(input.feeRate));
+    var feeMode = input.feeMode === "exempt" ? "exempt" : "prorated";
+    var feeYears = clamp(num(input.feeYears, RATES.refinance.feeYears), 1, 10);
+    var extraCost = Math.max(0, num(input.extraCost));
+
+    var oldSched = loanSchedule({ principal: principal, annualRate: oldRate, months: months, method: method });
+    var newSched = loanSchedule({ principal: principal, annualRate: newRate, months: months, method: method });
+
+    /* 중도상환수수료: 원금 × 수수료율 × min(잔여일수, 약정일수) ÷ 약정일수 (일할 근사)
+       잔여 개월을 연 365일 기준 일수로 환산하고, 잔여 기간이 약정 기간(기본 3년) 이상이면 100% 부과한다. */
+    var feeDays = feeYears * 365;
+    var remainingDays = months * 365 / 12;
+    var feeRatio = feeMode === "exempt" ? 0 : Math.min(remainingDays, feeDays) / feeDays;
+    var fee = round(principal * (feeRate / 100) * feeRatio);
+    var switchingCost = fee + extraCost;
+
+    var oldTotalInterest = oldSched.totalInterest;
+    var newTotalInterest = newSched.totalInterest;
+    var interestSaving = oldTotalInterest - newTotalInterest;
+    var netSaving = interestSaving - switchingCost;
+
+    var len = Math.max(oldSched.rows.length, newSched.rows.length);
+    var oldFirst = oldSched.rows[0] ? oldSched.rows[0].payment : 0;
+    var newFirst = newSched.rows[0] ? newSched.rows[0].payment : 0;
+    var monthlySaving = oldFirst - newFirst;
+    var avgMonthlySaving = months > 0 ? (oldSched.totalPayment - newSched.totalPayment) / months : 0;
+
+    var cumulativeCash = 0;
+    var cumulativeSaved = 0;
+    var crossMonth = null;
+    var yearly = [];
+    for (var y = 0; y * 12 < len; y++) {
+      var from = y * 12;
+      var to = Math.min(len, from + 12);
+      var yOld = 0, yNew = 0;
+      for (var i = from; i < to; i++) {
+        var o = oldSched.rows[i];
+        var n = newSched.rows[i];
+        var oi = o ? o.interest : 0;
+        var ni = n ? n.interest : 0;
+        var cash = (o ? o.payment : 0) - (n ? n.payment : 0);
+        yOld += oi;
+        yNew += ni;
+        cumulativeCash += cash;
+        if (crossMonth === null && switchingCost > 0 && cumulativeCash >= switchingCost) crossMonth = i + 1;
+      }
+      cumulativeSaved += yOld - yNew;
+      yearly.push({
+        year: y + 1,
+        fromMonth: from + 1,
+        toMonth: to,
+        oldInterest: yOld,
+        newInterest: yNew,
+        savedInterest: yOld - yNew,
+        cumulativeSaved: cumulativeSaved,
+        cumulativeNet: cumulativeCash - switchingCost
+      });
+    }
+
+    /* 손익분기점: 전환비용을 누적 납입액 차이(현금 절감)로 회수하는 첫 달. 비용이 없으면 0개월. */
+    var breakEvenMonth = null;
+    if (switchingCost <= 0) {
+      breakEvenMonth = netSaving >= 0 && monthlySaving >= 0 ? 0 : null;
+    } else if (netSaving >= 0) {
+      breakEvenMonth = crossMonth;
+    }
+
+    var verdict = netSaving > 0 ? "switch" : (netSaving < 0 ? "stay" : "tie");
+
+    return {
+      principal: principal,
+      oldRate: oldRate,
+      newRate: newRate,
+      months: months,
+      method: method,
+      old: oldSched,
+      new: newSched,
+      oldTotalInterest: oldTotalInterest,
+      newTotalInterest: newTotalInterest,
+      interestSaving: interestSaving,
+      feeRate: feeRate,
+      feeMode: feeMode,
+      feeYears: feeYears,
+      feeDays: feeDays,
+      remainingDays: remainingDays,
+      feeRatio: feeRatio,
+      fee: fee,
+      extraCost: extraCost,
+      switchingCost: switchingCost,
+      netSaving: netSaving,
+      oldMonthly: oldFirst,
+      newMonthly: newFirst,
+      monthlySaving: monthlySaving,
+      avgMonthlySaving: avgMonthlySaving,
+      breakEvenMonth: breakEvenMonth,
+      verdict: verdict,
+      yearly: yearly
+    };
+  }
+
+  /* =========================================================
+     10. 해외주식 양도소득세
+     해외주식(외국법인 발행·해외 시장 상장 주식) 양도차익은 소액주주도 과세 대상이다.
+     연간 손익통산 → 양도소득 기본공제 250만 원(연 1회) → 과세표준 × 22%(양도소득세 20% + 지방소득세 2%).
+     각 종목: currency "KRW"(원화) | "FX"(외화 → rate로 원화 환산). 손실은 음수로 입력해 통산한다.
+     ========================================================= */
+  function overseasStockTax(input) {
+    input = input || {};
+    var list = input.items || [];
+    var deductFees = input.deductFees !== false;
+    var basic = RATES.overseasStock.basicDeduction;
+
+    var rows = [];
+    var totalProfit = 0, totalLoss = 0, totalFees = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var isFx = it.currency === "FX";
+      var rate = isFx ? Math.max(0, num(it.rate)) : 1;
+      var gain = num(it.gain);
+      var fee = Math.max(0, num(it.fee));
+      var gainWon = round(gain * rate);
+      var feeWon = round(fee * rate);
+      var appliedFee = deductFees ? feeWon : 0;
+      var adjusted = gainWon - appliedFee;
+      if (gainWon > 0) totalProfit += gainWon;
+      else totalLoss += -gainWon;
+      totalFees += feeWon;
+      rows.push({
+        name: it.name ? String(it.name) : "",
+        currency: isFx ? "FX" : "KRW",
+        rate: rate,
+        gain: gain,
+        fee: fee,
+        gainWon: gainWon,
+        feeWon: feeWon,
+        appliedFee: appliedFee,
+        adjusted: adjusted
+      });
+    }
+
+    var netGain = totalProfit - totalLoss - (deductFees ? totalFees : 0);
+    var deductionUsed = Math.min(Math.max(netGain, 0), basic);
+    var taxableBase = Math.max(0, netGain - basic);
+    var nationalTax = round(taxableBase * RATES.overseasStock.taxRate);
+    var localTax = round(taxableBase * RATES.overseasStock.localRate);
+    var tax = nationalTax + localTax;
+
+    /* 연말 추가 실현 시뮬레이션: additional은 원화 기준, 손실은 음수 */
+    var additional = num(input.additional);
+    var netAfter = netGain + additional;
+    var baseAfter = Math.max(0, netAfter - basic);
+    var taxAfter = round(baseAfter * RATES.overseasStock.taxRate) + round(baseAfter * RATES.overseasStock.localRate);
+    var taxSaved = tax - taxAfter;
+
+    /* 추가로 이익을 실현해도 세금이 붙지 않는 여력(원) */
+    var remainingAllowance = netGain <= 0 ? basic + (-netGain) : Math.max(0, basic - netGain);
+    /* 과세표준을 0으로 만드는 데 필요한 손실 상계액 */
+    var lossToZeroTax = taxableBase;
+
+    var tips = [];
+    if (netGain > basic) {
+      tips.push({
+        type: "info",
+        text: "기본공제 250만 원을 넘은 " + formatWon(taxableBase) + "원에 22%(양도소득세 20% + 지방소득세 2%)를 적용해 예상 납부세액은 " + formatWon(tax) + "원입니다."
+      });
+      tips.push({
+        type: "good",
+        text: "연말 전에 손실 종목을 매도해 " + formatWon(lossToZeroTax) + "원을 상계하면 과세표준이 0원이 되어 세금 " + formatWon(tax) + "원을 모두 아낄 수 있습니다. 손실 100만 원을 상계할 때마다 220,000원씩 줄어듭니다."
+      });
+      tips.push({
+        type: "info",
+        text: "여기서부터 추가 이익을 실현하면 바로 22%가 과세됩니다. 내년으로 넘겨도 되는 이익은 1월 이후 매도해 올해의 기본공제·손실과 섞지 않는 방법을 검토하세요."
+      });
+    } else if (netGain > 0) {
+      tips.push({
+        type: "good",
+        text: "양도소득금액 " + formatWon(netGain) + "원은 기본공제 250만 원 이하라 낼 세금이 없습니다. 공제 여력이 " + formatWon(remainingAllowance) + "원 남아 있어 추가로 " + formatWon(remainingAllowance) + "원까지 차익을 실현해도 비과세입니다."
+      });
+      tips.push({
+        type: "info",
+        text: "이익 실현과 손실 확정을 합쳐 250만 원 안쪽으로 맞추면 세금을 내지 않습니다. 기본공제는 연 1회이므로 올해를 넘기면 남은 한도는 사라집니다."
+      });
+    } else if (netGain === 0) {
+      tips.push({
+        type: "good",
+        text: "올해 실현손익이 0원이라 낼 세금이 없습니다. 기본공제 250만 원이 그대로 남아 추가로 " + formatWon(basic) + "원까지 이익을 실현해도 비과세입니다."
+      });
+    } else {
+      tips.push({
+        type: "info",
+        text: "올해 실현손익은 " + formatWon(-netGain) + "원 손실이라 낼 세금이 없습니다. 손실은 같은 해 이익과만 통산되고 다음 해로 이월되지 않으므로, 연말 전에 이익 종목을 매도해 상계하세요."
+      });
+      tips.push({
+        type: "good",
+        text: "손실 " + formatWon(-netGain) + "원에 기본공제 250만 원을 더한 " + formatWon(remainingAllowance) + "원까지는 이익을 실현해도 세금이 0원입니다."
+      });
+    }
+
+    if (additional !== 0) {
+      var adLabel = additional < 0 ? ("추가 손실 " + formatWon(-additional) + "원") : ("추가 이익 " + formatWon(additional) + "원");
+      tips.push({
+        type: taxSaved > 0 ? "good" : "info",
+        text: adLabel + "을 실현하면 예상 납부세액이 " + formatWon(tax) + "원에서 " + formatWon(taxAfter) + "원으로 바뀝니다. " +
+          (taxSaved > 0 ? (formatWon(taxSaved) + "원 절세입니다.") : (taxSaved < 0 ? (formatWon(-taxSaved) + "원 늘어납니다.") : "세금 변화는 없습니다."))
+      });
+    }
+
+    return {
+      rows: rows,
+      deductFees: deductFees,
+      totalProfit: totalProfit,
+      totalLoss: totalLoss,
+      totalFees: totalFees,
+      netGain: netGain,
+      basicDeduction: basic,
+      deductionUsed: deductionUsed,
+      taxableBase: taxableBase,
+      nationalTax: nationalTax,
+      localTax: localTax,
+      tax: tax,
+      effectiveRate: netGain > 0 ? tax / netGain : 0,
+      remainingAllowance: remainingAllowance,
+      lossToZeroTax: lossToZeroTax,
+      additional: additional,
+      netAfter: netAfter,
+      taxAfter: taxAfter,
+      taxSaved: taxSaved,
+      tips: tips
+    };
+  }
+
   /* ---------------- 노출 ---------------- */
   return {
     RATES: RATES,
@@ -874,6 +1131,8 @@ var FC = (function () {
     loanSchedule: loanSchedule,
     graduatedPayment: graduatedPayment,
     loanEarlyRepayment: loanEarlyRepayment,
+    refinance: refinance,
+    overseasStockTax: overseasStockTax,
     rentConversion: rentConversion,
     severance: severance,
     severanceTax: severanceTax,

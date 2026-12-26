@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대환대출 갈아타기 — 중도상환수수료와 손익분기점 계산법 (2026)</title>
+<meta name="description" content="대환대출이 유리한지 판단하는 공식(순절감액·손익분기점), 잔여기간에 비례하는 중도상환수수료 계산법, 계산 예시와 갈아타기 전 체크리스트(금리인하요구권·대환대출 인프라·부대비용)를 2026년 기준으로 정리했습니다.">
+<meta name="keywords" content="대환대출, 대출 갈아타기, 중도상환수수료, 손익분기점, 대환대출 인프라, 금리인하요구권, 전환비용, 인지세, 대환 계산">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/guide-refinance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·금융 간편계산기">
+<meta property="og:title" content="대환대출 갈아타기 — 중도상환수수료와 손익분기점 계산법">
+<meta property="og:description" content="이자 절감액에서 중도상환수수료·부대비용을 빼고, 남은 기간 안에 비용을 회수하는지 계산하는 방법을 예시와 함께 정리했습니다.">
+<meta property="og:url" content="https://calculator.modudot.com/guide-refinance.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://calculator.modudot.com/guide-refinance.html#article",
+      "headline": "대환대출 갈아타기 — 중도상환수수료와 손익분기점 계산법 (2026)",
+      "description": "대환대출의 유리 여부를 판단하는 순절감액·손익분기점 공식, 잔여기간 비례 중도상환수수료 계산법, 갈아타기 전 체크리스트를 정리한 가이드.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": { "@type": "Organization", "name": "생활·금융 간편계산기", "url": "https://calculator.modudot.com/" },
+      "publisher": { "@type": "Organization", "name": "생활·금융 간편계산기", "logo": { "@type": "ImageObject", "url": "https://calculator.modudot.com/favicon.svg" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://calculator.modudot.com/guide-refinance.html" },
+      "isPartOf": { "@type": "WebSite", "name": "생활·금융 간편계산기", "url": "https://calculator.modudot.com/" },
+      "about": { "@type": "Thing", "name": "대환대출과 중도상환수수료" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "생활·금융 간편계산기", "item": "https://calculator.modudot.com/" },
+        { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://calculator.modudot.com/guides.html" },
+        { "@type": "ListItem", "position": 3, "name": "대환대출 갈아타기", "item": "https://calculator.modudot.com/guide-refinance.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "중도상환수수료는 언제 면제되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "은행마다 다르지만 대출 실행일부터 3년이 지나면 중도상환수수료를 면제하는 상품이 많습니다. 3년 전이라도 연간 상환 한도(예: 대출 잔액의 10%) 안에서는 면제해 주기도 합니다. 다만 우대금리 조건이 붙은 대출은 중도상환 시 우대금리가 취소되어 수수료가 추가될 수 있으므로, 갈아타기 전에 대출 약정서와 은행 안내로 정확한 금액을 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기점은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중도상환수수료와 부대비용을 합친 전환비용을, 대환 후 매달 아끼는 납입액(기존 납입액 − 대환 후 납입액)으로 나눈 값입니다. 누적 절감액이 전환비용을 넘어서는 달이 손익분기점이고, 남은 대출 기간 안에 이 달이 들어와야 실제로 이득입니다. 상환 방식에 따라 매달 절감액이 달라질 수 있어 이 계산기는 달마다 누적해서 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "대환대출 인프라로 갈아타면 무엇이 좋나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "은행 앱이나 대환대출 인프라(모바일 대환대출 비교 서비스)를 이용하면 여러 은행의 대환 금리와 한도를 한 번에 비교할 수 있고, 신규 대출 실행과 기존 대출 상환이 같은 날 이뤄져 중도상환수수료 계산이나 자금 이동이 간편합니다. 다만 인프라에서 비교되지 않는 상품도 있으므로 주거래 은행·인터넷은행 금리도 함께 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "금리인하요구권과 대환은 뭐가 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "금리인하요구권은 지금 이용 중인 은행에 소득 증가·신용 상승 등을 근거로 금리를 낮춰 달라고 요구하는 권리이고, 대환은 다른 금융기관의 더 낮은 대출로 기존 대출을 갚는 것입니다. 같은 은행에서 금리를 낮출 수 있다면 중도상환수수료 없이 이자를 줄일 수 있으므로 금리인하요구권을 먼저 검토하는 것이 순서입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "대환하면 신용점수가 떨어지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대환대출 비교 인프라에서 금리를 조회하는 것만으로는 신용점수가 내려가지 않습니다. 다만 실제로 새 대출을 실행하면 신규 대출과 기존 대출의 상환이 함께 기록되므로 일시적으로 신용평점이 변동할 수 있습니다. 여러 은행에 동시에 대출을 신청하기보다 조건을 비교한 뒤 일정한 간격을 두고 신청하는 편이 좋습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<!-- modudot 패밀리 이동 바 · 분류 규칙: 생활·업무 앱은 '모두닷 서비스', 재미·캐주얼 앱은 '미니게임' 아래에 둡니다. -->
+<nav class="modudot-bar" aria-label="modudot 앱 이동">
+  <div class="wrap modudot-bar-inner">
+    <a class="modudot-brand" href="https://modudot.com/">modudot</a>
+    <div class="modudot-groups">
+      <div class="modudot-group">
+        <button type="button" class="modudot-toggle is-active" aria-expanded="false" aria-haspopup="true" aria-controls="modudot-menu-life">모두닷 서비스 <span class="modudot-caret" aria-hidden="true">▾</span></button>
+        <div class="modudot-menu" id="modudot-menu-life" hidden>
+          <a href="https://calculator.modudot.com/" aria-current="page">계산기</a>
+          <a href="https://networktool.modudot.com/">네트워크 툴</a>
+          <a href="https://imagetool.modudot.com/">이미지 툴</a>
+        </div>
+      </div>
+      <div class="modudot-group">
+        <button type="button" class="modudot-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="modudot-menu-fun">미니게임 <span class="modudot-caret" aria-hidden="true">▾</span></button>
+        <div class="modudot-menu" id="modudot-menu-fun" hidden>
+          <a href="https://menupick.modudot.com/">오늘뭐먹지</a>
+          <a href="https://menupick.modudot.com/ladder.html">사다리타기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<script>
+/* modudot 패밀리 이동 바 드롭다운 — 클릭/탭으로 열고, 바깥 클릭·Escape·다른 분류 열기 시 닫힘 */
+(function () {
+  var bar = document.querySelector('.modudot-bar');
+  if (!bar) return;
+  var toggles = Array.prototype.slice.call(bar.querySelectorAll('.modudot-toggle'));
+  function closeAll(except) {
+    toggles.forEach(function (btn) {
+      if (btn === except) return;
+      btn.setAttribute('aria-expanded', 'false');
+      var menu = document.getElementById(btn.getAttribute('aria-controls'));
+      if (menu) menu.hidden = true;
+    });
+  }
+  toggles.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeAll();
+      if (!wasOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        var menu = document.getElementById(btn.getAttribute('aria-controls'));
+        if (menu) menu.hidden = false;
+      }
+    });
+  });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openBtn = toggles.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+    closeAll();
+    if (openBtn) openBtn.focus();
+  });
+})();
+</script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">생활·금융 간편계산기<small>무료 계산기 10종</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="./loan.html">대출 이자</a>
+      <a href="./jeonse.html">전월세</a>
+      <a href="./severance.html">퇴직금</a>
+      <a href="./unemployment.html">실업급여</a>
+      <a href="./salary.html">연봉 실수령</a>
+      <a href="./compound.html">예적금</a>
+      <a href="./car.html">자동차</a>
+      <a href="./card.html">카드공제</a>
+      <a href="./guides.html">가이드</a>
+      <a href="./about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span><a href="./guides.html">가이드</a><span>›</span>대환대출 갈아타기</nav>
+      <h1>대환대출 갈아타기 — 중도상환수수료와 손익분기점 계산법</h1>
+      <p class="sub">새 금리가 낮다고 바로 갈아타면 손해일 수 있습니다. 기존 대출을 일찍 갚는 대가로 내는 중도상환수수료와 부대비용까지 넣어 순절감액과 손익분기점을 계산하는 방법을 정리했습니다.</p>
+      <div class="meta"><span>기준일 2026-12-26</span><span>대환 손익분기 계산</span><span>읽는 시간 약 7분</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 가이드 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="guide-refinance-top" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 글에서 다루는 내용</p>
+      <a href="#formula">판단 공식</a>
+      <a href="#fee">중도상환수수료</a>
+      <a href="#breakeven">손익분기점</a>
+      <a href="#example">계산 예시</a>
+      <a href="#scenario">금리별 시나리오</a>
+      <a href="#checklist">체크리스트</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <h2 id="formula">대환 판단 공식 — 이자 절감액에서 전환비용을 빼세요</h2>
+    <p>대환대출(갈아타기)의 손익은 한 줄로 정리됩니다. <strong>기존 대출을 그대로 갚을 때의 총이자</strong>와 <strong>더 낮은 금리로 갈아탄 뒤의 총이자</strong>를 비교해 절감액을 구하고, 여기서 <strong>중도상환수수료와 인지세·부대비용</strong>을 뺍니다.</p>
+    <div class="formula">
+      <code>순절감액 = (기존 유지 총이자 − 대환 후 총이자) − (중도상환수수료 + 인지세·기타 부대비용)</code><br>
+      <code>손익분기 개월 = 누적 납입액 차이(기존 − 대환)가 전환비용 이상이 되는 첫 달</code>
+    </div>
+    <p>순절감액이 플러스면 갈아타는 게 유리합니다. 하지만 총액만 보고 결정하면 위험합니다. 중도상환수수료는 대환 첫날에 한꺼번에 나가는 반면 이자 절감액은 매달 조금씩 쌓이기 때문에, <strong>남은 대출 기간 안에 전환비용을 회수하는지</strong>도 함께 봐야 합니다. 그래서 이 계산기는 순절감액과 손익분기점을 같이 보여줍니다.</p>
+    <p class="note">비교의 공정성을 위해 기존 대출과 대환 후 대출의 <strong>잔여 기간과 상환 방식</strong>을 같게 두고 계산합니다. 기간을 늘리면 월 납입금은 줄어도 총이자가 늘어나기 때문입니다.</p>
+
+    <h2 id="fee">중도상환수수료 — 잔여 기간에 비례해 줄어듭니다</h2>
+    <p>은행은 대출을 일찍 갚을 때 남은 기간에 붙었을 이자 수익을 보전하려고 수수료를 받습니다. 널리 쓰이는 산식은 다음과 같습니다.</p>
+    <div class="formula"><code>중도상환수수료 = 중도상환원금 × 수수료율 × (잔여 약정일수 ÷ 약정기간 일수)</code></div>
+    <p>약정 기간은 보통 <strong>3년</strong>입니다. 잔여 기간이 3년보다 길면 수수료율을 100% 적용하고, 짧으면 남은 일수만큼 비례해서 줄어듭니다. 2026년 기준 시중은행의 수수료율은 대체로 0.5~1.5% 수준이고, 3년이 지나면 면제하는 상품이 많습니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>약정 기간 3년(1,095일) 기준 잔여기간별 수수료 (1억 원 · 수수료율 1.2% 가정)</caption>
+        <thead><tr><th>잔여 기간</th><th>환산 일수</th><th>적용 비율</th><th>중도상환수수료</th></tr></thead>
+        <tbody>
+          <tr><td>36개월 이상</td><td>1,095일 이상</td><td>100%</td><td>1,200,000원</td></tr>
+          <tr><td>24개월</td><td>730일</td><td>66.7%</td><td class="em">800,000원</td></tr>
+          <tr><td>12개월</td><td>365일</td><td>33.3%</td><td>400,000원</td></tr>
+          <tr><td>면제 조건 해당</td><td>-</td><td>0%</td><td>0원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>주의할 점은 <strong>우대금리 취소</strong>입니다. 우대금리 조건이 붙은 대출을 중도상환하면 그때까지 받던 우대가 사라져 실제 적용 금리가 오르고, 수수료가 추가로 붙을 수 있습니다. 갈아타기 전에 은행 앱의 대출 상세 화면에서 정확한 수수료와 면제 여부를 확인하세요.</p>
+
+    <h2 id="breakeven">손익분기점 — 몇 개월 차에 본전을 넘는가</h2>
+    <p>중도상환수수료는 첫날 나가고 절감액은 매달 쌓이므로, 전환비용을 월 절감액으로 나누면 대략적인 회수 기간이 나옵니다. 원리금균등은 매달 납입액이 같아 <strong>전환비용 ÷ 월 납입금 절감액</strong>으로 계산해도 거의 맞습니다. 원금균등·만기일시는 매달 절감액이 달라질 수 있어 이 계산기처럼 <strong>달마다 누적한 납입액 차이</strong>로 회수 시점을 찾습니다.</p>
+    <p>예를 들어 남은 원금 3억 원, 기존 연 5.0%, 잔여 60개월 원리금균등 대출을 연 3.9%로 갈아탈 때(수수료율 1.2%, 약정 3년, 부대비용 0원)를 계산해 봅니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>3억 원 · 5.0% → 3.9% · 60개월 · 원리금균등(2026-12-26 계산)</caption>
+        <thead><tr><th>항목</th><th>기존 유지</th><th>대환 후</th><th>차이</th></tr></thead>
+        <tbody>
+          <tr><td>월 납입액</td><td>5,661,370원</td><td>5,511,429원</td><td class="em">149,941원 절감</td></tr>
+          <tr><td>총이자</td><td>39,682,205원</td><td>30,685,717원</td><td class="em">8,996,488원 절감</td></tr>
+          <tr><td>중도상환수수료</td><td>-</td><td>-</td><td>3,600,000원</td></tr>
+          <tr><td>순절감액</td><td>-</td><td>-</td><td class="em">+5,396,488원</td></tr>
+          <tr><td>손익분기점</td><td>-</td><td>-</td><td class="em">25개월 차</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>24개월 말까지 누적 순절감이 -1,416원이고 25개월 차에 플러스로 돌아섭니다. 전환비용 360만 원을 월 149,941원씩 24개월(약 360만 원) 동안 회수하는 셈입니다. 남은 기간이 60개월이므로 손익분기점을 충분히 넘기고, 최종적으로 <strong>5,396,488원</strong>이 남습니다.</p>
+
+    <h2 id="example">계산 예시 — 잔여 기간이 짧고 수수료가 일부만 붙는 경우</h2>
+    <p>남은 원금 1억 원, 기존 연 5.0%, 잔여 24개월, 원리금균등, 신규 연 3.7%, 수수료율 1.2%(약정 3년), 인지세·부대비용 500,000원이라면 수수료는 잔여 24개월/약정 36개월 = 66.7%만 붙습니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>1억 원 · 5.0% → 3.7% · 24개월 · 수수료 800,000원 + 부대비용 500,000원 (2026-12-26 계산)</caption>
+        <thead><tr><th>항목</th><th>금액</th></tr></thead>
+        <tbody>
+          <tr><td>총이자 절감액</td><td>1,391,690원</td></tr>
+          <tr><td>중도상환수수료 (24/36 적용)</td><td>800,000원</td></tr>
+          <tr><td>인지세·기타 부대비용</td><td>500,000원</td></tr>
+          <tr><td>전환비용 합계</td><td>1,300,000원</td></tr>
+          <tr><td>순절감액</td><td class="em">+91,690원</td></tr>
+          <tr><td>월 납입금 절감액</td><td>57,987원</td></tr>
+          <tr><td>손익분기점</td><td class="em">23개월 차</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 경우 남은 기간이 24개월뿐이라 <strong>23개월 차에 간신히 본전</strong>을 넘고, 마지막 달에 91,690원이 남습니다. 부대비용이 50만 원만 늘어도 유지가 유리해지는 아슬아슬한 조건입니다. 잔여 기간이 짧을수록 이런 경우가 많으니 계산기로 꼭 확인해야 합니다.</p>
+
+    <h2 id="scenario">신규 금리별 시나리오 — 3억 원 · 60개월 · 원리금균등</h2>
+    <p>같은 조건(수수료율 1.2%, 약정 3년, 부대비용 0원)에서 신규 금리만 바꿔 보면 판단이 어떻게 달라지는지 볼 수 있습니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>신규 금리별 순절감액과 손익분기점 (기존 5.0% · 3억 원 · 60개월)</caption>
+        <thead><tr><th>신규 금리</th><th>총이자 절감액</th><th>전환비용</th><th>순절감액</th><th>손익분기점</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>3.9%</td><td>8,996,488원</td><td>3,600,000원</td><td class="em">+5,396,488원</td><td>25개월 차</td><td class="em">대환 유리</td></tr>
+          <tr><td>4.5%</td><td>4,107,862원</td><td>3,600,000원</td><td>+507,862원</td><td>53개월 차</td><td>대환 유리(아슬아슬)</td></tr>
+          <tr><td>5.5%</td><td>-4,138,710원</td><td>3,600,000원</td><td>-7,738,710원</td><td>회수 불가</td><td>유지 유리</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>금리 차이가 0.5%p만 줄어도 순절감액이 크게 줄고 손익분기점이 53개월 차로 밀립니다. 신규 금리가 기존보다 높으면 당연히 유지가 유리합니다. 변동금리 상품이라면 금리 상승 시나리오를 넣어 한 번 더 계산해 보세요.</p>
+
+    <h2 id="checklist">갈아타기 전 체크리스트</h2>
+    <ol class="steps">
+      <li><strong>금리인하요구권을 먼저 검토합니다.</strong> 소득이 늘었거나 신용이 올랐다면 지금 은행에 금리 인하를 요구할 수 있습니다. 수수료 없이 이자만 줄일 수 있는 가장 저렴한 방법입니다.</li>
+      <li><strong>대환대출 인프라로 여러 은행을 비교합니다.</strong> 은행 앱이나 모바일 대환대출 비교 서비스에서 금리·한도를 한 번에 보고, 비교되지 않는 상품은 주거래 은행·인터넷은행에서 따로 확인합니다.</li>
+      <li><strong>중도상환수수료·우대금리 취소를 확인합니다.</strong> 대출 상세 화면의 수수료율, 약정 기간, 면제 조건과 우대금리 조건을 그대로 입력해야 실제와 가까운 결과가 나옵니다.</li>
+      <li><strong>부대비용을 더합니다.</strong> 인지세(대출금 5천만 원 초과 시 과세, 1억 원 초과분은 15만 원의 50%를 차주 부담), 근저당 설정·말소 비용, 감정평가비, 전자등기 수수료 등이 있습니다.</li>
+      <li><strong>잔여 기간과 상환 방식을 같게 놓고 비교합니다.</strong> 기간을 늘리면 월 납입금은 줄어도 총이자는 늘 수 있습니다.</li>
+      <li><strong>실행일을 맞춥니다.</strong> 대환대출 인프라를 쓰면 신규 대출 실행과 기존 대출 상환이 같은 날 처리되어 수수료 정산이 간편합니다. 직접 진행한다면 기존 대출 상환일과 신규 대출 입금일을 맞추세요.</li>
+    </ol>
+
+    <h2>주의할 점</h2>
+    <ul>
+      <li>이 글의 숫자는 2026-12-26 기준으로 이 사이트의 계산기로 계산한 예시입니다. 실제 금리·수수료는 은행과 상품에 따라 다릅니다.</li>
+      <li>중도상환수수료는 개월 수를 연 365일 기준 일수로 환산한 근사치입니다. 은행은 실제 일수와 상품별 면제 한도를 적용합니다.</li>
+      <li>세금·법률·투자 자문이 아니므로, 큰 금액의 대환은 은행 상담과 대출 약정서로 최종 확인하세요.</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>중도상환수수료는 언제 면제되나요?</summary>
+        <div><p>은행마다 다르지만 대출 실행일부터 3년이 지나면 중도상환수수료를 면제하는 상품이 많습니다. 3년 전이라도 연간 상환 한도(예: 대출 잔액의 10%) 안에서는 면제해 주기도 합니다. 다만 우대금리 조건이 붙은 대출은 중도상환 시 우대금리가 취소되어 수수료가 추가될 수 있으므로, 갈아타기 전에 대출 약정서와 은행 안내로 정확한 금액을 확인해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>손익분기점은 어떻게 계산하나요?</summary>
+        <div><p>중도상환수수료와 부대비용을 합친 전환비용을, 대환 후 매달 아끼는 납입액(기존 납입액 − 대환 후 납입액)으로 나눈 값입니다. 누적 절감액이 전환비용을 넘어서는 달이 손익분기점이고, 남은 대출 기간 안에 이 달이 들어와야 실제로 이득입니다. 상환 방식에 따라 매달 절감액이 달라질 수 있어 이 계산기는 달마다 누적해서 계산합니다.</p></div>
+      </details>
+      <details>
+        <summary>대환대출 인프라로 갈아타면 무엇이 좋나요?</summary>
+        <div><p>은행 앱이나 대환대출 인프라(모바일 대환대출 비교 서비스)를 이용하면 여러 은행의 대환 금리와 한도를 한 번에 비교할 수 있고, 신규 대출 실행과 기존 대출 상환이 같은 날 이뤄져 중도상환수수료 계산이나 자금 이동이 간편합니다. 다만 인프라에서 비교되지 않는 상품도 있으므로 주거래 은행·인터넷은행 금리도 함께 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>금리인하요구권과 대환은 뭐가 다른가요?</summary>
+        <div><p>금리인하요구권은 지금 이용 중인 은행에 소득 증가·신용 상승 등을 근거로 금리를 낮춰 달라고 요구하는 권리이고, 대환은 다른 금융기관의 더 낮은 대출로 기존 대출을 갚는 것입니다. 같은 은행에서 금리를 낮출 수 있다면 중도상환수수료 없이 이자를 줄일 수 있으므로 금리인하요구권을 먼저 검토하는 것이 순서입니다.</p></div>
+      </details>
+      <details>
+        <summary>대환하면 신용점수가 떨어지나요?</summary>
+        <div><p>대환대출 비교 인프라에서 금리를 조회하는 것만으로는 신용점수가 내려가지 않습니다. 다만 실제로 새 대출을 실행하면 신규 대출과 기존 대출의 상환이 함께 기록되므로 일시적으로 신용평점이 변동할 수 있습니다. 여러 은행에 동시에 대출을 신청하기보다 조건을 비교한 뒤 일정한 간격을 두고 신청하는 편이 좋습니다.</p></div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-top:30px;">
+      <h2 class="mt-0" style="font-size:1.1rem;">내 대출 조건으로 계산하기</h2>
+      <p class="small muted">남은 원금·기존 금리·신규 금리와 중도상환수수료, 부대비용을 넣으면 총이자 절감액, 월 납입금 절감액, 순절감액, 손익분기점과 연도별 누적 비교를 보여드립니다.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./refinance.html">대환 손익분기 계산기 열기</a>
+        <a class="btn btn-ghost" href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+
+    <!-- Google AdSense Slot: 가이드 본문 중단 (FAQ 위, 반응형 디스플레이) -->
+    <div class="ad-slot" data-ad-slot="guide-refinance-mid" aria-hidden="true"></div>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <div class="related">
+      <a href="./guide-loan.html">대출 상환 전략 — 원리금균등·원금균등·체증식</a>
+      <a href="./guide-jeonse.html">전세 vs 월세 — 법정 전환율 5.25%</a>
+      <a href="./guide-compound.html">단리 vs 월복리와 세금우대·비과세</a>
+      <a href="./guides.html">가이드 전체 보기</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">₩</span>
+          <span class="brand-text">생활·금융 간편계산기<small>무료 계산기 10종</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./compound.html">예적금 복리 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./card.html">카드 소득공제 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2026</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>기준일 2026-12-26</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js"></script>
+<script src="./common.js"></script>
+</body>
+</html>

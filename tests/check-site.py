@@ -210,7 +210,7 @@ for path in ROOT.rglob("*"):
 # 9) 계산기 페이지에 광고 슬롯 주석이 있는지
 for name in ["index.html", "loan.html", "jeonse.html", "severance.html",
              "unemployment.html", "salary.html", "compound.html",
-             "car.html", "card.html"]:
+             "car.html", "card.html", "refinance.html", "overseas-stock-tax.html"]:
     body = (ROOT / name).read_text(encoding="utf-8")
     if "Google AdSense Slot:" not in body:
         errors.append(f"{name}: AdSense 슬롯 주석 없음")
@@ -226,6 +226,7 @@ PAGE_SCRIPTS = {
     "severance.html": "assets/severance.js", "unemployment.html": "assets/unemployment.js",
     "salary.html": "assets/salary.js", "compound.html": "assets/compound.js",
     "car.html": "assets/car.js", "card.html": "assets/card.js",
+    "refinance.html": "assets/refinance.js", "overseas-stock-tax.html": "assets/overseas-stock-tax.js",
 }
 for name, script in PAGE_SCRIPTS.items():
     src = (ROOT / script).read_text(encoding="utf-8")
@@ -243,6 +244,13 @@ for name, script in PAGE_SCRIPTS.items():
     order = [body.find('src="./assets/calc-core.js"'), body.find('src="./common.js"'), body.find('src="./' + script + '"')]
     if -1 in order or order != sorted(order):
         errors.append(f"{name}: 스크립트 로드 순서 확인 ({order})")
+
+# 11) 새 계산기 스크립트는 사용자 입력을 innerHTML에 넣지 않고 textContent만 사용한다
+for script in ["assets/refinance.js", "assets/overseas-stock-tax.js"]:
+    src = (ROOT / script).read_text(encoding="utf-8")
+    for m in re.finditer(r"innerHTML\s*=\s*([^;]+);", src):
+        if m.group(1).strip() not in ('""', "''"):
+            errors.append(f"{script}: innerHTML에 값을 넣음 → {m.group(1)[:40]}")
 
 print(f"검사한 페이지 {len(pages)}개 · 링크 {sum(len(p.hrefs) + len(p.srcs) for p in pages.values())}개")
 for w in warnings:
