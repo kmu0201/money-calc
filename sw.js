@@ -3,12 +3,12 @@
  * 전략
  *  - 화면(HTML) 요청: network-first → 항상 최신 HTML 을 받아오고, 오프라인이거나
  *    응답이 4초 넘게 없을 때만 캐시로 떨어집니다. (배포 직후에도 옛 화면에 갇히지 않음)
- *  - 로컬 정적 자산(CSS·JS·아이콘·manifest): stale-while-revalidate → 캐시로 즉시 응답하고
+ *  - 로컬 정적 자산(CSS·JS·아이콘): stale-while-revalidate → 캐시로 즉시 응답하고
  *    뒤에서 조용히 최신본으로 갱신합니다.
  *  - 다른 도메인(AdSense 등) 요청은 가로채지 않고 그대로 네트워크로 보냅니다.
  *  - 캐시 이름에 버전을 붙여, 새 워커가 설치되면 옛 캐시는 지웁니다.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'modudot-calculator-' + VERSION;
 
 const CORE = [
@@ -42,7 +42,6 @@ const CORE = [
   './common.js',
   './pwa.js',
   './favicon.svg',
-  './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-192.png',
@@ -165,8 +164,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (['script', 'style', 'image', 'font', 'manifest'].includes(request.destination)
-      || url.pathname.endsWith('/manifest.json')) {
+  if (['script', 'style', 'image', 'font', 'manifest'].includes(request.destination)) {
     event.respondWith(handleAsset(request));
   }
 });
