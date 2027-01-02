@@ -132,18 +132,26 @@
       appendRow("총급여 (비과세 소득 제외)", won(r.totalSalary) + "원");
       appendRow("총급여 3% 문턱 (이 금액 초과분부터 공제)", won(r.threshold) + "원");
       appendRow("의료비 지출 합계 (입력값 기준)", won(r.medicalTotal) + "원");
-      if (r.glasses > 0) appendRow("시력보정용 안경·콘택트렌즈 (1인당 50만 원 × " + r.glassesPersons + "명 = " + won(r.glassesCap) + "원 한도)", won(r.glassesCapped) + "원 인정");
-      if (r.postpartum > 0) appendRow("산후조리원 (출산 1회당 200만 원 × " + r.postpartumCount + "회 = " + won(r.postpartumCap) + "원 한도)", won(r.postpartumCapped) + "원 인정");
-      if (r.reimbursement > 0) appendRow("실손의료보험금·본인부담상한액 초과환급금 차감", "−" + won(r.reimbursement) + "원");
+      if (r.glasses > 0) appendRow("안경·콘택트렌즈 (" + r.glassesPersons + "명 × 50만 원 한도)", won(r.glassesCapped) + "원 인정");
+      if (r.postpartum > 0) appendRow("산후조리원 (" + r.postpartumCount + "회 × 200만 원 한도)", won(r.postpartumCapped) + "원 인정");
+      if (r.reimbursement > 0) appendRow("실손의료보험금 등 차감", "−" + won(r.reimbursement) + "원");
       appendRow("① 일반 부양가족 의료비 (문턱 차감 후)", won(r.generalAfterThreshold) + "원");
-      appendRow("　→ 문턱 차감 " + won(r.cutGeneral) + "원" + (r.generalCapCut > 0 ? " · 700만 원 한도 초과 " + won(r.generalCapCut) + "원" : ""),
-        "공제 대상 " + won(r.generalEligible) + "원");
-      appendRow("② 본인·65세 이상·6세 이하·장애인·산정특례 의료비 (한도 없음)", won(r.specialInput) + "원 · 공제 대상 " + won(r.specialEligible) + "원");
-      if (r.premature > 0) appendRow("③ 미숙아·선천성이상아 의료비 (20%, 한도 없음)", won(r.prematureInput) + "원 · 공제 대상 " + won(r.prematureEligible) + "원");
-      if (r.infertility > 0) appendRow("④ 난임시술비 (30%, 한도 없음)", won(r.infertilityInput) + "원 · 공제 대상 " + won(r.infertilityEligible) + "원");
-      if (r.cutSpecial > 0) appendRow("　→ 일반 의료비가 문턱에 모자라 ②에서 차감", "−" + won(r.cutSpecial) + "원");
-      if (r.cutPremature > 0) appendRow("　→ ②까지 문턱에 모자라 ③에서 차감", "−" + won(r.cutPremature) + "원");
-      if (r.cutInfertility > 0) appendRow("　→ ③까지 문턱에 모자라 ④에서 차감", "−" + won(r.cutInfertility) + "원");
+      if (r.cutGeneral > 0) appendRow("　→ 총급여 3% 문턱 차감", "−" + won(r.cutGeneral) + "원");
+      if (r.generalCapCut > 0) appendRow("　→ 700만 원 한도 초과 (공제 제외)", "−" + won(r.generalCapCut) + "원");
+      appendRow("　→ ① 공제 대상", won(r.generalEligible) + "원");
+      appendRow("② 본인·65세 이상·6세 이하·장애인", won(r.specialInput) + "원");
+      if (r.cutSpecial > 0) appendRow("　→ 문턱 부족분을 ②에서 차감", "−" + won(r.cutSpecial) + "원");
+      appendRow("　→ ② 공제 대상 (한도 없음)", won(r.specialEligible) + "원");
+      if (r.premature > 0) {
+        appendRow("③ 미숙아·선천성이상아 (20%)", won(r.prematureInput) + "원");
+        if (r.cutPremature > 0) appendRow("　→ 문턱 부족분을 ③에서 차감", "−" + won(r.cutPremature) + "원");
+        appendRow("　→ ③ 공제 대상 (한도 없음)", won(r.prematureEligible) + "원");
+      }
+      if (r.infertility > 0) {
+        appendRow("④ 난임시술비 (30%)", won(r.infertilityInput) + "원");
+        if (r.cutInfertility > 0) appendRow("　→ 문턱 부족분을 ④에서 차감", "−" + won(r.cutInfertility) + "원");
+        appendRow("　→ ④ 공제 대상 (한도 없음)", won(r.infertilityEligible) + "원");
+      }
       appendRow("공제 대상 의료비 합계", won(r.totalEligible) + "원", "em");
       appendRow("세액공제 (일반·특정 대상 15%)", won(r.creditGeneral) + "원");
       if (r.prematureEligible > 0) appendRow("세액공제 (미숙아·선천성이상아 20%)", won(r.creditPremature) + "원");

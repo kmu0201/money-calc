@@ -1548,3 +1548,9 @@ table.data tr.is-current td {
 @media (max-width: 480px) {
   .gpa-row { grid-template-columns: 74px minmax(0, 1fr) 38px; gap: 6px; }
 }
+
+/* ---------------- 2026년 귀속 연말정산 4종: 결과 상세 표 ---------------- */
+@media (max-width: 680px) {
+  table.data.is-detail td:first-child { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  table.data.is-detail td:last-child { white-space: nowrap; }
+}

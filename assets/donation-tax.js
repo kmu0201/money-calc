@@ -145,24 +145,26 @@
         if (r.hometownOver > 0) appendRow("　한도 초과(공제 불가, 이월 없음)", won(r.hometownOver) + "원");
       }
       if (r.specialInput + r.generalInput > 0) {
-        appendRow("특례(법정)기부금 — 국방헌금·위문금품 등", won(r.specialInput) + "원 · 공제 대상 " + won(r.specialEligible) + "원");
-        appendRow("일반(지정)기부금 — 사회복지·문화·교육·종교 등", won(r.generalInput) + "원" +
-          (r.hasSalary ? " · 한도 " + won(r.generalLimit) + "원" : "") + " · 공제 대상 " + won(r.generalEligible) + "원");
-        appendRow("특례·일반 세액공제 대상 합계 (1,000만 원 이하 15%, 초과 30%)", won(r.generalBase) + "원");
-        appendRow("　특례·일반 기부금 소득세 세액공제", won(r.generalCredit) + "원", "em");
-        if (r.carryOver > 0) appendRow("　한도 초과분 (10년 이월공제 가능)", won(r.carryOver) + "원");
+        appendRow("특례(법정)기부금 (국방헌금·위문금품 등)", won(r.specialInput) + "원");
+        appendRow("　→ 공제 대상 (근로소득금액 한도)", won(r.specialEligible) + "원");
+        appendRow("일반(지정)기부금 (사회복지·교육·종교 등)", won(r.generalInput) + "원");
+        if (r.hasSalary) appendRow("　→ 공제한도 (남은 근로소득금액의 30%)", won(r.generalLimit) + "원");
+        appendRow("　→ 한도 내 공제 대상", won(r.generalEligible) + "원");
+        appendRow("특례·일반 세액공제 대상 합계", won(r.generalBase) + "원");
+        appendRow("　→ 특례·일반 기부금 세액공제", won(r.generalCredit) + "원", "em");
+        if (r.carryOver > 0) appendRow("　→ 한도 초과분 (10년 이월공제 가능)", won(r.carryOver) + "원");
       }
       appendRow("소득세 세액공제 합계", won(r.credit) + "원", "em");
-      appendRow("지방소득세 감소분 (세액공제액의 10%)", won(r.localTax) + "원");
+      appendRow("지방소득세 감소분 (10%)", won(r.localTax) + "원");
       appendRow("지방소득세 포함 총 절세액", won(r.totalSaving) + "원", "em");
       if (r.hometownInput > 0) {
         appendRow("답례품 최대 (기부금의 30%)", won(r.returnGift) + "원");
         appendRow("실질 체감 혜택 (세액공제 + 답례품)", won(r.totalSaving + r.returnGift) + "원", "em");
       }
       if (r.taxProvided) {
-        appendRow("결정세액(낼 세금) 입력값", won(r.taxAmount) + "원");
+        appendRow("결정세액 (입력값)", won(r.taxAmount) + "원");
         appendRow("실제 반영 가능한 세액공제", won(r.usableCredit) + "원");
-        if (r.excessCredit > 0) appendRow("결정세액 한도 초과로 쓰지 못하는 공제", won(r.excessCredit) + "원");
+        if (r.excessCredit > 0) appendRow("결정세액 초과로 못 쓰는 공제", won(r.excessCredit) + "원");
       }
 
       /* ---- 안내·주의 ---- */

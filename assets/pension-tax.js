@@ -115,24 +115,25 @@
 
       /* ---- 상세 내역 ---- */
       appendRow("총급여 (비과세 소득 제외)", r.hasSalary ? won(r.totalSalary) + "원" : "미입력");
-      appendRow("적용 공제율 (총급여 " + (r.lowRate ? "5,500만 원 이하" : "5,500만 원 초과") + ")", r.ratePct + "% · 지방소득세 포함 " + r.rateTotalPct + "%");
+      appendRow("적용 공제율", r.ratePct + "% · 지방세 포함 " + r.rateTotalPct + "%");
       appendRow("연금저축 납입액", won(r.pensionSavings) + "원");
-      appendRow("　→ 연금저축 공제 대상 (연 600만 원 한도)", won(r.savingsEligible) + "원");
-      appendRow("IRP·퇴직연금(DC 포함) 본인 추가 납입액", won(r.irp) + "원");
-      appendRow("　→ 연금저축 + IRP 합산 공제 대상 (연 900만 원 한도)", won(r.baseEligible) + "원");
+      appendRow("　→ 연금저축 공제 대상 (600만 원 한도)", won(r.savingsEligible) + "원");
+      appendRow("IRP·퇴직연금(DC) 본인 추가 납입액", won(r.irp) + "원");
+      appendRow("　→ 합산 공제 대상 (900만 원 한도)", won(r.baseEligible) + "원");
       if (r.isaConversion > 0) {
-        appendRow("ISA 만기 전환금액 (만기 후 60일 이내 입금)", won(r.isaConversion) + "원");
-        appendRow("　→ 전환금액의 10%, 최대 300만 원 추가 한도", won(r.isaAddLimit) + "원");
+        appendRow("ISA 만기 전환금액 (만기 후 60일 내)", won(r.isaConversion) + "원");
+        appendRow("　→ 추가 한도 (전환액의 10%, 최대 300만)", won(r.isaAddLimit) + "원");
         appendRow("　→ 전환금액 중 공제 대상 (추가 한도까지)", won(r.isaEligible) + "원");
       }
       appendRow("공제 대상 납입액 합계", won(r.eligible) + "원", "em");
-      if (r.excess > 0) appendRow("한도를 넘겨 공제되지 않는 납입액", won(r.excess) + "원");
+      if (r.excess > 0) appendRow("한도를 넘어 공제되지 않는 납입액", won(r.excess) + "원");
       appendRow("소득세 세액공제 (" + won(r.eligible) + " × " + r.ratePct + "%)", won(r.credit) + "원", "em");
-      appendRow("지방소득세 감소분 (세액공제액의 10%)", won(r.localTax) + "원");
+      appendRow("지방소득세 감소분 (10%)", won(r.localTax) + "원");
       appendRow("지방소득세 포함 절세액", won(r.totalSaving) + "원", "em");
-      appendRow("남은 공제 한도 (합산 900만 원" + (r.isaAddLimit > 0 ? " + ISA 추가 " + won(r.isaAddLimit) + "원" : "") + ")", won(r.remaining) + "원");
+      appendRow("공제 한도 합계 (ISA 전환 추가 포함)", won(r.limitTotal) + "원");
+      appendRow("남은 공제 한도", won(r.remaining) + "원");
       if (r.remaining > 0) {
-        appendRow("남은 한도를 채울 때 추가 절세액 (지방세 포함)", won(r.moreSaving) + "원");
+        appendRow("남은 한도 채우면 추가 절세 (지방세 포함)", won(r.moreSaving) + "원");
       }
 
       /* ---- 안내·주의 ---- */
