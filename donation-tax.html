@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="2026년 귀속 고향사랑기부금·기부금 세액공제를 계산합니다. 10만 원 이하 100/110, 10만~20만 원 40%(지방세 포함 44%), 20만 원 초과 15%(특별재난지역 30%), 일반·특례 기부금 1,000만 원 이하 15%·초과 30%, 답례품 30%까지.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=33">
+<link rel="stylesheet" href="./styles.css?v=34">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -258,60 +258,90 @@
           <span class="hint">입력하면 바로 계산됩니다</span>
         </div>
         <div class="panel-body">
-          <form id="dn-form" novalidate>
+          <form id="dn-form" class="tip-form" novalidate>
             <div class="field">
-              <label for="total-salary">총급여 (기부금 공제한도 계산용)</label>
+              <div class="label-row">
+                <label for="total-salary">총급여</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-total-salary">?</button>
+                  <span class="tip-pop" id="tip-dn-total-salary" role="tooltip" hidden><strong class="tip-k">총급여</strong>비과세 소득을 제외한 연간 총급여입니다. 비워도 공제액은 계산되지만, 넣으면 근로소득금액 한도까지 확인합니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 48,000,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">비과세 소득을 제외한 연간 총급여 — 비워도 공제액은 계산되지만, 넣으면 근로소득금액 한도까지 확인합니다</span>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="hometown">고향사랑기부금 (연간 합계)</label>
+                <div class="label-row">
+                  <label for="hometown">고향사랑기부금</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-hometown">?</button>
+                    <span class="tip-pop" id="tip-dn-hometown" role="tooltip" hidden><strong class="tip-k">고향사랑기부금</strong>주민등록상 거주지가 아닌 지방자치단체에 기부한 금액(여러 곳이면 합계)입니다. 연 2,000만 원 한도이고 10만 원 이하 100/110 · 10만~20만 원 40% · 20만 원 초과 15%로 공제하며, 한도를 넘은 금액은 이월공제되지 않습니다.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="hometown" name="hometown" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="hometown" name="hometown" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">주민등록상 거주지 외 지방자치단체 기부 · 연 2,000만 원 한도 · 여러 곳이면 합계</span>
               </div>
               <div class="field">
-                <label for="hometown-disaster">기부한 지자체 구분</label>
+                <div class="label-row">
+                  <label for="hometown-disaster">기부한 지자체 구분</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-disaster">?</button>
+                    <span class="tip-pop" id="tip-dn-disaster" role="tooltip" hidden><strong class="tip-k">특별재난지역</strong>특별재난지역으로 선포된 지자체에 선포일부터 3개월 이내 기부한 20만 원 초과분은 15% 대신 30%(지방세 포함 33%)를 공제합니다.</span>
+                  </span>
+                </div>
                 <select id="hometown-disaster" name="hometownDisaster">
-                  <option value="0" selected>일반 지자체 (20만 원 초과분 15%)</option>
-                  <option value="1">특별재난지역 (20만 원 초과분 30%)</option>
+                  <option value="0" selected>일반 지자체 (15%)</option>
+                  <option value="1">특별재난지역 (30%)</option>
                 </select>
-                <span class="help">특별재난지역은 선포일부터 3개월 이내 기부분에 적용</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="special-donation">특례(법정)기부금</label>
+              <div class="label-row">
+                <label for="special-donation">특례(법정)기부금</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-special">?</button>
+                  <span class="tip-pop" id="tip-dn-special" role="tooltip" hidden><strong class="tip-k">특례(법정)기부금</strong>국가·지자체에 낸 국방헌금·위문금품·천재지변 구호금품 등입니다. 공제한도는 남은 근로소득금액의 100%입니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="special-donation" name="specialDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="special-donation" name="specialDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 500,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">국가·지자체에 지출한 국방헌금·위문금품·천재지변 구호금품 등 · 공제한도: 남은 근로소득금액 100%</span>
             </div>
 
             <div class="field">
-              <label for="general-donation">일반(지정)기부금</label>
-              <div class="input-unit">
-                <input id="general-donation" name="generalDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
+              <div class="label-row">
+                <label for="general-donation">일반(지정)기부금</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-general">?</button>
+                  <span class="tip-pop" id="tip-dn-general" role="tooltip" hidden><strong class="tip-k">일반(지정)기부금</strong>사회복지·문화·예술·교육·종교 등 지정단체 기부입니다. 공제한도는 남은 근로소득금액의 30%입니다. 특례·일반 합산 1,000만 원 이하 15%, 초과분 30%이고 한도를 넘은 금액은 10년간 이월공제됩니다.</span>
+                </span>
               </div>
-              <span class="help">사회복지·문화·예술·교육·종교 등 지정단체 기부 · 공제한도: 남은 근로소득금액의 30%</span>
-            </div>
-
-            <div class="field">
-              <label for="tax-amount">결정세액 (낼 세금, 선택 입력)</label>
               <div class="input-unit">
-                <input id="tax-amount" name="taxAmount" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="general-donation" name="generalDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 500,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">결정세액이 0원이면 세액공제로 돌려받을 세금이 없습니다 — 입력하면 실제 반영분까지 확인합니다</span>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="tax-amount">결정세액 (선택)</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-tax-amount">?</button>
+                  <span class="tip-pop" id="tip-dn-tax-amount" role="tooltip" hidden><strong class="tip-k">결정세액</strong>연말정산 결과 낼 세금입니다. 0원이면 세액공제로 돌려받을 세금이 없습니다. 입력하면 실제 반영분까지 확인합니다.</span>
+                </span>
+              </div>
+              <div class="input-unit">
+                <input id="tax-amount" name="taxAmount" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 2,500,000">
+                <span class="unit">원</span>
+              </div>
             </div>
 
             <div class="btn-row">
@@ -363,7 +393,7 @@
                 <p class="v"><span id="stat-total">0</span><em>원</em></p>
               </div>
               <div class="stat">
-                <p class="k">답례품 최대 (기부금의 30%)</p>
+                <p class="k">답례품 최대 (기부금의 30%) <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-dn-gift">?</button><span class="tip-pop" id="tip-dn-gift" role="tooltip" hidden><strong class="tip-k">답례품 (기부금의 30%)</strong>지방자치단체가 기부금의 30% 이내에서 지역 특산품·상품권을 제공합니다(조례에 따라 다를 수 있음). 10만 원 기부 시 3만 원 상당입니다.</span></span></p>
                 <p class="v"><span id="stat-gift">0</span><em>원</em></p>
               </div>
             </div>
@@ -590,10 +620,10 @@
   </div>
 </footer>
 
-<script src="./assets/calc-core.js?v=33"></script>
-<script src="./common.js?v=33"></script>
-<script src="./assets/donation-tax.js?v=33"></script>
-<script src="./assets/share-result.js?v=33"></script>
-<script src="./pwa.js?v=33" defer></script>
+<script src="./assets/calc-core.js?v=34"></script>
+<script src="./common.js?v=34"></script>
+<script src="./assets/donation-tax.js?v=34"></script>
+<script src="./assets/share-result.js?v=34"></script>
+<script src="./pwa.js?v=34" defer></script>
 </body>
 </html>

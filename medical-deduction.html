@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="2026년 귀속 의료비 세액공제를 계산합니다. 총급여 3% 초과분만 공제하고 실손의료보험금·본인부담상한액 초과환급금을 차감합니다. 일반 15%(연 700만 원 한도), 본인·65세 이상 등 한도 없음, 난임 30%, 미숙아 20%, 안경·산후조리원 한도까지.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=33">
+<link rel="stylesheet" href="./styles.css?v=34">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -258,61 +258,91 @@
           <span class="hint">입력하면 바로 계산됩니다</span>
         </div>
         <div class="panel-body">
-          <form id="md-form" novalidate>
+          <form id="md-form" class="tip-form" novalidate>
             <div class="field">
-              <label for="total-salary">총급여</label>
+              <div class="label-row">
+                <label for="total-salary">총급여</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-total-salary">?</button>
+                  <span class="tip-pop" id="tip-md-total-salary" role="tooltip" hidden><strong class="tip-k">총급여 3% 문턱</strong>총급여(비과세 소득 제외)의 3%가 공제 시작 문턱입니다. 이 금액을 넘는 의료비만 세액공제 대상이 됩니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 48,000,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">비과세 소득을 제외한 연간 총급여 — 이 금액의 3%가 공제 시작 문턱입니다</span>
             </div>
 
             <div class="field">
-              <label for="general">그 외 부양가족 의료비 (배우자·자녀·부모 등)</label>
+              <div class="label-row">
+                <label for="general">그 외 부양가족 의료비</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-general">?</button>
+                  <span class="tip-pop" id="tip-md-general" role="tooltip" hidden><strong class="tip-k">일반 부양가족 700만 한도</strong>배우자·7~64세 자녀·부모님 등 기본공제대상자의 의료비입니다. 공제율 15%, 공제 대상금액은 연 700만 원 한도이고 총급여 3% 문턱을 먼저 차감합니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="general" name="general" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="general" name="general" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,500,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">공제율 15% · 공제 대상금액 <strong>연 700만 원 한도</strong> · 총급여 3% 문턱을 먼저 차감</span>
             </div>
 
             <div class="field">
-              <label for="special">본인·65세 이상·6세 이하·장애인·산정특례 의료비</label>
+              <div class="label-row">
+                <label for="special">본인·65세 이상·6세 이하·장애인·산정특례</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-special">?</button>
+                  <span class="tip-pop" id="tip-md-special" role="tooltip" hidden><strong class="tip-k">산정특례</strong>중증 질환(암·심장·뇌혈관 등)·희귀난치질환으로 진료비 부담이 큰 환자에게 건강보험 산정특례를 적용해 본인부담률을 낮춰 주는 제도입니다. 이 구분은 공제율 15%, 한도 없음(65세 이상은 과세기간 종료일, 6세 이하는 과세기간 개시일 기준)입니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="special" name="special" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="special" name="special" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 2,500,000">
                 <span class="unit">원</span>
-              </div>
-              <span class="help">공제율 15% · <strong>한도 없음</strong> (65세 이상은 과세기간 종료일, 6세 이하는 과세기간 개시일 기준)</span>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="premature">미숙아·선천성이상아 의료비</label>
-                <div class="input-unit">
-                  <input id="premature" name="premature" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
-                </div>
-                <span class="help">공제율 20% · 한도 없음</span>
-              </div>
-              <div class="field">
-                <label for="infertility">난임시술비</label>
-                <div class="input-unit">
-                  <input id="infertility" name="infertility" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
-                </div>
-                <span class="help">공제율 30% · 한도 없음 (처방 의약품 포함)</span>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="glasses">시력보정용 안경·콘택트렌즈 구입비</label>
+                <div class="label-row">
+                  <label for="premature">미숙아·선천성이상아 의료비</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-premature">?</button>
+                    <span class="tip-pop" id="tip-md-premature" role="tooltip" hidden><strong class="tip-k">미숙아·선천성이상아</strong>시행령으로 정한 미숙아·선천성이상아 의료비입니다. 공제율 20%, 한도 없음.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="glasses" name="glasses" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="premature" name="premature" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">공제율 15% · 1인당 연 50만 원 한도 · 일반 의료비에 합산</span>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="infertility">난임시술비</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-infertility">?</button>
+                    <span class="tip-pop" id="tip-md-infertility" role="tooltip" hidden><strong class="tip-k">난임시술비</strong>보조생식술(체외수정·인공수정) 비용과 처방 의약품입니다. 공제율 30%, 한도 없음.</span>
+                  </span>
+                </div>
+                <div class="input-unit">
+                  <input id="infertility" name="infertility" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 3,000,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="label-row">
+                  <label for="glasses">시력보정용 안경·콘택트렌즈</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-glasses">?</button>
+                    <span class="tip-pop" id="tip-md-glasses" role="tooltip" hidden><strong class="tip-k">안경·콘택트렌즈</strong>시력보정용 안경·콘택트렌즈 구입비입니다. 공제율 15%, 1인당 연 50만 원 한도이며 일반 의료비(연 700만 원 한도)에 합산합니다.</span>
+                  </span>
+                </div>
+                <div class="input-unit">
+                  <input id="glasses" name="glasses" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 300,000">
+                  <span class="unit">원</span>
+                </div>
               </div>
               <div class="field">
                 <label for="glasses-persons">안경 구입 인원</label>
@@ -322,18 +352,22 @@
                   <option value="3">3명</option>
                   <option value="4">4명 이상</option>
                 </select>
-                <span class="help">1인당 50만 원 × 인원</span>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="postpartum">산후조리원 비용</label>
+                <div class="label-row">
+                  <label for="postpartum">산후조리원 비용</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-postpartum">?</button>
+                    <span class="tip-pop" id="tip-md-postpartum" role="tooltip" hidden><strong class="tip-k">산후조리원</strong>출산한 여성의 산후조리원 비용입니다. 공제율 15%, 출산 1회당 200만 원 한도이며 일반 의료비에 합산합니다.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="postpartum" name="postpartum" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="postpartum" name="postpartum" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">공제율 15% · 출산 1회당 200만 원 한도 · 일반 의료비에 합산</span>
               </div>
               <div class="field">
                 <label for="postpartum-count">출산 횟수</label>
@@ -342,17 +376,21 @@
                   <option value="2">2회</option>
                   <option value="3">3회</option>
                 </select>
-                <span class="help">200만 원 × 출산 횟수</span>
               </div>
             </div>
 
             <div class="field">
-              <label for="reimbursement">실손의료보험금·본인부담상한액 초과환급금 (차감)</label>
+              <div class="label-row">
+                <label for="reimbursement">실손의료보험금·본인부담상한액 (차감)</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-md-reimbursement">?</button>
+                  <span class="tip-pop" id="tip-md-reimbursement" role="tooltip" hidden><strong class="tip-k">실손의료보험금 · 본인부담상한액</strong>보험사에서 받은 실손의료보험금과 국민건강보험공단 본인부담상한제 사후환급금은 공제 대상 의료비에서 먼저 차감합니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="reimbursement" name="reimbursement" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="reimbursement" name="reimbursement" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 500,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">보험사에서 받은 실손의료보험금 + 국민건강보험공단 본인부담상한제 사후환급금 — 공제 대상 의료비에서 먼저 차감합니다</span>
             </div>
 
             <div class="btn-row">
@@ -630,10 +668,10 @@
   </div>
 </footer>
 
-<script src="./assets/calc-core.js?v=33"></script>
-<script src="./common.js?v=33"></script>
-<script src="./assets/medical-deduction.js?v=33"></script>
-<script src="./assets/share-result.js?v=33"></script>
-<script src="./pwa.js?v=33" defer></script>
+<script src="./assets/calc-core.js?v=34"></script>
+<script src="./common.js?v=34"></script>
+<script src="./assets/medical-deduction.js?v=34"></script>
+<script src="./assets/share-result.js?v=34"></script>
+<script src="./pwa.js?v=34" defer></script>
 </body>
 </html>

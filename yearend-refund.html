@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="2026년 귀속 연말정산 환급금(13월의 월급)을 계산합니다. 총급여·부양가족·자녀세액공제(9세 이상)·4대보험·카드 소득공제·월세·연금저축·의료비·기부금을 넣으면 과세표준부터 결정세액·차감징수세액(환급/추가 납부)까지 한눈에.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=33">
+<link rel="stylesheet" href="./styles.css?v=34">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -258,175 +258,247 @@
           <span class="hint">입력하면 바로 계산됩니다</span>
         </div>
         <div class="panel-body">
-          <form id="yr-form" novalidate>
+          <form id="yr-form" class="tip-form" novalidate>
             <h3 class="yec-h3">1. 소득과 가족</h3>
             <div class="field-row">
               <div class="field">
-                <label for="total-salary">총급여</label>
+                <div class="label-row">
+                  <label for="total-salary">총급여</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-total-salary">?</button>
+                    <span class="tip-pop" id="tip-yr-total-salary" role="tooltip" hidden><strong class="tip-k">총급여</strong>비과세 소득을 제외한 연간 급여입니다. 원천징수영수증의 ‘총급여’ 칸 금액을 넣으세요.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 48,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">비과세 소득을 제외한 연간 총급여 (원천징수영수증의 총급여)</span>
               </div>
               <div class="field">
-                <label for="dependents">부양가족 수 (본인 포함)</label>
+                <div class="label-row">
+                  <label for="dependents">부양가족 수 (본인 포함)</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-dependents">?</button>
+                    <span class="tip-pop" id="tip-yr-dependents" role="tooltip" hidden><strong class="tip-k">기본공제</strong>본인을 포함한 부양가족 1명당 연 150만 원을 소득에서 공제합니다. 본인만이면 1을 넣으세요.</span>
+                  </span>
+                </div>
                 <input id="dependents" name="dependents" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1">
-                <span class="help">본인 포함 인원 × 150만 원 기본공제 (본인만이면 1)</span>
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="child-count">자녀세액공제 대상 자녀 수</label>
+                <div class="label-row">
+                  <label for="child-count">자녀세액공제 대상 자녀 수</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-child-count">?</button>
+                    <span class="tip-pop" id="tip-yr-child-count" role="tooltip" hidden><strong class="tip-k">자녀세액공제 (2026년 9세 이상)</strong>2026년 귀속은 9세 이상(2016년 12월 31일 이전 출생) 자녀만 해당하고 2017년생은 제외합니다. 1명 25만 · 2명 55만 · 3명 이상 55만 원 + 1명당 40만 원입니다.</span>
+                  </span>
+                </div>
                 <input id="child-count" name="childCount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 0">
-                <span class="help">2026년 귀속은 <strong>9세 이상(2016년생 이전 출생)</strong> 자녀만 · 2017년생 제외 · 1명 25만·2명 55만·3명 이상 55만+1명당 40만 원</span>
               </div>
               <div class="field">
-                <label for="birth-order">올해 출산·입양한 자녀</label>
+                <div class="label-row">
+                  <label for="birth-order">올해 출산·입양한 자녀</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-birth-order">?</button>
+                    <span class="tip-pop" id="tip-yr-birth-order" role="tooltip" hidden><strong class="tip-k">출산·입양 세액공제</strong>2026년 중 출산하거나 입양 신고한 자녀가 있으면 첫째 30만 · 둘째 50만 · 셋째 이상 70만 원을 추가로 공제합니다.</span>
+                  </span>
+                </div>
                 <select id="birth-order" name="birthOrder">
                   <option value="0" selected>없음</option>
                   <option value="1">첫째 (30만 원)</option>
                   <option value="2">둘째 (50만 원)</option>
                   <option value="3">셋째 이상 (70만 원)</option>
                 </select>
-                <span class="help">2026년 중 출산하거나 입양 신고한 자녀의 출산·입양 세액공제</span>
               </div>
             </div>
 
-            <h3 class="yec-h3">2. 4대보험 (비우면 총급여로 자동 추정)</h3>
+            <h3 class="yec-h3">2. 4대보험 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-insurance">?</button><span class="tip-pop" id="tip-yr-insurance" role="tooltip" hidden><strong class="tip-k">4대보험료 공제</strong>국민연금은 전액 소득공제(연금보험료 공제), 건강보험·장기요양·고용보험은 특별소득공제입니다. 세 칸을 모두 비우면 2026년 요율(국민연금 4.75%, 건강 3.595% + 장기요양, 고용 0.9%)로 자동 추정합니다.</span></span></h3>
             <div class="field-row">
               <div class="field">
                 <label for="pension-ins">국민연금 (근로자 부담)</label>
                 <div class="input-unit">
-                  <input id="pension-ins" name="pensionInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="pension-ins" name="pensionInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="비우면 자동 추정">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">연간 납부액 · 연금보험료 공제 (전액 소득공제)</span>
               </div>
               <div class="field">
                 <label for="health-ins">건강보험·장기요양 (근로자 부담)</label>
                 <div class="input-unit">
-                  <input id="health-ins" name="healthInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="health-ins" name="healthInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="비우면 자동 추정">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">연간 납부액 · 특별소득공제</span>
               </div>
             </div>
             <div class="field">
               <label for="employment-ins">고용보험 (근로자 부담)</label>
               <div class="input-unit">
-                <input id="employment-ins" name="employmentInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
-                </div>
-                <span class="help">연간 납부액 · 특별소득공제 · 세 칸을 모두 비우면 2026년 요율(국민연금 4.75%, 건강 3.595%+장기요양, 고용 0.9%)로 자동 추정합니다</span>
+                <input id="employment-ins" name="employmentInsurance" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="비우면 자동 추정">
+                <span class="unit">원</span>
+              </div>
             </div>
 
             <h3 class="yec-h3">3. 소득공제</h3>
             <div class="field-row">
               <div class="field">
-                <label for="card-deduction">카드·현금영수증 등 소득공제액</label>
+                <div class="label-row">
+                  <label for="card-deduction">카드 등 소득공제액</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-card">?</button>
+                    <span class="tip-pop" id="tip-yr-card" role="tooltip" hidden><strong class="tip-k">카드 등 소득공제</strong>카드·현금영수증 사용액이 아니라 한도를 적용한 뒤의 ‘소득공제액’입니다. <a href="./yearend-card.html">연말정산 카드 25% 계산기</a>의 ‘예상 소득공제액’을 그대로 넣으세요.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="card-deduction" name="cardDeduction" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="card-deduction" name="cardDeduction" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 3,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">한도 적용 후 금액 · <a href="./yearend-card.html">연말정산 카드 25% 계산기</a>의 ‘예상 소득공제액’을 그대로 넣으세요</span>
               </div>
               <div class="field">
-                <label for="monthly-rent">연간 월세액</label>
+                <div class="label-row">
+                  <label for="monthly-rent">연간 월세액</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-rent">?</button>
+                    <span class="tip-pop" id="tip-yr-rent" role="tooltip" hidden><strong class="tip-k">월세액 세액공제</strong>무주택 세대주·총급여 8천만 원 이하가 대상이고, 연 1,000만 원 한도로 17% 또는 15%를 공제합니다. <a href="./rent-deduction.html">월세 세액공제 계산기</a></span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="monthly-rent" name="monthlyRent" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="monthly-rent" name="monthlyRent" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 8,400,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">무주택 세대주 · 총급여 8천만 원 이하 · 연 1,000만 원 한도 · 17%/15% 세액공제 (<a href="./rent-deduction.html">월세 세액공제 계산기</a>)</span>
               </div>
             </div>
 
-            <h3 class="yec-h3">4. 세액공제</h3>
+            <h3 class="yec-h3">4. 세액공제 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-standard">?</button><span class="tip-pop" id="tip-yr-standard" role="tooltip" hidden><strong class="tip-k">표준세액공제</strong>특별소득공제·특별세액공제·월세액 세액공제를 신청하지 않은 경우 연 13만 원을 자동으로 공제합니다. 의료비·기부금(특례·일반)·월세·건강보험료·고용보험료 공제를 받으면 적용되지 않고, 연금계좌·고향사랑기부금 공제와는 함께 받을 수 있습니다.</span></span></h3>
             <div class="field-row">
               <div class="field">
-                <label for="pension-paid">연금저축·IRP 납입액</label>
+                <div class="label-row">
+                  <label for="pension-paid">연금저축·IRP 납입액</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-pension">?</button>
+                    <span class="tip-pop" id="tip-yr-pension" role="tooltip" hidden><strong class="tip-k">연금계좌 세액공제</strong>연금저축 600만 + IRP 합산 900만 원 한도로 15% / 12%를 공제합니다. <a href="./pension-tax.html">연금저축·IRP 세액공제 계산기</a></span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="pension-paid" name="pensionPaid" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="pension-paid" name="pensionPaid" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 9,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">연금저축 600만 + IRP 합산 900만 원 한도 · 15%/12% (<a href="./pension-tax.html">연금저축·IRP 계산기</a>)</span>
               </div>
               <div class="field">
-                <label for="medical-amount">의료비 (실손의료보험금 차감 후)</label>
+                <div class="label-row">
+                  <label for="medical-amount">의료비 (실손보험금 차감 후)</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-medical">?</button>
+                    <span class="tip-pop" id="tip-yr-medical" role="tooltip" hidden><strong class="tip-k">의료비 세액공제</strong>총급여 3%를 넘는 의료비만 공제 대상이고, 실손의료보험금·본인부담상한액 환급금을 뺀 금액을 넣습니다. <a href="./medical-deduction.html">의료비 세액공제 계산기</a></span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="medical-amount" name="medicalAmount" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="medical-amount" name="medicalAmount" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,500,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">총급여 3% 초과분만 · 구간별 계산은 <a href="./medical-deduction.html">의료비 세액공제 계산기</a></span>
               </div>
             </div>
             <div class="field">
-              <label for="medical-type">의료비 종류</label>
+              <div class="label-row">
+                <label for="medical-type">의료비 종류</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-medical-type">?</button>
+                  <span class="tip-pop" id="tip-yr-medical-type" role="tooltip" hidden><strong class="tip-k">의료비 종류</strong>미숙아·선천성이상아(20%)나 안경·산후조리원이 있으면 <a href="./medical-deduction.html">의료비 세액공제 계산기</a>에서 계산해 금액을 넣으세요.</span>
+                </span>
+              </div>
               <select id="medical-type" name="medicalType">
                 <option value="general" selected>그 외 부양가족 의료비 (15% · 연 700만 원 한도)</option>
                 <option value="special">본인·65세 이상·6세 이하·장애인·산정특례 (15% · 한도 없음)</option>
                 <option value="infertility">난임시술비 (30% · 한도 없음)</option>
               </select>
-              <span class="help">미숙아·선천성이상아(20%)나 안경·산후조리원이 있으면 의료비 계산기에서 계산해 금액을 넣으세요</span>
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="hometown">고향사랑기부금</label>
+                <div class="label-row">
+                  <label for="hometown">고향사랑기부금</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-hometown">?</button>
+                    <span class="tip-pop" id="tip-yr-hometown" role="tooltip" hidden><strong class="tip-k">고향사랑기부금</strong>2026년 1월 1일 이후 기부분: 10만 원 이하 100/110 · 10만~20만 원 40% · 20만 원 초과 15%로 공제합니다. <a href="./donation-tax.html">기부금 세액공제 계산기</a></span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="hometown" name="hometown" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="hometown" name="hometown" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 1,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">10만 원 이하 100/110 · 10만~20만 원 40% · 20만 원 초과 15% (<a href="./donation-tax.html">기부금 계산기</a>)</span>
               </div>
               <div class="field">
-                <label for="hometown-disaster">고향사랑기부금 특별재난지역 해당</label>
+                <div class="label-row">
+                  <label for="hometown-disaster">특별재난지역 해당</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-disaster">?</button>
+                    <span class="tip-pop" id="tip-yr-disaster" role="tooltip" hidden><strong class="tip-k">특별재난지역</strong>특별재난지역으로 선포된 지자체에 선포일부터 3개월 이내 기부한 20만 원 초과분은 15% 대신 30%로 공제합니다.</span>
+                  </span>
+                </div>
                 <select id="hometown-disaster" name="hometownDisaster">
                   <option value="0" selected>해당 없음</option>
                   <option value="1">특별재난지역 (20만 원 초과분 30%)</option>
                 </select>
-                <span class="help">선포일부터 3개월 이내 기부분</span>
               </div>
             </div>
             <div class="field-row">
               <div class="field">
-                <label for="special-donation">특례(법정)기부금</label>
+                <div class="label-row">
+                  <label for="special-donation">특례(법정)기부금</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-special-donation">?</button>
+                    <span class="tip-pop" id="tip-yr-special-donation" role="tooltip" hidden><strong class="tip-k">특례(법정)기부금</strong>국방헌금·위문금품·천재지변 구호금품 등입니다. 공제한도는 남은 근로소득금액의 100%이고, 한도를 넘은 금액은 10년간 이월공제됩니다.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="special-donation" name="specialDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="special-donation" name="specialDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 500,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">국방헌금·위문금품 등 · 근로소득금액 한도</span>
               </div>
               <div class="field">
-                <label for="general-donation">일반(지정)기부금</label>
+                <div class="label-row">
+                  <label for="general-donation">일반(지정)기부금</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-general-donation">?</button>
+                    <span class="tip-pop" id="tip-yr-general-donation" role="tooltip" hidden><strong class="tip-k">일반(지정)기부금</strong>사회복지·문화·예술·교육·종교 등 지정단체 기부입니다. 1,000만 원 이하 15%, 초과분 30%이고 공제한도는 남은 근로소득금액의 30%이며, 초과분은 10년간 이월공제됩니다.</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="general-donation" name="generalDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="general-donation" name="generalDonation" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 500,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">사회복지·문화·교육·종교 등 · 1,000만 원 이하 15%, 초과 30%</span>
               </div>
             </div>
 
-            <h3 class="yec-h3">5. 기납부세액 (회사가 미리 뗀 세금)</h3>
+            <h3 class="yec-h3">5. 기납부세액</h3>
             <div class="field-row">
               <div class="field">
-                <label for="prepaid-mode">기납부세액 입력 방식</label>
+                <div class="label-row">
+                  <label for="prepaid-mode">기납부세액 입력 방식</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-prepaid-mode">?</button>
+                    <span class="tip-pop" id="tip-yr-prepaid-mode" role="tooltip" hidden><strong class="tip-k">간이세액 80 / 100 / 120%</strong>회사에 신청한 간이세액 비율입니다. 고르면 총급여·부양가족·자녀 수로 간이세액표 추정액을 계산해 그 비율을 곱하며, 아래 기납부세액 입력칸은 쓰지 않습니다.</span>
+                  </span>
+                </div>
                 <select id="prepaid-mode" name="prepaidMode">
-                  <option value="direct" selected>직접 입력 (원천징수영수증의 기납부세액)</option>
+                  <option value="direct" selected>직접 입력 (원천징수영수증)</option>
                   <option value="80">간이세액표 80% 추정</option>
                   <option value="100">간이세액표 100% 추정</option>
                   <option value="120">간이세액표 120% 추정</option>
                 </select>
-                <span class="help">80·100·120%는 회사에 신청한 간이세액 비율입니다</span>
               </div>
               <div class="field">
-                <label for="prepaid">기납부세액 (소득세)</label>
+                <div class="label-row">
+                  <label for="prepaid">기납부세액</label>
+                  <span class="tip">
+                    <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-prepaid">?</button>
+                    <span class="tip-pop" id="tip-yr-prepaid" role="tooltip" hidden><strong class="tip-k">기납부세액</strong>회사가 1년 동안 미리 뗀 소득세입니다. 원천징수영수증의 ‘기납부세액’ 칸 금액을 넣으세요(홈택스에서도 조회 가능).</span>
+                  </span>
+                </div>
                 <div class="input-unit">
-                  <input id="prepaid" name="prepaid" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <input id="prepaid" name="prepaid" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 3,000,000">
                   <span class="unit">원</span>
                 </div>
-                <span class="help">원천징수영수증 ‘기납부세액’ 칸 (간이세액 추정을 고르면 이 칸은 쓰지 않습니다)</span>
               </div>
             </div>
 
@@ -470,18 +542,18 @@
                 <p class="v"><span id="step-credit">0</span><em>원</em></p>
               </div>
               <div class="stat">
-                <p class="k">④ 결정세액</p>
+                <p class="k">④ 결정세액 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-determined">?</button><span class="tip-pop" id="tip-yr-determined" role="tooltip" hidden><strong class="tip-k">결정세액</strong>산출세액에서 근로소득·자녀·의료비·월세·연금계좌·기부금 등 세액공제를 뺀, 올해 최종 낼 세금입니다.</span></span></p>
                 <p class="v"><span id="step-determined">0</span><em>원</em></p>
               </div>
               <div class="stat">
-                <p class="k">⑤ 차감징수세액 (− 환급 / + 추가 납부)</p>
+                <p class="k">⑤ 차감징수세액 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-diff">?</button><span class="tip-pop" id="tip-yr-diff" role="tooltip" hidden><strong class="tip-k">차감징수세액</strong>결정세액에서 회사가 미리 뗀 기납부세액을 뺀 금액입니다. 음수(−)면 환급, 양수(+)면 2월 급여에서 추가 납부합니다.</span></span></p>
                 <p class="v" id="step-diff">–</p>
               </div>
             </div>
             <p class="yec-caption" id="step-credit-note"></p>
 
             <div class="note warn" id="installment-note" hidden>
-              <strong>2~4월 분납 안내</strong>
+              <strong>2~4월 분납 안내 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-yr-installment">?</button><span class="tip-pop" id="tip-yr-installment" role="tooltip" hidden><strong class="tip-k">분납 신청</strong>추가 납부액이 10만 원을 초과하면 10만 원을 넘는 금액의 50% 이하를 2~4월 급여에서 나누어 낼 수 있습니다. 2월분 급여를 받기 전까지 회사에 분납 신청서를 제출하세요.</span></span></strong>
               <p id="installment-text" style="margin:6px 0 0;"></p>
             </div>
 
@@ -715,10 +787,10 @@
   </div>
 </footer>
 
-<script src="./assets/calc-core.js?v=33"></script>
-<script src="./common.js?v=33"></script>
-<script src="./assets/yearend-refund.js?v=33"></script>
-<script src="./assets/share-result.js?v=33"></script>
-<script src="./pwa.js?v=33" defer></script>
+<script src="./assets/calc-core.js?v=34"></script>
+<script src="./common.js?v=34"></script>
+<script src="./assets/yearend-refund.js?v=34"></script>
+<script src="./assets/share-result.js?v=34"></script>
+<script src="./pwa.js?v=34" defer></script>
 </body>
 </html>

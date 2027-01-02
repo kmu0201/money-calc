@@ -174,6 +174,130 @@
     qsa(".js-year").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
   }
 
+  /* ---------- 라벨 옆 ? 인라인 도움말 툴팁 ----------
+     - .tip 안의 .tip-btn 을 누르면 .tip-pop 이 열린다 (aria-expanded 토글).
+     - 모바일은 탭으로 여닫고, 데스크톱은 클릭 고정 + 마우스 hover + 키보드 focus 로 연다.
+     - 화면 좌우 가장자리에서 잘리지 않게 열고 나서 위치를 자동 보정한다.
+     - 바깥 클릭 · Esc · 다른 ? 클릭 시에는 열려 있던 툴팁이 닫힌다. */
+  function initTips() {
+    var all = qsa(".tip").map(function (wrap) {
+      var btn = wrap.querySelector(".tip-btn");
+      var pop = wrap.querySelector(".tip-pop");
+      if (!btn || !pop) return null;
+      return { wrap: wrap, btn: btn, pop: pop, pinned: false, closeTimer: 0 };
+    }).filter(function (t) { return !!t; });
+    if (!all.length) return;
+
+    var current = null;
+    var lastPointerDown = 0;
+
+    function clearTimer(t) {
+      if (t.closeTimer) { clearTimeout(t.closeTimer); t.closeTimer = 0; }
+    }
+
+    function place(t) {
+      /* 기본 위치(left:-8px, ? 아래)에서 재고, 좌우로 넘치면 뷰포트 안으로 민다 */
+      t.pop.style.left = "";
+      t.pop.classList.remove("is-up");
+      var pr = t.pop.getBoundingClientRect();
+      var br = t.btn.getBoundingClientRect();
+      var margin = 12;
+      var vw = document.documentElement.clientWidth || window.innerWidth || 0;
+      var vh = document.documentElement.clientHeight || window.innerHeight || 0;
+      var shift = 0;
+      if (pr.right > vw - margin) shift -= pr.right - (vw - margin);
+      if (pr.left + shift < margin) shift += margin - (pr.left + shift);
+      shift = Math.round(shift);
+      if (shift) t.pop.style.left = "calc(-8px + " + shift + "px)";
+      /* 아래에 자리가 부족하고 위에 더 있으면 ? 위로 띄운다 */
+      var isUp = false;
+      if (pr.bottom > vh - 8 && (br.top - 8) > (vh - br.bottom)) {
+        isUp = true;
+        t.pop.classList.add("is-up");
+        pr = t.pop.getBoundingClientRect();
+      }
+      /* 화살표는 ? 버튼 가운데를 가리키되 말풍선 밖으로 나가지 않게 */
+      var arrow = br.left + br.width / 2 - (pr.left + shift);
+      arrow = Math.max(16, Math.min(pr.width - 16, arrow));
+      t.pop.style.setProperty("--tip-arrow", Math.round(arrow) + "px");
+      return isUp;
+    }
+
+    function close(t) {
+      if (!t) return;
+      clearTimer(t);
+      t.pinned = false;
+      t.btn.setAttribute("aria-expanded", "false");
+      t.pop.hidden = true;
+      if (current === t) current = null;
+    }
+
+    function open(t, pin) {
+      if (current && current !== t) close(current);
+      clearTimer(t);
+      t.pop.hidden = false;
+      t.btn.setAttribute("aria-expanded", "true");
+      if (pin) t.pinned = true;
+      current = t;
+      place(t);
+    }
+
+    all.forEach(function (t) {
+      t.btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (current === t) {
+          if (t.pinned) close(t);
+          else t.pinned = true; /* hover로 열려 있으면 누를 때 고정 */
+        } else {
+          open(t, true);
+        }
+      });
+
+      /* 데스크톱 마우스 hover (터치 pointerType은 무시) */
+      t.wrap.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        open(t, false);
+      });
+      t.wrap.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse" || t.pinned) return;
+        clearTimer(t);
+        t.closeTimer = setTimeout(function () { if (!t.pinned) close(t); }, 140);
+      });
+
+      /* 키보드 Tab focus: 방금 포인터로 누른 게 아니면 연다 */
+      t.btn.addEventListener("focus", function () {
+        if (lastPointerDown && Date.now() - lastPointerDown < 600) return;
+        if (current !== t) open(t, false);
+      });
+      t.wrap.addEventListener("focusout", function () {
+        setTimeout(function () {
+          if (!t.wrap.contains(document.activeElement)) close(t);
+        }, 0);
+      });
+    });
+
+    document.addEventListener("pointerdown", function () {
+      lastPointerDown = Date.now();
+    }, true);
+
+    document.addEventListener("click", function (e) {
+      if (current && !current.wrap.contains(e.target)) close(current);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !current) return;
+      var t = current;
+      var inTip = t.wrap.contains(document.activeElement);
+      close(t);
+      if (inTip) t.btn.focus();
+    });
+
+    window.addEventListener("resize", function () {
+      if (current && !current.pop.hidden) place(current);
+    });
+  }
+
   /* ---------- 상세 해설 아코디언: 앵커로 이동하면 해당 <details> 열기 ---------- */
   function openDetailsForHash(hash) {
     if (!hash || hash.length < 2 || typeof document.getElementById !== "function") return;
@@ -205,6 +329,7 @@
     markCurrent();
     initYear();
     initDeepLinkDetails();
+    initTips();
     qsa("[data-won-input]").forEach(bindWonInput);
   });
 

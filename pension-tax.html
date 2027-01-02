@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="2026년 귀속 연금저축·IRP 세액공제를 계산합니다. 연금저축 600만 원·IRP 합산 900만 원 한도, ISA 만기 전환 추가(전환액의 10%, 최대 300만 원), 총급여 5,500만 원 이하 15%·초과 12%(지방세 포함 16.5%·13.2%), 남은 한도 안내.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=33">
+<link rel="stylesheet" href="./styles.css?v=34">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -258,41 +258,61 @@
           <span class="hint">입력하면 바로 계산됩니다</span>
         </div>
         <div class="panel-body">
-          <form id="pn-form" novalidate>
+          <form id="pn-form" class="tip-form" novalidate>
             <div class="field">
-              <label for="total-salary">총급여</label>
+              <div class="label-row">
+                <label for="total-salary">총급여</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-pn-total-salary">?</button>
+                  <span class="tip-pop" id="tip-pn-total-salary" role="tooltip" hidden><strong class="tip-k">총급여 5,500만 원 공제율</strong>비과세 소득을 제외한 연간 총급여입니다. 5,500만 원 이하 15%(지방세 포함 16.5%), 초과 12%(13.2%)를 적용합니다.</span>
+                </span>
+              </div>
               <div class="input-unit">
-                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="total-salary" name="totalSalary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 48,000,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">비과세 소득을 제외한 연간 총급여 — 5,500만 원 이하 15%, 초과 12%</span>
             </div>
 
             <div class="field">
-              <label for="pension-savings">연금저축 납입액 (2026년 중 낸 금액)</label>
-              <div class="input-unit">
-                <input id="pension-savings" name="pensionSavings" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
+              <div class="label-row">
+                <label for="pension-savings">연금저축 납입액</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-pn-savings">?</button>
+                  <span class="tip-pop" id="tip-pn-savings" role="tooltip" hidden><strong class="tip-k">연금저축 (600만 원)</strong>연금저축펀드·연금저축보험에 2026년 중 본인이 낸 금액입니다. 연 600만 원까지만 공제 대상입니다.</span>
+                </span>
               </div>
-              <span class="help">연금저축펀드·연금저축보험 등 · 연 600만 원까지만 공제 대상</span>
-            </div>
-
-            <div class="field">
-              <label for="irp">IRP·퇴직연금(DC형 포함) 본인 추가 납입액</label>
               <div class="input-unit">
-                <input id="irp" name="irp" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
-                  <span class="unit">원</span>
-                </div>
-              <span class="help">연금저축 600만 원과 합쳐 연 900만 원까지 · 회사가 넣어 주는 사용자 부담금·퇴직금 이체분은 제외</span>
-            </div>
-
-            <div class="field">
-              <label for="isa-conversion">ISA 만기 전환금액 (선택)</label>
-              <div class="input-unit">
-                <input id="isa-conversion" name="isaConversion" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <input id="pension-savings" name="pensionSavings" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 6,000,000">
                 <span class="unit">원</span>
               </div>
-              <span class="help">ISA 만기일부터 60일 이내 연금계좌로 옮긴 금액 · 전환금액의 10%(최대 300만 원)를 한도에 추가</span>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="irp">IRP·퇴직연금 본인 추가 납입액</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-pn-irp">?</button>
+                  <span class="tip-pop" id="tip-pn-irp" role="tooltip" hidden><strong class="tip-k">IRP (합산 900만 원)</strong>IRP·퇴직연금(DC형 포함)에 본인이 추가로 넣은 금액입니다. 연금저축 600만 원과 합쳐 연 900만 원까지 공제 대상이며, 회사가 넣어 주는 사용자 부담금과 퇴직금 이체분은 제외합니다.</span>
+                </span>
+              </div>
+              <div class="input-unit">
+                <input id="irp" name="irp" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 3,000,000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="isa-conversion">ISA 만기 전환금액 (선택)</label>
+                <span class="tip">
+                  <button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-pn-isa">?</button>
+                  <span class="tip-pop" id="tip-pn-isa" role="tooltip" hidden><strong class="tip-k">ISA 만기전환 (추가 300만 원)</strong>ISA 만기일부터 60일 이내 연금계좌로 옮긴 금액입니다. 전환금액의 10%(최대 300만 원)를 연금계좌 세액공제 한도에 추가합니다.</span>
+                </span>
+              </div>
+              <div class="input-unit">
+                <input id="isa-conversion" name="isaConversion" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="예: 10,000,000">
+                <span class="unit">원</span>
+              </div>
             </div>
 
             <div class="btn-row">
@@ -326,7 +346,7 @@
                 <p class="v"><span id="stat-eligible">0</span><em>원</em></p>
               </div>
               <div class="stat">
-                <p class="k">적용 공제율</p>
+                <p class="k">적용 공제율 <span class="tip"><button type="button" class="tip-btn" aria-label="설명 보기" aria-expanded="false" aria-controls="tip-pn-rate">?</button><span class="tip-pop" id="tip-pn-rate" role="tooltip" hidden><strong class="tip-k">총급여 5,500만 원 공제율</strong>총급여 5,500만 원 이하 15%(지방세 포함 16.5%), 초과 12%(13.2%)를 적용합니다.</span></span></p>
                 <p class="v" id="stat-rate">0%</p>
               </div>
               <div class="stat">
@@ -573,10 +593,10 @@
   </div>
 </footer>
 
-<script src="./assets/calc-core.js?v=33"></script>
-<script src="./common.js?v=33"></script>
-<script src="./assets/pension-tax.js?v=33"></script>
-<script src="./assets/share-result.js?v=33"></script>
-<script src="./pwa.js?v=33" defer></script>
+<script src="./assets/calc-core.js?v=34"></script>
+<script src="./common.js?v=34"></script>
+<script src="./assets/pension-tax.js?v=34"></script>
+<script src="./assets/share-result.js?v=34"></script>
+<script src="./pwa.js?v=34" defer></script>
 </body>
 </html>
