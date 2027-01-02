@@ -986,6 +986,25 @@ table.data td.dim { color: var(--muted); }
 .ad-slot { margin: 26px 0; }
 .ad-slot:empty { display: none; }
 
+/* 쿠키·맞춤형 광고 안내 — 첫 방문 1회, 슬림 하단 고지 (차단 팝업 아님) */
+.ck-note {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
+  max-width: 720px; margin: 0 auto;
+  display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(11, 37, 69, 0.18);
+  padding: 12px 14px; font-size: 0.82rem; line-height: 1.55; color: var(--text-2);
+}
+.ck-note .ck-text { margin: 0; flex: 1 1 260px; min-width: 0; }
+.ck-note a { color: var(--navy-3); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ck-note .ck-ok {
+  flex: 0 0 auto; margin-left: auto; min-width: 64px; padding: 8px 16px;
+  border: 0; border-radius: 10px; background: var(--navy); color: #fff;
+  font: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+}
+.ck-note .ck-ok:hover, .ck-note .ck-ok:focus-visible { background: var(--navy-3); }
+@media (max-width: 480px) { .ck-note { left: 8px; right: 8px; bottom: 8px; padding: 11px 12px; } }
+
 /* ---------------- 푸터 ---------------- */
 .site-footer {
   margin-top: 48px;
@@ -1065,7 +1084,7 @@ table.data td.dim { color: var(--muted); }
 }
 
 @media print {
-  .site-header, .site-footer, .btn-row, .ad-slot, .site-nav { display: none !important; }
+  .site-header, .site-footer, .btn-row, .ad-slot, .site-nav, .ck-note { display: none !important; }
   .hero, .page-head { background: none !important; color: #000 !important; padding: 0 0 12px; }
   .hero h1, .page-head h1, .page-head .sub { color: #000 !important; }
   body { background: #fff; }

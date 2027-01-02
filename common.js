@@ -324,7 +324,31 @@
     });
   }
 
+  /* ---------- 쿠키·맞춤형 광고 안내 — 첫 방문 1회, 화면 아래 슬림 고지 ----------
+     닫으면 다시 표시하지 않으며 화면을 가로막지 않습니다. (modudot.com 홈과 동일한 문구·스타일) */
+  function initCookieNotice() {
+    var KEY = "modudot_cookie_notice_v1";
+    var acked = false;
+    try { acked = window.localStorage.getItem(KEY) === "1"; } catch (err) {}
+    if (acked || document.getElementById("cookieNotice")) return;
+    var bar = document.createElement("aside");
+    bar.id = "cookieNotice";
+    bar.className = "ck-note";
+    bar.setAttribute("role", "note");
+    bar.setAttribute("aria-label", "쿠키 및 맞춤형 광고 안내");
+    bar.innerHTML = '<p class="ck-text">모두닷은 사이트 운영·광고 측정을 위해 Google 애드센스 쿠키를 사용할 수 있습니다. 맞춤형 광고는 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 끌 수 있고, 자세한 내용은 <a href="./privacy.html#cookies">개인정보 처리방침</a>에 있습니다.</p><button type="button" class="ck-ok" id="cookieNoticeOk">확인</button>';
+    document.body.appendChild(bar);
+    var okBtn = document.getElementById("cookieNoticeOk");
+    if (okBtn) {
+      okBtn.addEventListener("click", function () {
+        try { window.localStorage.setItem(KEY, "1"); } catch (err) {}
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initCookieNotice();
     initNav();
     markCurrent();
     initYear();

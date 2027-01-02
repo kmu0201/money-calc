@@ -16,8 +16,8 @@ errors = []
 warnings = []
 
 # 자산( CSS·JS ) 링크의 버전 쿼리(?v=N) — 캐시 불일치 방지용. 버전은 sw.js VERSION 과 같아야 한다.
-EXPECTED_SW_VERSION = "v34"
-EXPECTED_ASSET_Q = "?v=34"
+EXPECTED_SW_VERSION = "v35"
+EXPECTED_ASSET_Q = "?v=35"
 
 
 def unver(s):
