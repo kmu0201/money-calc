@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>학점(GPA) 계산기 · 변환기 — 4.5 / 4.3 / 100점 환산 | 모두닷</title>
+<meta name="description" content="과목별 학점과 등급(4.5·4.3 만점) 또는 100점 점수를 입력하면 가중 평균 GPA와 4.5·4.3·100점 환산 점수를 계산합니다. 과목 추가·삭제와 전체 성적 분포 요약을 제공합니다.">
+<meta name="keywords" content="학점 계산기, GPA 계산기, 학점 환산, GPA 변환, 4.5 만점, 4.3 만점, 100점 환산, 평점 평균, 학점 계산, 가중 평균, 대학교 학점, 성적 계산기, 백분위 환산">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/gpa.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="학점(GPA) 계산기 · 변환기 — 4.5 / 4.3 / 100점 환산 | 모두닷">
+<meta property="og:description" content="과목별 학점과 등급(4.5·4.3 만점) 또는 100점 점수를 입력하면 가중 평균 GPA와 4.5·4.3·100점 환산 점수를 계산합니다. 과목 추가·삭제와 전체 성적 분포 요약을 제공합니다.">
+<meta property="og:url" content="https://calculator.modudot.com/gpa.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="학점(GPA) 계산기 · 변환기 — 4.5 / 4.3 / 100점 환산 | 모두닷">
+<meta name="twitter:description" content="과목별 학점과 등급(4.5·4.3 만점) 또는 100점 점수를 입력하면 가중 평균 GPA와 4.5·4.3·100점 환산 점수를 계산합니다. 과목 추가·삭제와 전체 성적 분포 요약을 제공합니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "학점(GPA) 계산기·변환기",
+      "url": "https://calculator.modudot.com/gpa.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "과목별 학점과 등급 또는 100점 점수로 가중 평균 GPA와 4.5·4.3·100점 환산 점수를 계산합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·금융 간편계산기",
+          "item": "https://calculator.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "학점(GPA) 계산기·변환기",
+          "item": "https://calculator.modudot.com/gpa.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GPA는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과목별 (평점 × 학점)을 모두 더한 뒤 총 학점으로 나눈 가중 평균입니다. 예를 들어 4.5 만점에서 A+(4.5) 3학점, A(4.0) 3학점, B+(3.5) 3학점, B(3.0) 2학점이면 (13.5+12+10.5+6) ÷ 11 = 3.82입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4.5 만점과 4.3 만점은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "등급별 평점표가 다릅니다. 4.5 만점은 A+ 4.5, A 4.0, B+ 3.5, B 3.0, C+ 2.5, C 2.0, D+ 1.5, D 1.0, F 0이고, 4.3 만점은 A+ 4.3, A 4.0, B+ 3.3, B 3.0, C+ 2.3, C 2.0, D+ 1.3, D 1.0, F 0입니다. 학교마다 표가 조금 다를 수 있어 학칙을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "100점 환산은 어떤 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 GPA를 만점으로 나눠 100을 곱하는 단순 비례 환산을 사용합니다. 예: 4.5 만점 4.0 → 88.9점, 4.3 만점 4.0 → 93.0점. 기관·기업마다 공식 환산표가 다르므로 지원처의 기준을 우선 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "P/F 과목과 재수강 과목은 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "P/F(Pass/Fail) 과목은 평점이 0~4.5로 매겨지지 않으므로 GPA 계산에서 빼는 것이 일반적입니다. 재수강한 과목은 학교 규정에 따라 이전 성적을 지우거나 둘 다 남기므로, 재수강 후 성적만 입력하거나 두 과목을 모두 넣어 비교해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "편입·대학원 지원에도 이 계산기를 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "성적을 빠르게 확인하는 참고용으로는 쓸 수 있지만, 지원 기관의 환산 기준(4.5·4.3·100점·백분위)과 반영 과목 규칙이 우선입니다. 최종 제출 전에 성적증명서와 지원처 안내를 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>학점(GPA) 계산기·변환기</nav>
+      <h1>학점(GPA) 계산기 · 변환기</h1>
+      <p class="sub">과목별 <strong>학점</strong>과 <strong>등급(A+~F)</strong> 또는 <strong>100점 점수</strong>를 입력하면 가중 평균 GPA와 <strong>4.5 / 4.3 / 100점 환산</strong> 점수를 계산합니다. 과목을 추가·삭제하며 학기 성적을 바로 확인하세요.</p>
+      <div class="meta"><span>기준일 2027-01-01</span><span>4.5 · 4.3 만점</span><span>100% 브라우저 계산</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 학점 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="gpa-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">과목별 성적 입력</h2>
+          <span class="hint">입력하면 바로 계산됩니다</span>
+        </div>
+        <div class="panel-body">
+          <form id="gpa-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <span class="field-label">만점 기준</span>
+                <div class="segmented" role="radiogroup" aria-label="만점 기준">
+                  <label><input type="radio" name="gpaScale" value="4.5" checked><span>4.5 만점</span></label>
+                  <label><input type="radio" name="gpaScale" value="4.3"><span>4.3 만점</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">성적 입력 방식</span>
+                <div class="segmented" role="radiogroup" aria-label="성적 입력 방식">
+                  <label><input type="radio" name="gpaMode" value="grade" checked><span>등급 (A+~F)</span></label>
+                  <label><input type="radio" name="gpaMode" value="score"><span>100점 점수</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">과목별 학점 · 성적</span>
+              <div class="gpa-rows" id="gpa-rows">
+            <div class="gpa-row">
+              <div class="field">
+                <input id="gpa-credit-1" type="number" min="0" max="6" step="0.5" inputmode="decimal" aria-label="1번 과목 학점" placeholder="학점">
+              </div>
+              <div class="field">
+                <select id="gpa-grade-1" aria-label="1번 과목 등급"><option value="A+" selected>A+</option><option value="A">A</option><option value="B+">B+</option><option value="B">B</option><option value="C+">C+</option><option value="C">C</option><option value="D+">D+</option><option value="D">D</option><option value="F">F</option></select>
+                <input id="gpa-score-1" class="gpa-score hidden" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="1번 과목 100점 점수" placeholder="100점 점수">
+              </div>
+              <button type="button" class="gpa-del" data-row="1" aria-label="1번 과목 삭제">✕</button>
+            </div>
+            <div class="gpa-row">
+              <div class="field">
+                <input id="gpa-credit-2" type="number" min="0" max="6" step="0.5" inputmode="decimal" aria-label="2번 과목 학점" placeholder="학점">
+              </div>
+              <div class="field">
+                <select id="gpa-grade-2" aria-label="2번 과목 등급"><option value="A+">A+</option><option value="A" selected>A</option><option value="B+">B+</option><option value="B">B</option><option value="C+">C+</option><option value="C">C</option><option value="D+">D+</option><option value="D">D</option><option value="F">F</option></select>
+                <input id="gpa-score-2" class="gpa-score hidden" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="2번 과목 100점 점수" placeholder="100점 점수">
+              </div>
+              <button type="button" class="gpa-del" data-row="2" aria-label="2번 과목 삭제">✕</button>
+            </div>
+            <div class="gpa-row">
+              <div class="field">
+                <input id="gpa-credit-3" type="number" min="0" max="6" step="0.5" inputmode="decimal" aria-label="3번 과목 학점" placeholder="학점">
+              </div>
+              <div class="field">
+                <select id="gpa-grade-3" aria-label="3번 과목 등급"><option value="A+">A+</option><option value="A">A</option><option value="B+" selected>B+</option><option value="B">B</option><option value="C+">C+</option><option value="C">C</option><option value="D+">D+</option><option value="D">D</option><option value="F">F</option></select>
+                <input id="gpa-score-3" class="gpa-score hidden" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="3번 과목 100점 점수" placeholder="100점 점수">
+              </div>
+              <button type="button" class="gpa-del" data-row="3" aria-label="3번 과목 삭제">✕</button>
+            </div>
+            <div class="gpa-row">
+              <div class="field">
+                <input id="gpa-credit-4" type="number" min="0" max="6" step="0.5" inputmode="decimal" aria-label="4번 과목 학점" placeholder="학점">
+              </div>
+              <div class="field">
+                <select id="gpa-grade-4" aria-label="4번 과목 등급"><option value="A+">A+</option><option value="A">A</option><option value="B+">B+</option><option value="B" selected>B</option><option value="C+">C+</option><option value="C">C</option><option value="D+">D+</option><option value="D">D</option><option value="F">F</option></select>
+                <input id="gpa-score-4" class="gpa-score hidden" type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="4번 과목 100점 점수" placeholder="100점 점수">
+              </div>
+              <button type="button" class="gpa-del" data-row="4" aria-label="4번 과목 삭제">✕</button>
+            </div>
+              </div>
+              <span class="help">학점은 보통 1~3학점입니다. 등급 모드에서는 등급을, 100점 모드에서는 점수를 입력하세요. P/F 과목은 빼세요.</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="gpa-add" type="button">＋ 과목 추가</button>
+              <button class="btn btn-ghost" id="reset-btn" type="button">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">학점 계산 결과</h2>
+            <span class="hint" id="section-badge">4.5 만점 · 등급 입력</span>
+          </div>
+          <div class="panel-body">
+            <div class="verdict" id="verdict-card">
+              <p class="verdict-title" id="verdict-title">과목 성적을 입력해 주세요</p>
+              <p class="verdict-sub" id="verdict-sub"></p>
+            </div>
+
+            <div class="result-hero accent" id="hero">
+              <p class="label" id="hero-label">가중 평균 GPA (4.5 만점 기준)</p>
+              <p class="value"><span id="hero-value">0</span><small id="hero-unit">/ 4.5</small></p>
+              <p class="sub" id="hero-sub"></p>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat"><p class="k">4.5 만점 GPA</p><p class="v" id="stat-gpa45">0</p></div>
+              <div class="stat"><p class="k">4.3 만점 GPA</p><p class="v" id="stat-gpa43">0</p></div>
+              <div class="stat"><p class="k">100점 환산</p><p class="v" id="stat-score100">0</p></div>
+              <div class="stat"><p class="k">취득 학점 합계</p><p class="v" id="stat-credits">0</p></div>
+            </div>
+
+            <h3 class="yec-h3">과목별 평점 내역</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <caption>과목별 학점·평점과 가중 평균(GPA)</caption>
+                <thead><tr><th>과목</th><th>학점</th><th>성적</th><th>평점</th></tr></thead>
+                <tbody id="detail-body"></tbody>
+              </table>
+            </div>
+
+            <p class="note" id="result-note"></p>
+            <p class="note">100점 환산은 GPA ÷ 만점 × 100의 단순 비례 환산입니다. 학교·기업·대학원마다 공식 환산표가 다를 수 있으므로 지원처 기준을 확인하세요.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="key-summary"><strong>💡 핵심 요약</strong> GPA = Σ(평점 × 학점) ÷ Σ학점 · 4.5 만점 A+ 4.5 / B+ 3.5 / C+ 2.5 · 4.3 만점 A+ 4.3 / B+ 3.3 / C+ 2.3 · 100점 환산 = GPA ÷ 만점 × 100 (단순 비례)</p>
+    <nav class="quick-chips" aria-label="함께 쓰면 좋은 계산기">
+      <h2 class="quick-chips-title">함께 쓰면 좋은 계산기</h2>
+      <div class="quick-chips-row">
+        <a class="quick-chip" href="./percent.html">퍼센트·증감률 계산기</a>
+        <a class="quick-chip" href="./char-counter.html">글자수 세기</a>
+        <a class="quick-chip" href="./date-calc.html">만나이·D-day 계산기</a>
+        <a class="quick-chip" href="./bmi.html">BMI·칼로리 계산기</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Google AdSense Slot: 학점 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="gpa-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#formula">GPA 계산 공식</a>
+      <a href="#scales">4.5·4.3 등급별 평점표</a>
+      <a href="#convert">100점 환산</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <details class="deep-dive" id="deep-explain">
+      <summary><span class="dd-title">📘 계산 원리와 기준</span><span class="dd-sub">3개 절</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="formula">GPA 계산 공식 — 학점 가중 평균</h2>
+        <div class="formula">
+          <code>GPA = Σ(과목 평점 × 과목 학점) ÷ Σ과목 학점</code><br>
+          <code>단순 평균 = Σ과목 평점 ÷ 과목 수 (학점을 모두 같게 볼 때)</code>
+        </div>
+        <p>예: 4.5 만점에서 A+ 3학점, A 3학점, B+ 3학점, B 2학점이면 (4.5×3 + 4.0×3 + 3.5×3 + 3.0×2) ÷ (3+3+3+2) = 42 ÷ 11 = <strong>3.82</strong>입니다. 학점이 큰 과목일수록 GPA에 더 큰 영향을 줍니다.</p>
+
+        <h2 id="scales">4.5 만점 · 4.3 만점 등급별 평점표</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>4.5 만점과 4.3 만점 등급별 평점</caption>
+            <thead><tr><th>등급</th><th>4.5 만점</th><th>4.3 만점</th><th>100점 환산(4.5 기준)</th></tr></thead>
+            <tbody>
+              <tr><td>A+</td><td class="em">4.5</td><td>4.3</td><td>100.0</td></tr>
+              <tr><td>A</td><td class="em">4.0</td><td>4.0</td><td>88.9</td></tr>
+              <tr><td>B+</td><td class="em">3.5</td><td>3.3</td><td>77.8</td></tr>
+              <tr><td>B</td><td class="em">3.0</td><td>3.0</td><td>66.7</td></tr>
+              <tr><td>C+</td><td class="em">2.5</td><td>2.3</td><td>55.6</td></tr>
+              <tr><td>C</td><td class="em">2.0</td><td>2.0</td><td>44.4</td></tr>
+              <tr><td>D+</td><td class="em">1.5</td><td>1.3</td><td>33.3</td></tr>
+              <tr><td>D</td><td class="em">1.0</td><td>1.0</td><td>22.2</td></tr>
+              <tr><td>F</td><td class="em">0</td><td>0</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>4.3 만점 제도는 A+를 4.3으로 두고 B+·C+·D+를 4.5 제도보다 0.2 낮게 매기는 학교가 많아 위 표를 기준으로 했습니다. 학교마다 B+를 3.3 또는 3.5로 쓰는 등 차이가 있으므로 학칙을 확인하세요.</p>
+
+        <h2 id="convert">4.5 · 4.3 · 100점 환산</h2>
+        <div class="formula">
+          <code>4.5 만점 → 4.3 만점 = GPA × 4.3 ÷ 4.5</code><br>
+          <code>100점 환산 = GPA ÷ 만점 × 100</code><br>
+          <code>100점 점수 → GPA = 점수 ÷ 100 × 만점</code>
+        </div>
+        <p>예: 4.5 만점 3.82 → 4.3 만점 3.65, 100점 환산 84.8점입니다. 이는 단순 비례 환산으로, 기관별 공식 환산표(구간별 환산)와는 다를 수 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-caveat">
+      <summary><span class="dd-title">⚠️ 주의할 점</span><span class="dd-sub">확인 필수</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="caveat">주의할 점</h2>
+        <ul>
+          <li><strong>100점 환산은 단순 비례</strong>입니다. 편입·대학원·기업 지원에서는 지원처의 공식 환산표를 우선 확인하세요.</li>
+          <li><strong>P/F 과목</strong>은 평점이 없으므로 GPA 계산에서 제외하는 것이 일반적입니다.</li>
+          <li><strong>재수강</strong>은 학교 규정에 따라 기존 성적을 지우거나 둘 다 남깁니다. 어떤 기준으로 계산할지 미리 정하세요.</li>
+          <li><strong>학점 합계 0</strong>이거나 입력한 과목이 없으면 GPA를 계산하지 않습니다.</li>
+          <li><strong>결과는 참고용</strong>이며 성적증명서·학교 학칙·지원처 안내가 우선합니다.</li>
+        </ul>
+        <h2 id="sources">공식 출처로 확인하기</h2>
+        <ul>
+          <li><a href="https://www.moe.go.kr/" target="_blank" rel="noopener noreferrer">교육부 — 고등교육 학사제도 안내</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 고등교육법</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-faq">
+      <summary><span class="dd-title">❓ 자주 묻는 질문</span><span class="dd-sub">5개</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>GPA는 어떻게 계산하나요?</summary>
+            <div><p>과목별 (평점 × 학점)을 모두 더한 뒤 총 학점으로 나눈 가중 평균입니다. 예를 들어 4.5 만점에서 A+(4.5) 3학점, A(4.0) 3학점, B+(3.5) 3학점, B(3.0) 2학점이면 (13.5+12+10.5+6) ÷ 11 = 3.82입니다.</p></div>
+          </details>
+          <details>
+            <summary>4.5 만점과 4.3 만점은 어떻게 다른가요?</summary>
+            <div><p>등급별 평점표가 다릅니다. 4.5 만점은 A+ 4.5, A 4.0, B+ 3.5, B 3.0, C+ 2.5, C 2.0, D+ 1.5, D 1.0, F 0이고, 4.3 만점은 A+ 4.3, A 4.0, B+ 3.3, B 3.0, C+ 2.3, C 2.0, D+ 1.3, D 1.0, F 0입니다. 학교마다 표가 조금 다를 수 있어 학칙을 확인하세요.</p></div>
+          </details>
+          <details>
+            <summary>100점 환산은 어떤 기준인가요?</summary>
+            <div><p>이 계산기는 GPA를 만점으로 나눠 100을 곱하는 단순 비례 환산을 사용합니다. 예: 4.5 만점 4.0 → 88.9점, 4.3 만점 4.0 → 93.0점. 기관·기업마다 공식 환산표가 다르므로 지원처의 기준을 우선 확인하세요.</p></div>
+          </details>
+          <details>
+            <summary>P/F 과목과 재수강 과목은 어떻게 넣나요?</summary>
+            <div><p>P/F(Pass/Fail) 과목은 평점이 0~4.5로 매겨지지 않으므로 GPA 계산에서 빼는 것이 일반적입니다. 재수강한 과목은 학교 규정에 따라 이전 성적을 지우거나 둘 다 남기므로, 재수강 후 성적만 입력하거나 두 과목을 모두 넣어 비교해 보세요.</p></div>
+          </details>
+          <details>
+            <summary>편입·대학원 지원에도 이 계산기를 써도 되나요?</summary>
+            <div><p>성적을 빠르게 확인하는 참고용으로는 쓸 수 있지만, 지원 기관의 환산 기준(4.5·4.3·100점·백분위)과 반영 과목 규칙이 우선입니다. 최종 제출 전에 성적증명서와 지원처 안내를 확인하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:16px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">이 계산기와 함께 보기</h2>
+      <div class="related">
+        <a href="./percent.html">퍼센트·증감률 계산기</a>
+        <a href="./char-counter.html">글자수 세기</a>
+        <a href="./date-calc.html">만나이·D-day 계산기</a>
+        <a href="./bmi.html">BMI·칼로리 계산기</a>
+        <a href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2026-12-31</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./assets/gpa.js?v=32"></script>
+<script src="./assets/share-result.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

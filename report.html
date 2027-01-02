@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>내 상황 한 장 리포트 — 연봉·고정지출·주거·자동차·저축 목표 A4 PDF | 모두닷</title>
+<meta name="description" content="연봉·고정지출·주택대출·월세·자동차 할부·저축 목표를 한 번 입력하면 월 실수령액부터 저축 여력과 목표 달성 기간까지 A4 한 장 리포트로 정리합니다. PDF 저장·인쇄 지원, 모든 계산은 기기 안에서만 처리.">
+<meta name="keywords" content="내 상황 리포트, 한 장 리포트, 월 실수령액, 고정지출, 저축 목표, 자동차 할부, 주택대출, 가계부 요약, A4 PDF">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/report.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="내 상황 한 장 리포트 — 연봉·고정지출·주거·자동차·저축 목표 A4 PDF | 모두닷">
+<meta property="og:description" content="연봉·고정지출·주택대출·월세·자동차 할부·저축 목표를 한 번 입력하면 월 실수령액부터 저축 여력과 목표 달성 기간까지 A4 한 장 리포트로 정리합니다. PDF 저장·인쇄 지원, 모든 계산은 기기 안에서만 처리.">
+<meta property="og:url" content="https://calculator.modudot.com/report.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="내 상황 한 장 리포트 — 연봉·고정지출·주거·자동차·저축 목표 A4 PDF | 모두닷">
+<meta name="twitter:description" content="연봉·고정지출·주택대출·월세·자동차 할부·저축 목표를 한 번 입력하면 월 실수령액부터 저축 여력과 목표 달성 기간까지 A4 한 장 리포트로 정리합니다. PDF 저장·인쇄 지원, 모든 계산은 기기 안에서만 처리.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "내 상황 한 장 리포트",
+      "url": "https://calculator.modudot.com/report.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "연봉, 고정지출, 주거, 자동차 할부, 저축 목표를 입력해 월 실수령액·저축 여력·목표 달성 기간을 A4 한 장 리포트로 정리하고 PDF로 저장합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·금융 간편계산기",
+          "item": "https://calculator.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "내 상황 한 장 리포트",
+          "item": "https://calculator.modudot.com/report.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "입력한 정보가 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 연봉·지출·저축 목표는 모두 브라우저 안에서만 계산하고 어디에도 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF로 저장하면 A4 한 장에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 'PDF로 저장·인쇄' 버튼을 누르고 인쇄 대화상자에서 대상을 'PDF로 저장'으로 고르면 A4 한 장에 맞춰 출력됩니다. 인쇄할 때는 입력 화면과 설명이 빠지고 리포트만 나옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 기준으로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 4대보험 요율(국민연금 10%, 건강보험 7.19%, 장기요양 13.90%, 고용보험 2.0%)과 근로소득세를 반영합니다. 식대 월 20만 원 비과세, 부양가족·자녀 수, 퇴직금 포함/별도, 원천징수 비율을 바꿀 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주택대출과 월세 중 하나만 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 주거 형태에서 '없음·월세·전세·주택대출' 중 하나를 고르면 그 항목만 월 지출에 반영됩니다. 전세는 전세자금대출의 월 이자를, 주택대출은 원리금균등 상환 기준 월 납입액을 계산합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+  <section class="page-head no-print">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>내 상황 한 장 리포트</nav>
+      <h1>내 상황 한 장 리포트</h1>
+      <p class="sub">연봉·고정지출·주택대출·월세·자동차 할부·저축 목표를 한 번 입력하면 월 실수령액부터 저축 여력, 목표 달성 기간까지 A4 한 장으로 정리합니다. 프린트하거나 PDF로 저장해 보세요.</p>
+      <div class="meta"><span>기준일 2027-01-01</span><span>100% 기기 안에서 처리</span><span>A4 1장 PDF 출력</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap no-print"><div class="ad-slot" data-ad-slot="report-top" aria-hidden="true"></div></div>
+
+  <div class="wrap report-layout">
+    <section class="panel report-input no-print" aria-labelledby="form-title">
+      <div class="panel-head">
+        <h2 id="form-title">내 조건 입력</h2>
+        <span class="hint">입력하면 리포트가 바로 바뀝니다</span>
+      </div>
+      <div class="panel-body">
+        <form id="report-form" novalidate>
+          <fieldset class="rp-fieldset">
+            <legend>💰 급여</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-year">적용 연도</label>
+                <select id="rp-year">
+                  <option value="2027" selected>2027년 요율</option>
+                  <option value="2026">2026년 요율</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rp-withholding">원천징수 비율</label>
+                <select id="rp-withholding">
+                  <option value="100" selected>100% (기본)</option>
+                  <option value="80">80%</option>
+                  <option value="120">120%</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rp-salary">연봉 (세전)</label>
+              <div class="input-unit">
+                <input id="rp-salary" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-nontax">월 비과세액 (식대 등)</label>
+                <div class="input-unit">
+                  <input id="rp-nontax" type="text" inputmode="numeric" data-won-input value="200,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rp-severance">퇴직금</label>
+                <select id="rp-severance">
+                  <option value="separate" selected>별도 (연봉 외)</option>
+                  <option value="included">포함 (연봉 ÷ 13)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-dependents">부양가족 수 (본인 제외)</label>
+                <select id="rp-dependents">
+                  <option value="0" selected>0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                  <option value="5">5명</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rp-children">자녀 수 (세액공제)</label>
+                <select id="rp-children">
+                  <option value="0" selected>0명</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                  <option value="5">5명</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rp-fieldset">
+            <legend>🏠 주거</legend>
+            <div class="field">
+              <label for="rp-housing-type">주거 형태</label>
+              <select id="rp-housing-type">
+                <option value="none">없음 (별도 주거비 없음)</option>
+                <option value="rent">월세</option>
+                <option value="jeonse">전세 (전세자금대출 이자)</option>
+                <option value="loan" selected>주택대출 (원리금균등)</option>
+              </select>
+            </div>
+            <div class="field" id="rp-field-rent" hidden>
+              <label for="rp-rent">월세</label>
+              <div class="input-unit">
+                <input id="rp-rent" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div id="rp-field-jeonse" hidden>
+              <div class="field">
+                <label for="rp-jeonse-principal">전세자금대출 원금</label>
+                <div class="input-unit">
+                  <input id="rp-jeonse-principal" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rp-jeonse-rate">전세자금대출 연 금리</label>
+                <div class="input-unit">
+                  <input id="rp-jeonse-rate" type="number" min="0" max="30" step="0.01" placeholder="숫자 입력">
+                  <span class="unit">%</span>
+                </div>
+                <span class="help">월 이자(원금 × 금리 ÷ 12)를 주거비로 반영합니다. 만기일시 상환 가정.</span>
+              </div>
+            </div>
+            <div id="rp-field-loan">
+              <div class="field">
+                <label for="rp-loan-principal">주택대출 원금</label>
+                <div class="input-unit">
+                  <input id="rp-loan-principal" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="rp-loan-rate">연 금리</label>
+                  <div class="input-unit">
+                    <input id="rp-loan-rate" type="number" min="0" max="30" step="0.01" placeholder="숫자 입력">
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rp-loan-months">기간 (개월)</label>
+                  <div class="input-unit">
+                    <input id="rp-loan-months" type="number" min="1" max="600" step="1" placeholder="숫자 입력">
+                    <span class="unit">개월</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rp-fieldset">
+            <legend>🚗 자동차 할부</legend>
+            <div class="field">
+              <label for="rp-car-price">차량 가격 (0이면 자동차 없음)</label>
+              <div class="input-unit">
+                <input id="rp-car-price" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-car-down">계약금 (선수금)</label>
+                <div class="input-unit">
+                  <input id="rp-car-down" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rp-car-running">월 유지비 (보험·유류·정비)</label>
+                <div class="input-unit">
+                  <input id="rp-car-running" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-car-rate">할부 금리 (연)</label>
+                <div class="input-unit">
+                  <input id="rp-car-rate" type="number" min="0" max="30" step="0.01" placeholder="숫자 입력">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rp-car-months">할부 기간 (개월)</label>
+                <div class="input-unit">
+                  <input id="rp-car-months" type="number" min="1" max="120" step="1" placeholder="숫자 입력">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="rp-fieldset">
+            <legend>🧾 고정지출 · 저축 목표</legend>
+            <div class="field">
+              <label for="rp-living">월 고정 생활비 (식비·통신·구독·보험 등)</label>
+              <div class="input-unit">
+                <input id="rp-living" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rp-target">저축 목표 금액 (0이면 목표 없음)</label>
+              <div class="input-unit">
+                <input id="rp-target" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rp-target-months">목표 기간 (개월)</label>
+                <div class="input-unit">
+                  <input id="rp-target-months" type="number" min="1" max="600" step="1" placeholder="숫자 입력">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rp-target-rate">연 수익률 (세후 가정)</label>
+                <div class="input-unit">
+                  <input id="rp-target-rate" type="number" min="0" max="30" step="0.1" placeholder="숫자 입력">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="rp-print-top" type="button">PDF로 저장 · 인쇄</button>
+            <button class="btn btn-ghost" id="rp-reset" type="button">초기화</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="sticky-col report-preview-col">
+      <div class="report-actions no-print">
+        <button class="btn btn-primary" id="rp-print" type="button">PDF로 저장 · 인쇄</button>
+        <span class="hint">A4 1장 · 인쇄 대화상자에서 대상을 ‘PDF로 저장’으로 선택하세요.</span>
+      </div>
+
+      <article class="report-sheet" id="report-sheet" aria-label="내 상황 한 장 리포트" aria-live="polite">
+        <header class="rp-head">
+          <div class="rp-brand-wrap"><span class="rp-brand">모두닷</span><span class="rp-brand-sub">생활·금융 간편계산기</span></div>
+          <div class="rp-head-right"><strong>내 상황 한 장 리포트</strong><span id="rp-date">2027년 요율 기준</span></div>
+        </header>
+
+        <h2 class="rp-title" id="rp-headline">내 조건을 입력하면 리포트가 만들어집니다</h2>
+        <p class="rp-lead" id="rp-lead">왼쪽에서 연봉과 지출을 입력하면 이 종이에 요약이 바로 바뀝니다.</p>
+
+        <div class="rp-kpis">
+          <div class="rp-kpi">
+            <p class="k">월 실수령액</p>
+            <p class="v"><span id="rp-kpi-net">0</span><em>원</em></p>
+            <p class="s" id="rp-kpi-net-sub">세전 연봉 0원</p>
+          </div>
+          <div class="rp-kpi">
+            <p class="k">월 고정지출</p>
+            <p class="v"><span id="rp-kpi-fixed">0</span><em>원</em></p>
+            <p class="s" id="rp-kpi-fixed-sub">실수령 대비 0%</p>
+          </div>
+          <div class="rp-kpi">
+            <p class="k">월 저축 여력</p>
+            <p class="v"><span id="rp-kpi-surplus">0</span><em>원</em></p>
+            <p class="s" id="rp-kpi-surplus-sub">실수령 대비 0%</p>
+          </div>
+          <div class="rp-kpi">
+            <p class="k">목표 달성</p>
+            <p class="v"><span id="rp-kpi-goal">0</span><em id="rp-kpi-goal-unit">개월</em></p>
+            <p class="s" id="rp-kpi-goal-sub">목표 미입력</p>
+          </div>
+        </div>
+
+        <div class="rp-cols">
+          <section class="rp-block">
+            <h3>급여 · 공제 요약 <span>월 기준</span></h3>
+            <table class="rp-table"><tbody id="rp-salary-body"></tbody></table>
+          </section>
+          <section class="rp-block">
+            <h3>월 현금흐름 <span>실수령 대비</span></h3>
+            <table class="rp-table"><tbody id="rp-cash-body"></tbody></table>
+          </section>
+        </div>
+
+        <div class="rp-cols">
+          <section class="rp-block">
+            <h3>자동차 할부 <span id="rp-car-sub">원리금균등</span></h3>
+            <table class="rp-table"><tbody id="rp-car-body"></tbody></table>
+          </section>
+          <section class="rp-block">
+            <h3>저축 목표 <span id="rp-goal-sub">월 복리 가정</span></h3>
+            <table class="rp-table"><tbody id="rp-goal-body"></tbody></table>
+          </section>
+        </div>
+
+        <p class="rp-verdict" id="rp-verdict"></p>
+
+        <footer class="rp-foot">
+          <p id="rp-assume">2027년 요율 기준</p>
+          <p>이 리포트는 입력한 조건으로 계산한 참고용 자료이며 법적 효력이 없습니다. 입력값은 이 기기 안에서만 계산되고 전송·저장되지 않습니다. © 2027 모두닷 · calculator.modudot.com/report.html</p>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap no-print">
+    <p class="key-summary"><strong>💡 핵심 요약</strong> 월 실수령액 − (주거 + 자동차 할부·유지비 + 고정 생활비) = 월 저축 여력 · 목표 금액을 기간 안에 모으는 월 필요 적립액과 비교해 달성 가능 여부를 보여드립니다.</p>
+    <nav class="quick-chips" aria-label="함께 쓰면 좋은 계산기">
+      <h2 class="quick-chips-title">함께 쓰면 좋은 계산기</h2>
+      <div class="quick-chips-row">
+        <a class="quick-chip" href="./salary.html">연봉 실수령액 계산기</a>
+        <a class="quick-chip" href="./salary-table.html">연봉별 실수령액 표</a>
+        <a class="quick-chip" href="./car-finance-compare.html">자동차 할부·리스 비교</a>
+        <a class="quick-chip" href="./loan.html">대출 이자 계산기</a>
+        <a class="quick-chip" href="./jeonse.html">전월세 전환율</a>
+        <a class="quick-chip" href="./compound.html">예적금 복리 계산기</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Google AdSense Slot: 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap no-print"><div class="ad-slot" data-ad-slot="report-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content no-print">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#how">계산 기준과 가정</a>
+      <a href="#howto">리포트 활용법</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <details class="deep-dive" id="deep-how">
+      <summary><span class="dd-title">📘 계산 기준과 가정</span><span class="dd-sub">3개 절</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="how">계산 기준과 가정</h2>
+        <p>이 리포트는 생활·금융 간편계산기의 계산식을 그대로 사용합니다. 급여는 <a href="./salary.html">연봉 실수령액 계산기</a>와 같은 2027년 요율(국민연금 10%, 건강보험 7.19%, 장기요양 13.90%, 고용보험 2.0%)과 근로소득세로 계산하고, 식대 월 20만 원 비과세·부양가족·자녀세액공제·퇴직금 포함/별도·원천징수 비율을 반영합니다.</p>
+        <ul>
+          <li><strong>주거:</strong> 월세는 입력한 월세액을, 전세는 전세자금대출 이자(원금 × 연 금리 ÷ 12)를, 주택대출은 원리금균등 상환의 월 납입액을 지출로 넣습니다.</li>
+          <li><strong>자동차:</strong> (차량 가격 − 계약금)을 할부 금리·기간으로 원리금균등 계산한 월 납입액에 월 유지비(보험·유류·정비)를 더합니다. 취득세·자동차세는 포함하지 않으니 <a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 비교</a>에서 함께 확인하세요.</li>
+          <li><strong>저축 목표:</strong> 목표 금액을 기간 안에 모으기 위한 월 필요 적립액을 매월 말 납입·월 복리로 계산합니다. 연 수익률은 세후 수익률로 보고, 예금·적금 이자 과세는 반영하지 않았습니다.</li>
+        </ul>
+        <h2 id="howto">리포트 활용법</h2>
+        <p>‘PDF로 저장·인쇄’ 버튼을 누르거나 인쇄 대화상자에서 대상을 ‘PDF로 저장’으로 고르면 A4 한 장에 맞춰 출력됩니다. 연봉 협상, 이직, 차량 구입, 저축 목표 설정처럼 숫자를 비교해야 할 때 조건을 바꿔 가며 같은 종이에서 바로 비교해 보세요.</p>
+        <p class="small muted">근거: <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener noreferrer">국가법령정보센터 소득세법</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938" target="_blank" rel="noopener noreferrer">국세청 2026년 귀속 연말정산 종합 안내</a>, <a href="https://www.nhis.or.kr/nhis/etc/20261203_banner_pop01.do" target="_blank" rel="noopener noreferrer">국민건강보험공단 2027년도 보험료율 안내</a></p>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-caveat">
+      <summary><span class="dd-title">⚠️ 주의할 점</span><span class="dd-sub">확인 필수</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="caveat">주의할 점</h2>
+        <ul>
+          <li><strong>참고용 근사치입니다.</strong> 소득세는 국세청 간이세액표가 아니라 연간 기준으로 계산해 12로 나눈 값이며, 건강보험료도 4월 정산분과 보수월액 차이를 반영하지 않습니다.</li>
+          <li><strong>생활비는 사용자가 입력한 고정지출만</strong> 계산합니다. 변동지출(외식·쇼핑·여행)은 ‘월 고정 생활비’에 평균값으로 넣어 주세요.</li>
+          <li><strong>취득세·자동차세·보험료 등 세부 항목</strong>은 자동차 섹션에 일부만 반영됩니다. 정확한 총비용은 자동차 관련 계산기로 확인하세요.</li>
+          <li><strong>계산 결과는 참고용</strong>이며 투자·대출·세무 자문이 아닙니다. 실제 계약 전에는 금융기관과 국세청 홈택스 안내를 확인하세요.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-faq">
+      <summary><span class="dd-title">❓ 자주 묻는 질문</span><span class="dd-sub">4개</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+              <details>
+                <summary>입력한 정보가 서버로 전송되나요?</summary>
+                <div><p>아니요. 연봉·지출·저축 목표는 모두 브라우저 안에서만 계산하고 어디에도 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다.</p></div>
+              </details>
+              <details>
+                <summary>PDF로 저장하면 A4 한 장에 들어가나요?</summary>
+                <div><p>네. 'PDF로 저장·인쇄' 버튼을 누르고 인쇄 대화상자에서 대상을 'PDF로 저장'으로 고르면 A4 한 장에 맞춰 출력됩니다. 인쇄할 때는 입력 화면과 설명이 빠지고 리포트만 나옵니다.</p></div>
+              </details>
+              <details>
+                <summary>어떤 기준으로 계산하나요?</summary>
+                <div><p>2027년 4대보험 요율(국민연금 10%, 건강보험 7.19%, 장기요양 13.90%, 고용보험 2.0%)과 근로소득세를 반영합니다. 식대 월 20만 원 비과세, 부양가족·자녀 수, 퇴직금 포함/별도, 원천징수 비율을 바꿀 수 있습니다.</p></div>
+              </details>
+              <details>
+                <summary>주택대출과 월세 중 하나만 넣을 수 있나요?</summary>
+                <div><p>네. 주거 형태에서 '없음·월세·전세·주택대출' 중 하나를 고르면 그 항목만 월 지출에 반영됩니다. 전세는 전세자금대출의 월 이자를, 주택대출은 원리금균등 상환 기준 월 납입액을 계산합니다.</p></div>
+              </details>
+        </div>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2026-12-23</span>
+    </div>
+  </div>
+</footer>
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./assets/report.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

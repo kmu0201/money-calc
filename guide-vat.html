@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>부가세(VAT 10%) 별도·포함 계산과 세금계산서 | 모두닷</title>
+<meta name="description" content="부가가치세 10%를 더하는 별도 계산(공급가액 × 1.1)과 합계금액에서 공급가액·세액을 역산하는 포함 계산(합계 ÷ 1.1), 세금계산서 기재사항과 발급 시기, 끝수 처리로 1~10원 차이가 나는 이유까지 정리했습니다.">
+<meta name="keywords" content="부가세 계산, VAT 10%, 부가세 별도 포함, 공급가액 역산, 합계금액 나누기 1.1, 세금계산서 발급, 전자세금계산서, 부가가치세법 30조, 간이과세자, 영세율 면세, 끝수 처리">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/guide-vat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="부가세(VAT 10%) 별도·포함 계산과 세금계산서 | 모두닷">
+<meta property="og:description" content="공급가액에 10%를 더하는 별도 계산과 합계금액에서 역산하는 포함 계산, 세금계산서 기재사항·발급 시기, 끝수 처리 차이를 정리했습니다.">
+<meta property="og:url" content="https://calculator.modudot.com/guide-vat.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="부가세(VAT 10%) 별도·포함 계산과 세금계산서 | 모두닷">
+<meta name="twitter:description" content="부가세 별도·포함 계산식과 세금계산서 기재사항, 끝수 처리 기준을 정리했습니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://calculator.modudot.com/guide-vat.html#article",
+      "headline": "부가세(VAT 10%) 별도·포함 계산과 세금계산서",
+      "description": "부가가치세 10%를 더하는 별도 계산(공급가액 × 1.1)과 합계금액에서 공급가액·세액을 역산하는 포함 계산(합계 ÷ 1.1), 세금계산서 기재사항과 발급 시기, 끝수 처리로 1~10원 차이가 나는 이유까지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "author": {
+        "@type": "Organization",
+        "name": "생활·금융 간편계산기",
+        "url": "https://calculator.modudot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활·금융 간편계산기",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://calculator.modudot.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://calculator.modudot.com/guide-vat.html"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "생활·금융 간편계산기",
+        "url": "https://calculator.modudot.com/"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "부가세(VAT)"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·금융 간편계산기",
+          "item": "https://calculator.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://calculator.modudot.com/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세(VAT)",
+          "item": "https://calculator.modudot.com/guide-vat.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 별도와 포함은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별도는 공급가액에 부가가치세 10%를 더해 청구하는 방식이고(공급가액 1,000,000원 → 합계 1,100,000원), 포함은 표시된 금액이 세금까지 포함된 합계금액입니다(합계 1,100,000원 → 공급가액 1,000,000원, 세액 100,000원). 계산기에서 탭을 바꿔 두 방향을 모두 계산할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "합계금액에서 공급가액과 세액은 어떻게 역산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공급가액 = 합계금액 ÷ 1.1이고, 세액 = 합계금액 − 공급가액입니다. 예를 들어 합계금액 110,000원이면 공급가액 100,000원, 부가세 10,000원입니다. 나누어떨어지지 않으면 공급가액을 반올림하므로 세액이 1원 차이 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부가세율은 항상 10%인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가가치세법 제30조의 일반과세자 세율은 10%입니다. 간이과세자는 업종별 부가가치율을 적용한 다른 방식으로 신고하며, 교육·의료·주거용 주택 임대 등 면세 대상은 부가세가 없습니다. 이 계산기는 일반과세자 10% 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서와 금액이 1~10원 차이 나는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합계금액에서 공급가액을 역산할 때 나머지가 생기면 반올림·절사 기준에 따라 끝수가 달라집니다. 세금계산서·현금영수증·회계 프로그램의 끝수 처리 방식과 회사 회계 규칙에 따라 1~10원 차이가 날 수 있으니 발행 직전에 한 번 더 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "면세 사업자도 이 계산기를 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "면세 사업자는 매출에 부가세를 붙이지 않고 매입세액도 공제받지 못하므로 이 계산기의 과세 계산이 적용되지 않습니다. 과세·면세를 겸영하는 사업자는 공통매입세액 안분계산이 필요하니 세무사와 상담하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span><a href="./guides.html">가이드</a><span>›</span>부가세(VAT)</nav>
+      <h1>부가세(VAT 10%) 별도·포함 계산과 세금계산서</h1>
+      <p class="sub">견적서·세금계산서를 쓰기 전에 확인해야 하는 것은 "지금 금액이 부가세를 뺀 공급가액인지, 세금까지 포함한 합계금액인지"입니다. 이 글은 별도 계산과 포함 역산, 세금계산서 기재사항과 발급 시기, 끝수 처리로 1~10원 차이가 나는 이유까지 정리했습니다.</p>
+      <div class="meta"><span>기준일 2027-01-01</span><span>최종 검토일 2027-01-02</span><span>부가가치세법 제30조 10%</span><span>읽는 시간 약 5분</span></div>
+    </div>
+  </section>
+  <div class="wrap"><p class="note warn"><strong>일반과세자 10% 기준입니다:</strong> 간이과세자는 업종별 부가가치율을 적용한 다른 방식으로 신고하고, 교육·의료·주거용 주택 임대 등 면세 대상은 부가세가 없습니다. 영세율(0%) 거래도 이 계산과 다릅니다.</p></div>
+
+  <div class="wrap guide-cta-wrap">
+    <a class="btn btn-primary guide-cta" href="./vat.html">🧮 부가세(VAT) 계산기 바로 쓰기 →</a>
+  </div>
+
+  <!-- Google AdSense Slot: 가이드 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="guide-vat-top" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 글에서 다루는 내용</p>
+      <a href="#exclusive">별도 계산 — 공급가액 → 합계</a>
+      <a href="#inclusive">포함 역산 — 합계 → 공급가액</a>
+      <a href="#example">금액별 예시</a>
+      <a href="#invoice">세금계산서 기재사항</a>
+      <a href="#rounding">끝수 처리</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <h2 id="exclusive">1. 별도 계산 — 공급가액에 10%를 더합니다</h2>
+    <div class="formula">
+      <code>부가세 = 공급가액 × 10%</code><br>
+      <code>합계금액 = 공급가액 + 부가세 = 공급가액 × 1.1</code>
+    </div>
+    <p>부가가치세법 제30조는 부가가치세의 세율을 10퍼센트로 정합니다. 견적서나 세금계산서에 공급가액과 세액을 나눠 적을 때는 이 방식으로 계산합니다. 공급가액 1,000,000원이면 부가세 100,000원, 합계금액 1,100,000원입니다.</p>
+    <p>"부가세 별도"라는 표기는 <strong>표시된 금액이 공급가액</strong>이라는 뜻입니다. 그래서 100만 원에 부가세 별도로 계약했다면 실제로는 110만 원을 받아야 합니다. 계약서에 "부가세 포함"인지 "별도"인지 적혀 있지 않으면 나중에 분쟁이 생기므로, 금액을 정할 때 반드시 표기해야 합니다.</p>
+
+    <h2 id="inclusive">2. 포함 역산 — 합계금액에서 공급가액을 구합니다</h2>
+    <div class="formula">
+      <code>공급가액 = 합계금액 ÷ 1.1 (반올림)</code><br>
+      <code>부가세 = 합계금액 − 공급가액</code>
+    </div>
+    <p>"부가세 포함 110만 원"처럼 합계금액만 주어진 경우에는 1.1로 나눠 공급가액을 구합니다. 여기서 흔한 실수가 합계금액의 10%를 부가세로 잡는 것입니다. 1,100,000원의 10%인 110,000원을 부가세로 계산하면 공급가액이 990,000원이 되어, 실제 공급가액 1,000,000원과 10,000원 차이가 납니다.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>포함 금액에서 역산한 공급가액·부가세 (2027-01-02 계산)</caption>
+        <thead><tr><th>합계금액</th><th>공급가액(÷1.1)</th><th>부가세</th><th>합계의 10%로 계산했을 때(오류)</th></tr></thead>
+        <tbody>
+          <tr><td>11,000원</td><td>10,000원</td><td>1,000원</td><td>1,100원 → 100원 차이</td></tr>
+          <tr><td>110,000원</td><td>100,000원</td><td>10,000원</td><td>11,000원 → 1,000원 차이</td></tr>
+          <tr><td>1,100,000원</td><td class="em">1,000,000원</td><td>100,000원</td><td>110,000원 → 10,000원 차이</td></tr>
+          <tr><td>5,500,000원</td><td>5,000,000원</td><td>500,000원</td><td>550,000원 → 50,000원 차이</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="example">3. 금액별 예시 — 견적서에 그대로 쓰기</h2>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>부가세 별도·포함 계산 예시 (일반과세자 10%)</caption>
+        <thead><tr><th>구분</th><th>공급가액</th><th>부가세</th><th>합계금액</th></tr></thead>
+        <tbody>
+          <tr><td>별도 100만 원</td><td>1,000,000원</td><td>100,000원</td><td>1,100,000원</td></tr>
+          <tr><td>별도 330만 원</td><td>3,300,000원</td><td>330,000원</td><td>3,630,000원</td></tr>
+          <tr><td>포함 99,000원</td><td>90,000원</td><td>9,000원</td><td>99,000원</td></tr>
+          <tr><td>포함 1,210,000원</td><td>1,100,000원</td><td>110,000원</td><td>1,210,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>프리랜서가 사업소득으로 330만 원(부가세 별도)을 청구하면 세금계산서에는 공급가액 3,300,000원, 세액 330,000원, 합계 3,630,000원이 적힙니다. 이때 원천징수(3.3% 또는 2.2%)는 공급가액을 기준으로 계산되는 경우가 많으므로, 부가세와 원천징수를 섞지 않도록 주의하세요.</p>
+
+    <h2 id="invoice">4. 세금계산서에 적어야 하는 것</h2>
+    <p>부가가치세법 제32조는 사업자가 재화·용역을 공급할 때 세금계산서를 발급하고 정해진 사항을 적도록 합니다. 실무에서 자주 빠뜨리는 항목은 아래와 같습니다.</p>
+    <ul>
+      <li><strong>공급자·공급받는 자</strong>의 등록번호, 상호, 성명(대표자), 주소</li>
+      <li><strong>공급가액과 세액</strong>을 따로 적은 금액</li>
+      <li><strong>작성 연월일</strong>과 공급 연월일</li>
+      <li><strong>품목·수량·단가</strong> 등 거래 내용</li>
+    </ul>
+    <p>발급 시기는 원칙적으로 재화가 인도되거나 용역이 완료된 때이며, 월 단위로 거래가 반복되면 월합계 세금계산서를 다음 달 10일까지 발급할 수 있습니다. 발급한 세금계산서는 홈택스에서 전자세금계산서로 관리되며, 매입자는 이를 근거로 매입세액 공제를 받습니다.</p>
+
+    <h2 id="rounding">5. 끝수 처리 — 1~10원 차이가 나는 이유</h2>
+    <p>합계금액에서 공급가액을 역산할 때 나누어떨어지지 않으면 반올림·절사 기준에 따라 끝수가 달라집니다. 세금계산서 발행 시스템, 현금영수증, 회계 프로그램, 회사 회계 규칙이 각각 다르게 처리할 수 있어 같은 거래도 1~10원 차이가 날 수 있습니다.</p>
+    <p>예를 들어 합계 10,000원을 1.1로 나누면 공급가액 9,090.909…원이 되어, 반올림하면 9,091원(세액 909원), 버림하면 9,090원(세액 910원)이 됩니다. 어느 쪽도 틀린 것은 아니지만, <strong>공급가액 + 세액 = 합계금액</strong>이 항상 맞아야 하므로 한쪽을 정했으면 다른 쪽은 빼서 계산하는 방식이 안전합니다.</p>
+
+    <h2>주의할 점</h2>
+    <ul>
+      <li>일반과세자 10% 기준입니다. 간이과세자·면세 사업자·영세율 거래에는 그대로 적용하지 않습니다.</li>
+      <li>면세 매입은 부가세가 없고 매입세액 공제도 받지 못합니다. 과세·면세 겸영 사업자는 공통매입세액 안분계산이 필요합니다.</li>
+      <li>세금계산서와 실제 입금액이 다르면 수정세금계산서 발급 사유에 해당하는지 확인해야 합니다.</li>
+      <li>신고·납부 기한(일반과세자 1기 7월 25일, 2기 다음 해 1월 25일)을 넘기면 무신고 가산세가 붙습니다.</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>부가세 별도와 포함은 어떻게 다른가요?</summary>
+        <div><p>별도는 공급가액에 부가가치세 10%를 더해 청구하는 방식이고(공급가액 1,000,000원 → 합계 1,100,000원), 포함은 표시된 금액이 세금까지 포함된 합계금액입니다(합계 1,100,000원 → 공급가액 1,000,000원, 세액 100,000원). 계산기에서 탭을 바꿔 두 방향을 모두 계산할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>합계금액에서 공급가액과 세액은 어떻게 역산하나요?</summary>
+        <div><p>공급가액 = 합계금액 ÷ 1.1이고, 세액 = 합계금액 − 공급가액입니다. 예를 들어 합계금액 110,000원이면 공급가액 100,000원, 부가세 10,000원입니다. 나누어떨어지지 않으면 공급가액을 반올림하므로 세액이 1원 차이 날 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>부가세율은 항상 10%인가요?</summary>
+        <div><p>부가가치세법 제30조의 일반과세자 세율은 10%입니다. 간이과세자는 업종별 부가가치율을 적용한 다른 방식으로 신고하며, 교육·의료·주거용 주택 임대 등 면세 대상은 부가세가 없습니다. 이 계산기는 일반과세자 10% 기준입니다.</p></div>
+      </details>
+      <details>
+        <summary>세금계산서와 금액이 1~10원 차이 나는 이유는 무엇인가요?</summary>
+        <div><p>합계금액에서 공급가액을 역산할 때 나머지가 생기면 반올림·절사 기준에 따라 끝수가 달라집니다. 세금계산서·현금영수증·회계 프로그램의 끝수 처리 방식과 회사 회계 규칙에 따라 1~10원 차이가 날 수 있으니 발행 직전에 한 번 더 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>면세 사업자도 이 계산기를 쓰나요?</summary>
+        <div><p>면세 사업자는 매출에 부가세를 붙이지 않고 매입세액도 공제받지 못하므로 이 계산기의 과세 계산이 적용되지 않습니다. 과세·면세를 겸영하는 사업자는 공통매입세액 안분계산이 필요하니 세무사와 상담하세요.</p></div>
+      </details>
+    </div>
+
+    <div class="card" style="margin-top:30px;">
+      <h2 class="mt-0" style="font-size:1.1rem;">금액으로 바로 계산하기</h2>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./vat.html">부가세(VAT) 계산기 열기</a>
+        <a class="btn btn-ghost" href="./percent.html">퍼센트·증감률 계산기</a>
+        <a class="btn btn-ghost" href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+
+    <!-- Google AdSense Slot: 가이드 본문 중단 (관련 가이드 위, 반응형 디스플레이) -->
+    <div class="ad-slot" data-ad-slot="guide-vat-mid" aria-hidden="true"></div>
+
+    <h2 id="sources">공식 출처로 확인하기</h2>
+    <ul>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=003000&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">부가가치세법 제30조(세율) — 국가법령정보센터</a> — 부가가치세의 세율은 10퍼센트</li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=003200&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">부가가치세법 제32조(세금계산서 등) — 국가법령정보센터</a> — 발급 의무와 기재사항</li>
+      <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">국세청 홈택스</a> — 전자세금계산서 발급·부가세 신고</li>
+    </ul>
+
+    <h2>함께 읽으면 좋은 가이드</h2>
+    <div class="related">
+      <a href="./guide-duty-calc.html">해외직구 관세·부가세 가이드 — 면세 150·200달러</a>
+      <a href="./guide-freelance-tax.html">프리랜서 원천징수·종합소득세 환급 가이드 — 3.3%·2.2%</a>
+      <a href="./guide-card.html">2026년 귀속 카드 소득공제</a>
+      <a href="./guides.html">가이드 전체 보기</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2027-01-01</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

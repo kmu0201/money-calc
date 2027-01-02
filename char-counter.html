@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>글자수 세기 — 자소서·보고서 공백 포함·제외·바이트 실시간 카운터 | 모두닷</title>
+<meta name="description" content="자기소개서·보고서 글을 붙여넣으면 공백 포함·공백 제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 예상 읽기 시간과 목표 글자수 진행 바를 실시간으로 셉니다. 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta name="keywords" content="글자수세기, 글자수, 자소서글자수, 바이트계산, 글자수계산기, 공백제외글자수, EUC-KR, UTF-8바이트, 단어수세기, 글자수카운터, 보고서글자수, 자소서바이트, 이력서글자수">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/char-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="글자수 세기 — 자소서·보고서 공백 포함·제외·바이트 실시간 카운터 | 모두닷">
+<meta property="og:description" content="자기소개서·보고서 글을 붙여넣으면 공백 포함·공백 제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 예상 읽기 시간과 목표 글자수 진행 바를 실시간으로 셉니다. 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<meta property="og:url" content="https://calculator.modudot.com/char-counter.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="글자수 세기 — 자소서·보고서 공백 포함·제외·바이트 실시간 카운터 | 모두닷">
+<meta name="twitter:description" content="자기소개서·보고서 글을 붙여넣으면 공백 포함·공백 제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 예상 읽기 시간과 목표 글자수 진행 바를 실시간으로 셉니다. 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "글자수 세기 (자소서·보고서·바이트)",
+      "url": "https://calculator.modudot.com/char-counter.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "공백 포함·공백 제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 예상 읽기 시간과 목표 글자수 진행 바를 브라우저 안에서 실시간으로 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "생활·금융 간편계산기", "item": "https://calculator.modudot.com/" },
+        { "@type": "ListItem", "position": 2, "name": "글자수 세기", "item": "https://calculator.modudot.com/char-counter.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공백 포함과 공백 제외 글자수는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공백 포함은 띄어쓰기와 줄바꿈을 모두 글자로 세고, 공백 제외는 띄어쓰기·줄바꿈·탭을 빼고 셉니다. 자기소개서는 보통 '공백 포함 700자' 또는 '공백 제외 1,000자'처럼 기준을 정해 두므로, 지원하는 곳의 기준에 맞는 숫자를 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "EUC-KR 바이트는 어떻게 세나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "EUC-KR(한글 2바이트) 기준은 영문·숫자·기본 기호·공백·줄바꿈을 1바이트, 한글·한자·특수문자·이모지처럼 ASCII가 아닌 문자를 2바이트로 셉니다. 실제 EUC-KR·CP949 인코딩에서는 이모지처럼 표현할 수 없는 문자가 있어 결과가 조금 달라질 수 있으니, 정확한 제한이 있는 곳은 해당 기관의 글자수 계산기로 한 번 더 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "예상 읽기 시간은 어떤 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공백을 제외한 글자수를 분당 500자로 읽는다고 가정해 계산합니다. 발표 시간이나 낭독 시간이 아니라 눈으로 읽는 시간의 대략적인 참고치입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 글이 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 글자수 세기는 모든 계산을 이용자의 브라우저 안에서 자바스크립트로만 처리하며, 입력하거나 붙여넣은 글을 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 내용도 함께 사라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "문장 수와 단어 수는 정확한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "단어 수는 공백(띄어쓰기·줄바꿈)으로 구분한 덩어리 수이고, 문장 수는 마침표·물음표·느낌표·말줄임표 등 문장부호로 나눈 근사치입니다. 줄임말이나 인용문이 많으면 실제보다 적거나 많게 셀 수 있어 참고용으로 봐 주세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>글자수 세기</nav>
+      <h1>글자수 세기 (자소서·보고서·바이트)</h1>
+      <p class="sub">자기소개서·보고서·지원서 글을 붙여넣으면 공백 포함·공백 제외 글자수, UTF-8·EUC-KR(한글 2바이트) 바이트, 단어·줄·문장 수, 예상 읽기 시간과 목표 글자수 진행 바를 실시간으로 셉니다. 입력한 글은 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+      <div class="meta"><span>기준일 2026-12-31</span><span>브라우저 안에서만 계산 · 서버 전송 없음</span><span>공백 포함·제외 · UTF-8 · EUC-KR</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="char-counter-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">글 입력</h2>
+          <span class="hint">붙여넣어도 서버로 전송되지 않아요</span>
+        </div>
+        <div class="panel-body">
+          <form id="cc-form" novalidate>
+            <div class="field">
+              <label for="cc-text">글자수를 셀 글</label>
+              <textarea id="cc-text" name="text" rows="14" class="cc-textarea" placeholder="자기소개서, 보고서, 지원서에 쓸 글을 붙여넣거나 입력하세요. 입력한 내용은 이 브라우저 안에서만 처리되고 서버로 전송되지 않아요." aria-describedby="cc-status"></textarea>
+              <span class="help">입력할 때마다 오른쪽 결과가 바로 바뀝니다. 복사·지우기 버튼은 아래에 있습니다.</span>
+            </div>
+            <div class="cc-actions">
+              <button class="btn btn-primary" id="copy-btn" type="button">📋 복사</button>
+              <button class="btn btn-ghost" id="clear-btn" type="button">지우기</button>
+            </div>
+            <p class="cc-status" id="cc-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">글자수 결과</h2>
+            <span class="hint">입력하면 바로</span>
+          </div>
+          <div class="panel-body">
+            <div class="result-hero accent" id="cc-hero">
+              <p class="label">공백 포함 글자수</p>
+              <p class="value"><span id="cc-chars-with-space">0</span><small>자</small></p>
+              <p class="sub" id="cc-hero-sub">공백 제외 0자 · UTF-8 0바이트 · EUC-KR 0바이트</p>
+            </div>
+
+            <div class="cc-progress-block">
+              <div class="cc-progress-head">
+                <span>목표 글자수 진행</span>
+                <output id="cc-progress-text">공백 포함 0 / 700자 · 700자 남음 (0%)</output>
+              </div>
+              <div class="cc-controls">
+                <button type="button" class="cc-preset" data-target="500">500자</button>
+                <button type="button" class="cc-preset" data-target="700">700자</button>
+                <button type="button" class="cc-preset" data-target="1000">1000자</button>
+                <label for="target-chars">직접</label>
+                <input id="target-chars" name="targetChars" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="숫자 입력">
+                <label for="target-basis">기준</label>
+                <select id="target-basis" name="targetBasis">
+                  <option value="withSpace" selected>공백 포함</option>
+                  <option value="noSpace">공백 제외</option>
+                </select>
+              </div>
+              <div class="cc-bar" id="cc-bar" role="progressbar" aria-label="목표 글자수 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="cc-bar-fill" id="cc-bar-fill"></span>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <p class="k">공백 제외</p>
+                <p class="v" id="stat-no-space">0자</p>
+              </div>
+              <div class="stat">
+                <p class="k">UTF-8 바이트</p>
+                <p class="v" id="stat-utf8">0바이트</p>
+              </div>
+              <div class="stat">
+                <p class="k">EUC-KR (한글 2B) 바이트</p>
+                <p class="v" id="stat-euckr">0바이트</p>
+              </div>
+              <div class="stat">
+                <p class="k">단어 수</p>
+                <p class="v" id="stat-words">0개</p>
+              </div>
+              <div class="stat">
+                <p class="k">줄 수</p>
+                <p class="v" id="stat-lines">0줄</p>
+              </div>
+              <div class="stat">
+                <p class="k">문장 수</p>
+                <p class="v" id="stat-sentences">0문장</p>
+              </div>
+              <div class="stat">
+                <p class="k">예상 읽기 시간</p>
+                <p class="v" id="stat-reading">0초</p>
+              </div>
+            </div>
+
+            <h3 style="font-size:0.95rem;margin:18px 0 8px;">상세 내역</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <caption>글자수 · 바이트 · 단어·줄·문장 수 계산 내역</caption>
+                <thead>
+                  <tr><th>항목</th><th>값</th></tr>
+                </thead>
+                <tbody id="detail-body"></tbody>
+              </table>
+            </div>
+            <p class="note">계산은 브라우저 안에서만 이뤄지며 입력한 글은 어디로도 전송되지 않습니다. 글자수·바이트는 참고용이므로 지원 기관의 공식 글자수 기준을 함께 확인하세요.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="key-summary"><strong>💡 핵심 요약</strong> 공백 포함·공백 제외 글자수 · UTF-8 / EUC-KR(한글 2바이트) 바이트 · 단어·줄·문장 수 · 예상 읽기 시간 · 목표 글자수 진행 바 — 입력한 글은 브라우저 밖으로 나가지 않습니다</p>
+    <nav class="quick-chips" aria-label="함께 쓰면 좋은 계산기">
+      <h2 class="quick-chips-title">함께 쓰면 좋은 계산기</h2>
+      <div class="quick-chips-row">
+        <a class="quick-chip" href="./salary.html">연봉 실수령액 계산기</a>
+        <a class="quick-chip" href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a>
+        <a class="quick-chip" href="./annual-leave.html">연차 일수·연차수당 계산기</a>
+        <a class="quick-chip" href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Google AdSense Slot: 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="char-counter-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#count">글자수·바이트 세는 법</a>
+      <a href="#use">자소서·보고서 목표 글자수 활용</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <details class="deep-dive" id="deep-explain">
+      <summary><span class="dd-title">📘 계산 기준과 활용</span><span class="dd-sub">2개 절</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="count">글자수·바이트 세는 법</h2>
+        <div class="formula">
+          <code>공백 포함 글자수 = 띄어쓰기·줄바꿈을 포함한 모든 문자 수 (이모지 1개 = 1글자)</code><br>
+          <code>공백 제외 글자수 = 띄어쓰기·줄바꿈·탭을 뺀 문자 수</code><br>
+          <code>UTF-8 바이트 = 영문·숫자·기본 기호 1 + 한글 등 2바이트권 2 + 한글·한자 3 + 이모지 4</code><br>
+          <code>EUC-KR(한글 2바이트) = 영문·숫자·기본 기호·공백·줄바꿈 1 + 그 외 문자 2</code><br>
+          <code>단어 수 = 공백으로 구분한 덩어리 · 줄 수 = 줄바꿈으로 나눈 줄 · 문장 수 = . ! ? … 기준</code>
+        </div>
+        <p>자기소개서 글자수 제한은 보통 '공백 포함 700자' 또는 '공백 제외 1,000자'처럼 기준이 정해져 있습니다. 지원하는 곳이 어느 기준을 쓰는지 먼저 확인하고, 위의 목표 글자수에서 <strong>공백 포함</strong>과 <strong>공백 제외</strong> 중 맞는 기준을 골라 진행 바를 보세요. 목표를 넘으면 진행 바가 주황·빨강으로 바뀌고 초과 글자수를 알려줍니다.</p>
+        <p>UTF-8 바이트는 한글 한 글자에 3바이트를 씁니다. EUC-KR(CP949) 바이트는 한글 한 글자에 2바이트를 쓰므로, 예를 들어 '한글'은 글자수 2자·UTF-8 6바이트·EUC-KR 4바이트입니다. 예상 읽기 시간은 공백 제외 글자수를 분당 500자로 읽는다고 가정한 참고치입니다.</p>
+
+        <h2 id="use">자소서·보고서 목표 글자수 활용</h2>
+        <ul>
+          <li><strong>프리셋 버튼(500·700·1000자)</strong>을 누르거나 직접 목표 글자수를 입력하면 진행 바가 바로 바뀝니다.</li>
+          <li><strong>📋 복사</strong> 버튼으로 입력한 글을 그대로 클립보드에 담아 지원서·문서에 붙여넣을 수 있습니다.</li>
+          <li><strong>지우기</strong> 버튼으로 입력창과 결과를 한 번에 비웁니다. 입력한 글은 어디에도 저장되지 않습니다.</li>
+          <li>공백·줄바꿈 개수를 조금 줄여야 할 때는 공백 포함 글자수와 공백 제외 글자수의 차이를 확인하세요.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-caveat">
+      <summary><span class="dd-title">⚠️ 주의할 점·개인정보</span><span class="dd-sub">확인 필수</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="caveat">주의할 점</h2>
+        <ul>
+          <li><strong>참고용 계산</strong>입니다. 지원 기관·회사의 공식 글자수 기준(공백 포함/제외, 바이트 방식)이 우선합니다.</li>
+          <li><strong>EUC-KR 바이트는 근사치</strong>입니다. 이모지나 EUC-KR에 없는 문자는 2바이트로 셉니다. 실제 인코딩 결과와 다를 수 있습니다.</li>
+          <li><strong>문장 수는 문장부호 기준 근사치</strong>입니다. 마침표가 없는 제목·목록은 문장으로 세지 않거나 하나로 합쳐 셀 수 있습니다.</li>
+          <li><strong>예상 읽기 시간은 분당 500자(공백 제외)</strong> 기준입니다. 낭독·발표 시간과는 다릅니다.</li>
+        </ul>
+        <h2 id="privacy">입력한 글은 어디로 가나요?</h2>
+        <p>글자수 세기는 입력한 글을 <strong>서버로 전송하거나 저장하지 않습니다.</strong> 모든 계산은 이용자의 브라우저 안에서 자바스크립트로만 처리되고, 페이지를 닫으면 내용도 사라집니다. 다만 <strong>📋 복사</strong>를 누른 내용은 이용자의 클립보드에 남으니 공용 기기에서는 복사 후 지워 주세요.</p>
+        <h2 id="sources">참고 기준</h2>
+        <p class="small muted">UTF-8 바이트 계산은 유니코드 표준(UTF-8: 1~4바이트)을 따르고, EUC-KR(CP949)은 한글 음절·한자·특수문자에 2바이트를 쓰는 한국 산업표준 인코딩입니다.</p>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-faq">
+      <summary><span class="dd-title">❓ 자주 묻는 질문</span><span class="dd-sub">5개</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+              <details>
+                <summary>공백 포함과 공백 제외 글자수는 어떻게 다른가요?</summary>
+                <div><p>공백 포함은 띄어쓰기와 줄바꿈을 모두 글자로 세고, 공백 제외는 띄어쓰기·줄바꿈·탭을 빼고 셉니다. 자기소개서는 보통 '공백 포함 700자' 또는 '공백 제외 1,000자'처럼 기준을 정해 두므로, 지원하는 곳의 기준에 맞는 숫자를 확인하세요.</p></div>
+              </details>
+              <details>
+                <summary>EUC-KR 바이트는 어떻게 세나요?</summary>
+                <div><p>EUC-KR(한글 2바이트) 기준은 영문·숫자·기본 기호·공백·줄바꿈을 1바이트, 한글·한자·특수문자·이모지처럼 ASCII가 아닌 문자를 2바이트로 셉니다. 실제 EUC-KR·CP949 인코딩에서는 이모지처럼 표현할 수 없는 문자가 있어 결과가 조금 달라질 수 있으니, 정확한 제한이 있는 곳은 해당 기관의 글자수 계산기로 한 번 더 확인하세요.</p></div>
+              </details>
+              <details>
+                <summary>예상 읽기 시간은 어떤 기준인가요?</summary>
+                <div><p>공백을 제외한 글자수를 분당 500자로 읽는다고 가정해 계산합니다. 발표 시간이나 낭독 시간이 아니라 눈으로 읽는 시간의 대략적인 참고치입니다.</p></div>
+              </details>
+              <details>
+                <summary>입력한 글이 서버로 전송되나요?</summary>
+                <div><p>아니요. 글자수 세기는 모든 계산을 이용자의 브라우저 안에서 자바스크립트로만 처리하며, 입력하거나 붙여넣은 글을 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 내용도 함께 사라집니다.</p></div>
+              </details>
+              <details>
+                <summary>문장 수와 단어 수는 정확한가요?</summary>
+                <div><p>단어 수는 공백(띄어쓰기·줄바꿈)으로 구분한 덩어리 수이고, 문장 수는 마침표·물음표·느낌표·말줄임표 등 문장부호로 나눈 근사치입니다. 줄임말이나 인용문이 많으면 실제보다 적거나 많게 셀 수 있어 참고용으로 봐 주세요.</p></div>
+              </details>
+        </div>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:28px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">함께 쓰면 좋은 도구</h2>
+      <p class="small muted">보고서·서류 작업을 이어서 할 때 쓸 수 있는 모두닷 도구입니다.</p>
+      <div class="related">
+        <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+        <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+        <a href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2026-12-31</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./assets/char-counter.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

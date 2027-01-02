@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>급여명세서 역검증기 — 국민연금·건강보험·소득세 대조 (2027) | 모두닷</title>
+<meta name="description" content="월 급여·비과세·부양가족을 넣고 급여명세서의 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세와 주휴·연장·야간수당을 입력하면 2027년 공식 요율 예상액과 항목별로 대조합니다.">
+<meta name="keywords" content="급여명세서, 급여명세서 역검증, 급여명세서 확인, 4대보험 계산기, 국민연금 공제, 건강보험료 계산, 고용보험 공제, 소득세 원천징수, 급여 공제 항목, 과다 공제, 급여명세서 검증, 주휴수당, 연장수당, 야간수당">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/payslip-check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="급여명세서 역검증기 — 국민연금·건강보험·소득세 대조 (2027) | 모두닷">
+<meta property="og:description" content="월 급여·비과세·부양가족을 넣고 급여명세서의 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세와 주휴·연장·야간수당을 입력하면 2027년 공식 요율 예상액과 항목별로 대조합니다.">
+<meta property="og:url" content="https://calculator.modudot.com/payslip-check.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="급여명세서 역검증기 — 국민연금·건강보험·소득세 대조 (2027) | 모두닷">
+<meta name="twitter:description" content="월 급여·비과세·부양가족을 넣고 급여명세서의 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세와 주휴·연장·야간수당을 입력하면 2027년 공식 요율 예상액과 항목별로 대조합니다.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "급여명세서 역검증기",
+      "url": "https://calculator.modudot.com/payslip-check.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "월 급여·비과세·부양가족과 실제 급여명세서의 4대보험·소득세·지방소득세·수당을 입력하면 2027·2026년 공식 요율 예상액과 항목별로 대조합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·금융 간편계산기",
+          "item": "https://calculator.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "급여명세서 역검증기",
+          "item": "https://calculator.modudot.com/payslip-check.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "급여명세서 역검증기는 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월 급여(또는 시급×근로시간)·비과세·부양가족 수를 넣고, 실제 급여명세서에 찍힌 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세와 주휴·연장·야간수당을 입력하면 항목별 예상액과 명세서 금액을 나란히 비교합니다. 차이가 허용 오차를 넘으면 '확인 필요'로 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예상 공제액은 어떤 기준으로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 기준 국민연금은 총 10%(근로자 5%), 건강보험은 총 7.19%(근로자 3.595%), 장기요양은 건강보험료의 13.90%, 고용보험 실업급여분은 총 2.0%(근로자 1.0%)를 적용합니다. 2026년 기준을 고르면 국민연금 9.5%(근로자 4.75%), 고용보험 0.9%로 계산합니다. 소득세는 연간 근로소득세를 12개월로 나눈 근사치입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "명세서와 예상액이 다르면 무조건 잘못 공제한 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 비과세 범위(식대 등), 수당 포함 여부, 부양가족 수, 원천징수 비율(80%·100%·120%), 회사 정산 방식과 간이세액표에 따라 달라질 수 있습니다. 이 결과는 참고용 대조이며 법적·노무적 판단이 아니므로 차이가 크면 급여 담당자에게 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "야간수당은 왜 0.5배만 대조하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "근로기준법 제56조의 야간근로(22:00~06:00) 가산은 0.5배입니다. 야간에 일한 기본 임금(1배)은 기본급이나 연장·휴일수당에 포함되므로, 이 계산기는 야간 가산 0.5배분만 대조합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당은 어떻게 예상하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 소정근로시간이 15시간 이상이고 개근하면 주휴수당 = 시급 × 주휴시간입니다. 주휴시간은 주 근무시간 ÷ 5로 최대 8시간이며, 월 근로시간 209시간이면 주휴 8시간이 적용됩니다. 근무 형태가 다르면 계산된 예상액과 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년에는 국민연금이 총 10%(근로자 5%)로 오르고 고용보험 실업급여분도 총 2.0%(근로자 1.0%)로 인상됩니다. 건강보험료율 7.19%와 장기요양 13.90%는 2026·2027년이 같습니다. 기준 연도를 2026년으로 바꾸면 이전 요율로 대조할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>급여명세서 역검증기</nav>
+      <h1>급여명세서 역검증기</h1>
+      <p class="sub">월 급여(또는 시급×근로시간)·비과세·부양가족을 넣고 <strong>실제 급여명세서의 4대보험·소득세·지방소득세·수당</strong>을 입력하면 2027년(또는 2026년) 공식 요율 예상액과 항목별로 대조합니다. 결과는 참고용이며 법적 판단이 아닙니다.</p>
+      <div class="meta"><span>기준일 2027-01-01</span><span>2027·2026 요율 선택</span><span>100% 브라우저 계산</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 급여명세서 역검증기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="payslip-check-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">급여 조건과 명세서 금액</h2>
+          <span class="hint">입력하면 바로 대조합니다</span>
+        </div>
+        <div class="panel-body">
+          <form id="payslip-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <span class="field-label">기준 연도</span>
+                <div class="segmented" role="radiogroup" aria-label="기준 연도">
+                  <label><input type="radio" name="year" value="2027" checked><span>2027년 요율</span></label>
+                  <label><input type="radio" name="year" value="2026"><span>2026년 요율</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">급여 입력 방식</span>
+                <div class="segmented" role="radiogroup" aria-label="급여 입력 방식">
+                  <label><input type="radio" name="payMode" value="monthly" checked><span>월 급여 직접</span></label>
+                  <label><input type="radio" name="payMode" value="hourly"><span>시급 × 근로시간</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="monthly-field">
+                <label for="monthly-gross">월 급여 (세전 지급 합계)</label>
+                <div class="input-unit">
+                  <input id="monthly-gross" name="monthlyGross" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">명세서 지급 합계에서 비과세를 뺀 과세 대상으로 보험료를 계산합니다.</span>
+              </div>
+              <div class="field">
+                <label for="hourly-wage">통상시급 (수당 대조용 · 비우면 월급 ÷ 근로시간)</label>
+                <div class="input-unit">
+                  <input id="hourly-wage" name="hourlyWage" type="text" inputmode="numeric" data-won-input value="" placeholder="예: 10,700" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">시급 모드에서는 월 급여 = 시급 × 근로시간 + 주휴·연장·야간수당입니다.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="monthly-hours">월 근로시간</label>
+                <div class="input-unit">
+                  <input id="monthly-hours" name="monthlyHours" type="number" min="1" max="400" step="1" value="209" inputmode="numeric">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">주 40시간 기준 월 소정근로시간은 209시간입니다.</span>
+              </div>
+              <div class="field">
+                <label for="nontaxable">비과세 월액 (식대 등)</label>
+                <div class="input-unit">
+                  <input id="nontaxable" name="nontaxable" type="text" inputmode="numeric" data-won-input value="200,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">월 20만 원까지 비과세 식대를 받는 경우가 많습니다.</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="dependents">부양가족 수 (본인 제외)</label>
+                <input id="dependents" name="dependents" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="숫자 입력">
+                <span class="help">소득세 계산의 기본공제 인원(배우자·자녀·부모 등)입니다.</span>
+              </div>
+              <div class="field">
+                <label for="children">자녀 수 (자녀세액공제)</label>
+                <input id="children" name="children" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+                <span class="help">1명 25만 원 · 2명 55만 원 · 3명 이상 55만 원 + 1명당 40만 원.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="withholding-rate">원천징수 비율 (간이세액표 대비)</label>
+              <select id="withholding-rate" name="withholdingRate">
+                <option value="80">80% — 적게 떼고 연말정산에서 더 냄</option>
+                <option value="100" selected>100% — 표준</option>
+                <option value="120">120% — 많이 떼고 연말정산에서 돌려받음</option>
+              </select>
+            </div>
+
+            <h3 class="yec-h3">실제 급여명세서 — 공제액 (비우면 건너뜀)</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-pension">국민연금</label>
+                <div class="input-unit">
+                  <input id="actual-pension" name="actualPension" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="actual-health">건강보험</label>
+                <div class="input-unit">
+                  <input id="actual-health" name="actualHealth" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-ltc">장기요양보험</label>
+                <div class="input-unit">
+                  <input id="actual-ltc" name="actualLtc" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="actual-employment">고용보험</label>
+                <div class="input-unit">
+                  <input id="actual-employment" name="actualEmployment" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-income-tax">소득세 (근로소득세)</label>
+                <div class="input-unit">
+                  <input id="actual-income-tax" name="actualIncomeTax" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="actual-local-tax">지방소득세</label>
+                <div class="input-unit">
+                  <input id="actual-local-tax" name="actualLocalTax" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <p class="help" style="margin-top:-4px;">실제 급여명세서에 적힌 공제액을 그대로 옮겨 적으면 예상 공제액과 대조해 과다·과소 공제를 찾아 드립니다. 비워 둔 항목은 건너뜁니다.</p>
+
+            <h3 class="yec-h3">실제 급여명세서 — 지급 수당 (선택)</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-holiday">주휴수당</label>
+                <div class="input-unit">
+                  <input id="actual-holiday" name="actualHoliday" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">시급 × 주휴시간(주 근무시간 ÷ 5, 최대 8시간)</span>
+              </div>
+              <div class="field">
+                <label for="overtime-hours">연장근로 시간 (월)</label>
+                <div class="input-unit">
+                  <input id="overtime-hours" name="overtimeHours" type="number" min="0" max="300" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">예상 연장수당 = 시급 × 시간 × 1.5</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-overtime">연장수당</label>
+                <div class="input-unit">
+                  <input id="actual-overtime" name="actualOvertime" type="text" inputmode="numeric" data-won-input value="" placeholder="명세서 금액" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="night-hours">야간근로 시간 (월 · 22:00~06:00)</label>
+                <div class="input-unit">
+                  <input id="night-hours" name="nightHours" type="number" min="0" max="300" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">예상 야간 가산 = 시급 × 시간 × 0.5</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="actual-night">야간수당 (가산 0.5배분만)</label>
+                <div class="input-unit">
+                  <input id="actual-night" name="actualNight" type="text" inputmode="numeric" data-won-input value="" placeholder="명세서 금액" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">기본 임금·연장 가산은 연장수당에 포함되므로 야간 가산분만 입력하세요.</span>
+              </div>
+              <div class="field">
+                <span class="field-label">예시로 넣어 보기</span>
+                <div class="ot-examples-row">
+                  <button type="button" class="quick-chip ps-chip" data-ps-preset="normal">정상 예시</button>
+                  <button type="button" class="quick-chip ps-chip" data-ps-preset="over">과다 공제 예시</button>
+                  <button type="button" class="quick-chip ps-chip" data-ps-preset="hourly">시급 10,700원</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-block" id="reset-btn" type="button">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">역검증 결과</h2>
+            <span class="hint" id="section-badge">2027년 요율 · 월 급여 기준</span>
+          </div>
+          <div class="panel-body">
+            <div class="verdict" id="verdict-card">
+              <p class="verdict-title" id="verdict-title">급여 조건을 입력해 주세요</p>
+              <p class="verdict-sub" id="verdict-sub"></p>
+            </div>
+
+            <div class="result-hero accent" id="hero">
+              <p class="label">예상 월 실수령액 (세전 급여 − 예상 공제)</p>
+              <p class="value"><span id="hero-value">0</span><small>원</small></p>
+              <p class="sub" id="hero-sub"></p>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <p class="k">예상 4대보험 합계</p>
+                <p class="v"><span id="stat-insurance">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">예상 소득세+지방소득세</p>
+                <p class="v"><span id="stat-tax">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">예상 공제 합계</p>
+                <p class="v"><span id="stat-deduction">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">판정 (일치·확인·미입력)</p>
+                <p class="v" id="stat-count">0·0·0</p>
+              </div>
+            </div>
+
+            <h3 class="yec-h3">항목별 예상액 vs 명세서</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <caption>공식 요율 예상액과 실제 급여명세서 항목별 대조</caption>
+                <thead><tr><th>항목</th><th>예상액</th><th>명세서</th><th>차액</th><th>판정</th></tr></thead>
+                <tbody id="compare-body"></tbody>
+              </table>
+            </div>
+
+            <p class="note" id="result-note"></p>
+            <div id="tips"></div>
+            <p class="note">이 결과는 참고용 대조이며 법적·노무적 판단이 아닙니다. 실제 급여는 회사 규정·취업규칙·간이세액표·원천징수 비율에 따라 달라질 수 있습니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="key-summary"><strong>💡 핵심 요약</strong> 2027년 국민연금 근로자 5% · 건강보험 3.595% · 장기요양 건강보험료의 13.90% · 고용보험 1.0% · 소득세는 연간 근로소득세 ÷ 12 근사치 · 항목별 차이를 신호등으로 표시</p>
+    <nav class="quick-chips" aria-label="함께 쓰면 좋은 계산기">
+      <h2 class="quick-chips-title">함께 쓰면 좋은 계산기</h2>
+      <div class="quick-chips-row">
+        <a class="quick-chip" href="./salary.html">연봉 실수령액 계산기</a>
+        <a class="quick-chip" href="./salary-table.html">연봉별 실수령액 표</a>
+        <a class="quick-chip" href="./overtime-pay.html">연장·야간·휴일수당 계산기</a>
+        <a class="quick-chip" href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a>
+        <a class="quick-chip" href="./guide-payslip-check.html">4대보험·세금 대조 가이드</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Google AdSense Slot: 급여명세서 역검증기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="payslip-check-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#rates">2027·2026 요율표</a>
+      <a href="#formula">예상액 계산식</a>
+      <a href="#allowance">수당 대조 기준</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <details class="deep-dive" id="deep-explain">
+      <summary><span class="dd-title">📘 계산 원리와 기준</span><span class="dd-sub">3개 절</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="rates">2027년·2026년 4대보험 근로자 부담 요율</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>급여명세서 역검증에 적용하는 4대보험 요율 (근로자 부담)</caption>
+            <thead><tr><th>항목</th><th>2027년</th><th>2026년</th><th>계산 기준</th></tr></thead>
+            <tbody>
+              <tr><td>국민연금</td><td class="em">5% (총 10%)</td><td>4.75% (총 9.5%)</td><td>기준소득월액(과세월급 천 원 미만 버림, 41만~659만 원) × 요율, 10원 미만 절사</td></tr>
+              <tr><td>건강보험</td><td class="em">3.595% (총 7.19%)</td><td>3.595% (총 7.19%)</td><td>과세월급 × 요율, 10원 미만 절사(하한 20,160원의 절반)</td></tr>
+              <tr><td>장기요양보험</td><td class="em">건강보험료의 13.90%</td><td>소득 대비 0.9448%</td><td>건강보험료 × 비율, 원 미만 절사</td></tr>
+              <tr><td>고용보험(실업급여분)</td><td class="em">1.0% (총 2.0%)</td><td>0.9% (총 1.8%)</td><td>과세월급 × 요율, 10원 미만 절사</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>요율은 국가법령정보센터와 보건복지부·고용노동부 고시를 바탕으로 계산기에 반영했습니다. 2027년 국민연금은 연금개혁에 따라 총 10%(근로자 5%)로 오르고, 고용보험 실업급여분도 총 2.0%(근로자 1.0%)가 적용됩니다.</p>
+
+        <h2 id="formula">예상 공제액과 실수령액 계산식</h2>
+        <div class="formula">
+          <code>과세 월급 = 월 급여(세전 지급 합계) − 비과세 월액</code><br>
+          <code>국민연금 = 기준소득월액 × 근로자 요율 (10원 미만 절사)</code><br>
+          <code>건강보험 = 과세 월급 × 3.595% · 장기요양 = 건강보험료 × 13.90%</code><br>
+          <code>고용보험 = 과세 월급 × 1.0%</code><br>
+          <code>소득세 = 연간 근로소득세(근로소득공제·기본공제·연금보험료공제·세액공제 반영) ÷ 12</code><br>
+          <code>지방소득세 = 소득세 × 10%</code>
+        </div>
+        <p>예를 들어 월 급여 3,500,000원, 비과세 200,000원, 부양가족 1명(2027년 기준)이면 과세 월급은 3,300,000원이고 국민연금 165,000원, 건강보험 118,630원, 장기요양 16,489원, 고용보험 33,000원, 소득세 약 119,770원, 지방소득세 약 11,970원으로 예상됩니다. 예상 실수령액은 약 3,035,141원입니다.</p>
+
+        <h2 id="allowance">수당 대조 기준 — 주휴·연장·야간</h2>
+        <div class="formula">
+          <code>주휴수당 = 시급 × 주휴시간(주 근무시간 ÷ 5, 최대 8시간)</code><br>
+          <code>연장수당 = 시급 × 연장시간 × 1.5</code><br>
+          <code>야간수당(가산분) = 시급 × 야간시간 × 0.5</code>
+        </div>
+        <p>주휴수당은 주 소정근로시간이 15시간 이상이고 개근했을 때 발생합니다. 월 근로시간 209시간이면 주 근무시간은 약 48.1시간으로 주휴시간은 최대 8시간이 적용됩니다. 야간근로(22:00~06:00)는 가산 0.5배분만 대조하며, 기본 임금과 연장 가산은 연장수당 또는 기본급에 포함된 것으로 봅니다.</p>
+        <p class="small muted">근거: <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 근로기준법·국민연금법·고용보험법</a>, <a href="https://www.nts.go.kr/" target="_blank" rel="noopener noreferrer">국세청 — 근로소득 간이세액표</a>, <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부 — 근로기준법 제56조 가산수당</a></p>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-caveat">
+      <summary><span class="dd-title">⚠️ 주의할 점·공식 출처</span><span class="dd-sub">확인 필수</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="caveat">주의할 점</h2>
+        <ul>
+          <li><strong>참고용 대조입니다.</strong> 이 계산기는 급여명세서의 공제·지급이 공식 요율 범위 안에 있는지 빠르게 살펴보는 도구이며, 법적·노무적 판단이나 회사의 회계 처리를 대신하지 않습니다.</li>
+          <li><strong>소득세는 근사치입니다.</strong> 간이세액표는 회사가 입력한 공제대상 가족 수·원천징수 비율(80%·100%·120%)·비과세 항목에 따라 달라집니다. 이 계산기는 소득세·지방소득세에 ±10% 허용 오차를 두고 대조합니다.</li>
+          <li><strong>4대보험은 10원 단위 절사와 하한</strong>을 반영했지만, 회사의 보수월액 신고·정산 방식에 따라 몇 십 원 차이가 날 수 있습니다.</li>
+          <li><strong>연장·야간시간을 입력하지 않으면</strong> 해당 수당은 예상액을 만들 수 없어 '미입력'으로 두고 대조하지 않습니다.</li>
+          <li><strong>차이가 확인되면</strong> 급여 담당자에게 명세서와 계산 근거를 요청해 확인하세요. 필요하면 고용노동부 상담(1350)이나 공인노무사에게 문의할 수 있습니다.</li>
+        </ul>
+        <h2 id="sources">공식 출처로 확인하기</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 근로기준법·국민연금법·고용보험법·소득세법</a></li>
+          <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener noreferrer">국세청 — 근로소득 간이세액표·원천징수 안내</a></li>
+          <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부 — 근로조건·임금·가산수당 안내</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-faq">
+      <summary><span class="dd-title">❓ 자주 묻는 질문</span><span class="dd-sub">6개</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>급여명세서 역검증기는 어떻게 쓰나요?</summary>
+            <div><p>월 급여(또는 시급×근로시간)·비과세·부양가족 수를 넣고, 실제 급여명세서에 찍힌 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세와 주휴·연장·야간수당을 입력하면 항목별 예상액과 명세서 금액을 나란히 비교합니다. 차이가 허용 오차를 넘으면 '확인 필요'로 표시합니다.</p></div>
+          </details>
+          <details>
+            <summary>예상 공제액은 어떤 기준으로 계산하나요?</summary>
+            <div><p>2027년 기준 국민연금은 총 10%(근로자 5%), 건강보험은 총 7.19%(근로자 3.595%), 장기요양은 건강보험료의 13.90%, 고용보험 실업급여분은 총 2.0%(근로자 1.0%)를 적용합니다. 2026년 기준을 고르면 국민연금 9.5%(근로자 4.75%), 고용보험 0.9%로 계산합니다. 소득세는 연간 근로소득세를 12개월로 나눈 근사치입니다.</p></div>
+          </details>
+          <details>
+            <summary>명세서와 예상액이 다르면 무조건 잘못 공제한 건가요?</summary>
+            <div><p>아닙니다. 비과세 범위(식대 등), 수당 포함 여부, 부양가족 수, 원천징수 비율(80%·100%·120%), 회사 정산 방식과 간이세액표에 따라 달라질 수 있습니다. 이 결과는 참고용 대조이며 법적·노무적 판단이 아니므로 차이가 크면 급여 담당자에게 확인하세요.</p></div>
+          </details>
+          <details>
+            <summary>야간수당은 왜 0.5배만 대조하나요?</summary>
+            <div><p>근로기준법 제56조의 야간근로(22:00~06:00) 가산은 0.5배입니다. 야간에 일한 기본 임금(1배)은 기본급이나 연장·휴일수당에 포함되므로, 이 계산기는 야간 가산 0.5배분만 대조합니다.</p></div>
+          </details>
+          <details>
+            <summary>주휴수당은 어떻게 예상하나요?</summary>
+            <div><p>주 소정근로시간이 15시간 이상이고 개근하면 주휴수당 = 시급 × 주휴시간입니다. 주휴시간은 주 근무시간 ÷ 5로 최대 8시간이며, 월 근로시간 209시간이면 주휴 8시간이 적용됩니다. 근무 형태가 다르면 계산된 예상액과 차이가 날 수 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>2026년과 2027년은 무엇이 다른가요?</summary>
+            <div><p>2027년에는 국민연금이 총 10%(근로자 5%)로 오르고 고용보험 실업급여분도 총 2.0%(근로자 1.0%)로 인상됩니다. 건강보험료율 7.19%와 장기요양 13.90%는 2026·2027년이 같습니다. 기준 연도를 2026년으로 바꾸면 이전 요율로 대조할 수 있습니다.</p></div>
+          </details>
+        </div>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:16px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">이 계산기와 함께 보기</h2>
+      <div class="related">
+        <a href="./salary.html">연봉 실수령액 계산기</a>
+        <a href="./salary-table.html">연봉별 실수령액 표</a>
+        <a href="./overtime-pay.html">연장·야간·휴일수당 계산기</a>
+        <a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a>
+        <a href="./guide-salary.html">연봉 실수령액 가이드</a>
+        <a href="./guide-payslip-check.html">급여명세서 4대보험·세금 확인 가이드</a>
+        </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2026-12-31</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./assets/payslip-check.js?v=32"></script>
+<script src="./assets/share-result.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

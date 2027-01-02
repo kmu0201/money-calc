@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>연장·야간·휴일근로수당 계산기 — 1.5배·0.5배·2배 가산 (2027) | 모두닷</title>
+<meta name="description" content="통상시급 또는 월급(÷209)과 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 가산, 휴일 8시간 이내 1.5배·초과 2배, 5인 미만 구분, 2027년 설날 연휴(2/6~2/8) 예시.">
+<meta name="keywords" content="연장근로수당, 야간근로수당, 휴일근로수당, 가산수당계산기, 연장수당계산, 휴일수당, 1.5배, 2배, 통상시급, 209시간, 근로기준법56조, 설날연휴, 2027설날">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://calculator.modudot.com/overtime-pay.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="연장·야간·휴일근로수당 계산기 — 1.5배·0.5배·2배 가산 (2027) | 모두닷">
+<meta property="og:description" content="통상시급 또는 월급(÷209)과 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 가산, 휴일 8시간 이내 1.5배·초과 2배, 5인 미만 구분, 2027년 설날 연휴(2/6~2/8) 예시.">
+<meta property="og:url" content="https://calculator.modudot.com/overtime-pay.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="연장·야간·휴일근로수당 계산기 — 1.5배·0.5배·2배 가산 (2027) | 모두닷">
+<meta name="twitter:description" content="통상시급 또는 월급(÷209)과 연장·야간·휴일근로 시간을 넣으면 근로기준법 제56조 가산수당을 계산합니다. 연장 1.5배, 야간 0.5배 가산, 휴일 8시간 이내 1.5배·초과 2배, 5인 미만 구분, 2027년 설날 연휴(2/6~2/8) 예시.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=32">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연장·야간·휴일근로수당 계산기",
+      "url": "https://calculator.modudot.com/overtime-pay.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "통상시급(또는 월급 ÷ 209)과 연장·야간·휴일근로 시간으로 근로기준법 제56조 가산수당(1.5배·0.5배·2배)을 계산합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·금융 간편계산기",
+          "item": "https://calculator.modudot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "연장·야간·휴일근로수당 계산기",
+          "item": "https://calculator.modudot.com/overtime-pay.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연장·야간·휴일근로수당은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상시 5인 이상 사업장은 연장근로(1일 8시간·1주 40시간 초과) 1.5배, 야간근로(22:00~06:00) 0.5배 가산, 휴일근로 8시간 이내 1.5배·8시간 초과 2배를 적용합니다(근로기준법 제56조). 이 계산기는 통상시급과 시간을 넣으면 항목별 금액과 총액을 보여줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "통상시급은 어떻게 구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월급제 근로자의 통상시급은 월 통상임금을 209시간(주 40시간 + 유급 주휴 8시간, 4.345주)으로 나눈 금액입니다. 이 계산기에서 월 통상임금을 넣으면 자동으로 209시간으로 나누어 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "야간근로가 연장·휴일과 겹치면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가산율은 중첩됩니다. 예를 들어 휴일 22:00~06:00에 근무하면 휴일근로 가산(8시간 이내 1.5배)에 야간 가산 0.5배가 더해져 시간당 2배가 됩니다. 이 계산기는 야간 시간을 별도 항목으로 받아 0.5배 가산만 더합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장도 가산수당을 줘야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상시 근로자 5인 미만 사업장에는 근로기준법 제56조의 연장·야간·휴일 가산수당 규정이 적용되지 않습니다. 다만 근로한 시간에 대한 기본 임금(1배)은 지급해야 하고, 최저임금·주휴수당·연차 유급휴가는 적용됩니다. 계산기에서 5인 미만을 고르면 가산 없이 1배로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 설날 연휴에 일하면 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 설날은 2월 7일(일)이고 설 연휴는 2월 6일(토)~2월 8일(월), 대체공휴일은 2월 9일(화)입니다. 상시 5인 이상 사업장의 휴일근로는 8시간 이내 1.5배, 8시간 초과분은 2배입니다. 위 예시 칩으로 설날 연휴 근무를 바로 넣어 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "휴일근로 시간도 주 40시간 초과 연장근로에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "휴일근로는 주 40시간 초과 여부와 따로 계산하는 것이 일반적입니다. 이 계산기는 휴일근로 시간을 휴일 항목(8시간 이내 1.5배, 초과 2배)으로 계산하고, 연장근로 시간은 별도 항목으로 받습니다. 회사 취업규칙과 근로계약에 따라 달라질 수 있으니 급여 담당자에게 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="앱 설치"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/" aria-current="page">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guides.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="계산기 메뉴 열기" aria-expanded="false" aria-controls="calc-menu"><span aria-hidden="true"></span></button>
+      <div class="nav-more">
+        <div class="nav-more-menu" id="calc-menu" hidden>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🏠 대출 · 부동산 <span class="nav-group-count">7</span></p>
+            <div class="nav-more-links">
+              <a href="./loan.html">대출 이자</a>
+              <a href="./dsr.html">스트레스 DSR·주담대 한도</a>
+              <a href="./realestate-tax.html">부동산 취득세·중개보수</a>
+              <a href="./subscription-score.html">주택청약 가점</a>
+              <a href="./electricity-bill.html">전기요금 누진세</a>
+              <a href="./jeonse.html">전세·월세</a>
+              <a href="./refinance.html">대환</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧾 세금 · 투자 <span class="nav-group-count">9</span></p>
+            <div class="nav-more-links">
+              <a href="./yearend-card.html">연말정산 카드 25% 황금비율</a>
+              <a href="./rent-deduction.html">월세 세액공제</a>
+              <a href="./yearend-checklist.html">연말정산 누락 서류</a>
+              <a href="./gift-tax.html">증여세</a>
+              <a href="./freelance-tax.html">프리랜서 원천징수 3.3%·2.2%</a>
+              <a href="./isa-tax-compare.html">ISA 절세</a>
+              <a href="./card.html">연말정산 카드 소득공제</a>
+              <a href="./overseas-stock-tax.html">해외주식 양도소득세</a>
+              <a href="./duty-calc.html">해외직구 관세·부가세</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">💼 급여 · 직장 <span class="nav-group-count">10</span></p>
+            <div class="nav-more-links">
+              <a href="./salary.html">연봉 실수령액</a>
+              <a href="./salary-table.html">연봉별 실수령액 표</a>
+              <a href="./payslip-check.html">급여명세서 역검증</a>
+              <a href="./weekly-holiday-pay.html">주휴수당·최저임금</a>
+              <a href="./severance.html">퇴직금</a>
+              <a href="./unemployment.html">실업급여</a>
+              <a href="./annual-leave.html">연차·연차수당</a>
+              <a href="./overtime-pay.html">연장·야간·휴일수당</a>
+              <a href="./severance-irp-compare.html">퇴직금 vs IRP 연금</a>
+              <a href="./report.html">내 상황 한 장 리포트</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🧮 생활 기본 <span class="nav-group-count">6</span></p>
+            <div class="nav-more-links">
+              <a href="./date-calc.html">만나이·D-Day·날짜</a>
+              <a href="./percent.html">퍼센트·증감률·할인</a>
+              <a href="./vat.html">부가세(VAT)</a>
+              <a href="./unit-convert.html">평수·단위 변환</a>
+              <a href="./bmi.html">BMI·칼로리</a>
+              <a href="./gpa.html">학점(GPA)</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">📝 문서 · 글쓰기 <span class="nav-group-count">1</span></p>
+            <div class="nav-more-links">
+              <a href="./char-counter.html">글자수 세기</a>
+            </div>
+          </div>
+          <div class="nav-more-group">
+            <p class="nav-more-title">🚗 자동차 <span class="nav-group-count">2</span></p>
+            <div class="nav-more-links">
+              <a href="./car-finance-compare.html">할부·리스·장기렌트 비교</a>
+              <a href="./car.html">자동차 취득세·유지비</a>
+            </div>
+          </div>
+          <div class="nav-more-links-extra">
+            <a href="./guides.html">가이드</a>
+            <a href="https://modudot.com/about">소개</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">생활·금융 간편계산기</a><span>›</span>연장·야간·휴일근로수당 계산기</nav>
+      <h1>연장·야간·휴일근로수당 계산기</h1>
+      <p class="sub">통상시급이나 월 통상임금(÷209)을 넣고 연장·야간·휴일근로 시간을 입력하면 <strong>근로기준법 제56조 가산수당</strong>을 항목별로 계산합니다. 5인 이상·미만 사업장을 구분하고, 2027년 설날 연휴(2/6~2/8) 예시를 바로 넣어 볼 수 있습니다.</p>
+      <div class="meta"><span>기준일 2027-01-01</span><span>근로기준법 제56조</span><span>5인 이상·미만 구분</span></div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Slot: 계산기 상단 (제목 아래, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="overtime-pay-top" aria-hidden="true"></div></div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">임금·근로시간 조건</h2>
+          <span class="hint">입력하면 바로 계산됩니다</span>
+        </div>
+        <div class="panel-body">
+          <form id="overtime-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="wage-mode">시급 기준</label>
+                <select id="wage-mode" name="wageMode">
+                  <option value="hourly" selected>시급을 직접 입력</option>
+                  <option value="monthly">월 통상임금 ÷ 209시간으로 계산</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="five-more">사업장 규모</label>
+                <select id="five-more" name="fiveMore">
+                  <option value="yes" selected>상시 5인 이상 — 가산수당 적용</option>
+                  <option value="no">상시 5인 미만 — 가산수당 미적용</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hourly-wage">통상시급 (시급 직접 입력)</label>
+                <div class="input-unit">
+                  <input id="hourly-wage" name="hourlyWage" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">근로계약서의 통상시급. 휴게시간을 뺀 시급입니다.</span>
+              </div>
+              <div class="field">
+                <label for="monthly-wage">월 통상임금 (월급 → 시급 자동)</label>
+                <div class="input-unit">
+                  <input id="monthly-wage" name="monthlyWage" type="text" inputmode="numeric" data-won-input autocomplete="off" placeholder="금액 입력">
+                  <span class="unit">원</span>
+                </div>
+                <span class="help">월 통상임금 ÷ 209시간 = 통상시급 (2,508,000원 → 12,000원)</span>
+              </div>
+            </div>
+
+            <h3 class="yec-h3">가산 대상 근로시간</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="overtime-hours">연장근로 (1일 8시간·주 40시간 초과)</label>
+                <div class="input-unit">
+                  <input id="overtime-hours" name="overtimeHours" type="number" min="0" max="200" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">5인 이상 1.5배 (1.0 + 가산 0.5)</span>
+              </div>
+              <div class="field">
+                <label for="night-hours">야간근로 (22:00~06:00)</label>
+                <div class="input-unit">
+                  <input id="night-hours" name="nightHours" type="number" min="0" max="200" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">5인 이상 가산 0.5배만 추가 (기본 임금은 연장·휴일 항목에 포함)</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="holiday-8">휴일근로 — 8시간 이내</label>
+                <div class="input-unit">
+                  <input id="holiday-8" name="holidayHours8" type="number" min="0" max="24" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">5인 이상 1.5배 (1.0 + 가산 0.5)</span>
+              </div>
+              <div class="field">
+                <label for="holiday-over">휴일근로 — 8시간 초과</label>
+                <div class="input-unit">
+                  <input id="holiday-over" name="holidayHoursOver" type="number" min="0" max="24" step="0.5" value="0" inputmode="decimal">
+                  <span class="unit">시간</span>
+                </div>
+                <span class="help">5인 이상 2.0배 (1.0 + 가산 1.0)</span>
+              </div>
+            </div>
+
+            <div class="ot-examples" aria-label="예시 조건 넣기">
+              <p class="ot-examples-title">예시로 넣어 보기</p>
+              <div class="ot-examples-row">
+                <button type="button" class="quick-chip ot-chip" data-ot-hourly="12000" data-ot-monthly="2508000" data-ot-ot="0" data-ot-night="0" data-ot-h8="8" data-ot-hover="0">2027 설날 연휴 휴일 8시간</button>
+                <button type="button" class="quick-chip ot-chip" data-ot-hourly="12000" data-ot-monthly="2508000" data-ot-ot="0" data-ot-night="0" data-ot-h8="8" data-ot-hover="2">설날 휴일 10시간 (8h 초과 2h)</button>
+                <button type="button" class="quick-chip ot-chip" data-ot-hourly="12000" data-ot-monthly="2508000" data-ot-ot="2" data-ot-night="2" data-ot-h8="0" data-ot-hover="0">평일 연장 2시간 + 야간 2시간</button>
+                <button type="button" class="quick-chip ot-chip" data-ot-hourly="12000" data-ot-monthly="2508000" data-ot-ot="0" data-ot-night="8" data-ot-h8="8" data-ot-hover="0">설날 휴일 야간 8시간 (22:00~06:00)</button>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-block" id="reset-btn" type="button">초기화</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="sticky-col">
+        <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+          <div class="panel-head">
+            <h2 id="result-title">계산 결과</h2>
+            <span class="hint" id="section-badge">5인 이상 · 가산수당 적용</span>
+          </div>
+          <div class="panel-body">
+            <div class="verdict" id="verdict-card">
+              <p class="verdict-title" id="verdict-title">근로시간을 입력해 주세요</p>
+              <p class="verdict-sub" id="verdict-sub"></p>
+            </div>
+
+            <div class="result-hero accent" id="hero">
+              <p class="label">예상 가산수당 포함 지급액 (세전)</p>
+              <p class="value"><span id="hero-value">0</span><small>원</small></p>
+              <p class="sub" id="hero-sub"></p>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <p class="k">적용 통상시급</p>
+                <p class="v"><span id="stat-hourly">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">가산수당 합계</p>
+                <p class="v"><span id="stat-premium">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">기본 임금 상당 (1배)</p>
+                <p class="v"><span id="stat-base">0</span><em>원</em></p>
+              </div>
+              <div class="stat">
+                <p class="k">가산 대상 시간 합계</p>
+                <p class="v" id="stat-total-hours">0시간</p>
+              </div>
+            </div>
+
+            <h3 class="yec-h3">항목별 계산 내역</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <caption>연장·야간·휴일근로 가산수당 계산 내역 (근로기준법 제56조)</caption>
+                <thead>
+                  <tr><th>항목</th><th>시간</th><th>배율</th><th>금액</th></tr>
+                </thead>
+                <tbody id="detail-body"></tbody>
+              </table>
+            </div>
+
+            <p class="note" id="five-note"></p>
+            <div id="tips"></div>
+            <p class="note">통상시급은 월 통상임금 ÷ 209시간으로 계산한 근사치이며, 실제 회사 급여 계산은 통상임금 범위·소정근로시간·취업규칙에 따라 달라질 수 있습니다.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="key-summary"><strong>💡 핵심 요약</strong> 5인 이상 · 연장 1.5배 · 야간 가산 0.5배 · 휴일 8시간 이내 1.5배 / 초과 2배 · 통상시급 = 월 통상임금 ÷ 209시간 · 5인 미만은 가산 없이 1배</p>
+    <nav class="quick-chips" aria-label="함께 쓰면 좋은 계산기">
+      <h2 class="quick-chips-title">함께 쓰면 좋은 계산기</h2>
+      <div class="quick-chips-row">
+        <a class="quick-chip" href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a>
+        <a class="quick-chip" href="./annual-leave.html">연차 일수·연차수당 계산기</a>
+        <a class="quick-chip" href="./salary.html">연봉 실수령액 계산기</a>
+        <a class="quick-chip" href="./guide-weekly-holiday-pay.html">주휴수당 가이드</a>
+        <a class="quick-chip" href="./guide-overtime-pay.html">가산수당 1.5배·2배 가이드</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Google AdSense Slot: 계산기 결과 아래 (본문 시작 전, 반응형 디스플레이) -->
+  <div class="wrap"><div class="ad-slot" data-ad-slot="overtime-pay-after-result" aria-hidden="true"></div></div>
+
+  <div class="wrap content">
+    <div class="toc">
+      <p>이 페이지에서 다루는 내용</p>
+      <a href="#formula">가산율과 계산식</a>
+      <a href="#hourly">통상시급과 209시간</a>
+      <a href="#seollal">2027 설날 연휴</a>
+      <a href="#caveat">주의할 점</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+
+    <details class="deep-dive" id="deep-explain">
+      <summary><span class="dd-title">📘 계산 원리와 기준</span><span class="dd-sub">4개 절</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="formula">가산율과 계산식 — 근로기준법 제56조</h2>
+        <div class="formula">
+          <code>연장근로수당 = 연장시간 × 통상시급 × 1.5</code><br>
+          <code>야간근로 가산 = 야간시간 × 통상시급 × 0.5</code><br>
+          <code>휴일근로수당(8시간 이내) = 시간 × 통상시급 × 1.5</code><br>
+          <code>휴일근로수당(8시간 초과) = 시간 × 통상시급 × 2.0</code>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>근로기준법 제56조 가산수당 (상시 5인 이상 사업장)</caption>
+            <thead><tr><th>구분</th><th>배율</th><th>내용</th></tr></thead>
+            <tbody>
+              <tr><td>연장근로</td><td class="em">1.5배</td><td>1일 8시간, 1주 40시간을 초과한 근로 — 기본 1.0 + 가산 0.5</td></tr>
+              <tr><td>야간근로</td><td class="em">0.5배 가산</td><td>22:00~06:00 사이의 근로 — 기본 임금에 0.5배를 더함</td></tr>
+              <tr><td>휴일근로 (8시간 이내)</td><td class="em">1.5배</td><td>법정·약정 휴일 근로 — 기본 1.0 + 가산 0.5</td></tr>
+              <tr><td>휴일근로 (8시간 초과)</td><td class="em">2.0배</td><td>휴일근로 8시간을 넘는 부분 — 기본 1.0 + 가산 1.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>야간근로가 연장·휴일근로와 겹치면 가산율이 중첩됩니다. 예를 들어 휴일 8시간 이내 근로가 야간(22:00~06:00)에 이뤄지면 1.5배 + 0.5배 = 시간당 2배가 됩니다. 이 계산기는 야간 시간을 별도 항목으로 받아 0.5배 가산을 더합니다.</p>
+        <p><strong>상시 5인 미만 사업장</strong>에는 제56조의 가산수당 규정이 적용되지 않아 근로시간 × 통상시급 × 1.0배만 계산합니다. 다만 최저임금, 주휴수당, 연차 유급휴가는 5인 미만에도 적용됩니다.</p>
+
+        <h2 id="hourly">통상시급과 209시간</h2>
+        <p>월급제 근로자의 통상시급은 <strong>월 통상임금 ÷ 209시간</strong>으로 구합니다. 209시간은 주 40시간 근로자의 월 소정근로시간(주 40시간 + 유급 주휴 8시간 = 48시간 × 4.345주 ≒ 209시간)입니다. 예를 들어 월 통상임금 2,508,000원이면 통상시급은 2,508,000 ÷ 209 = 12,000원입니다.</p>
+        <p>통상임금에는 기본급과 매월 정기적으로 지급하는 수당이 포함되고, 실제 근무 실적과 무관한 상여금·성과급 등은 제외될 수 있습니다. 정확한 통상임금 범위는 취업규칙과 노동청 안내를 확인하세요.</p>
+
+        <h2 id="seollal">2027년 설날 연휴 — 2월 6일(토)~2월 8일(월)</h2>
+        <p>2027년 설날은 <strong>2월 7일(일)</strong>이고, 설 연휴는 2월 6일(토)~2월 8일(월) 사흘입니다. 설날이 일요일과 겹쳐 <strong>2월 9일(화)이 대체공휴일</strong>입니다. 상시 5인 이상 사업장의 근로자에게는 설 연휴와 대체공휴일이 법정 유급휴일이며(근로기준법 제55조 제2항, 시행령 제30조 제2항), 이날 근무하면 휴일근로 가산수당이 붙습니다.</p>
+        <p>예를 들어 통상시급 12,000원, 5인 이상 사업장에서 설날 연휴에 8시간을 근무하면 12,000 × 8 × 1.5 = <strong>144,000원</strong>, 10시간을 근무하면 8시간분 144,000원 + 초과 2시간분 12,000 × 2 × 2.0 = 48,000원으로 합계 192,000원입니다. 위「예시로 넣어 보기」칩을 누르면 바로 계산됩니다.</p>
+
+        <h2 id="tie">휴일근로와 연장근로가 겹칠 때</h2>
+        <p>휴일근로는 주 40시간 초과 여부와 별개로 휴일근로 가산(8시간 이내 1.5배, 초과 2배)을 적용하는 것이 일반적입니다. 이 계산기는 연장근로 시간과 휴일근로 시간을 각각 따로 입력받아 계산합니다. 회사의 취업규칙·단체협약에 따라 계산 방식이 다를 수 있으므로 급여명세서와 함께 확인하세요.</p>
+        <p class="small muted">근거: 근로기준법 제56조(연장·야간 및 휴일 근로), 같은 법 제55조·시행령 제30조, <a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;lsJoLnkSeq=1012828043&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=10" target="_blank" rel="noopener noreferrer">국가법령정보센터 근로기준법 제56조</a>, <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a></p>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-caveat">
+      <summary><span class="dd-title">⚠️ 주의할 점·공식 출처</span><span class="dd-sub">확인 필수</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="caveat">주의할 점</h2>
+        <ul>
+          <li><strong>5인 미만 사업장</strong>은 제56조 가산수당 의무가 없지만, 근로한 시간의 기본 임금은 지급해야 합니다. 설·추석 등 공휴일 유급휴일 규정도 5인 이상 사업장에 적용됩니다.</li>
+          <li><strong>야간 시간은 가산 0.5배만</strong> 계산합니다. 야간에 일한 기본 임금(1배)은 연장·휴일 항목에 포함되거나 월급에 이미 반영된 것으로 봅니다.</li>
+          <li><strong>휴일근로 8시간 초과분</strong>은 2배이고, 8시간 이내와 초과분을 나눠 입력해야 정확합니다.</li>
+          <li><strong>연차·주휴 등 유급휴일 수당</strong>과 상여금·성과급은 이 계산에 포함되지 않습니다.</li>
+          <li><strong>결과는 참고용입니다.</strong> 실제 지급액은 취업규칙, 근로계약, 급여명세서와 고용노동부·노무사 안내가 우선합니다.</li>
+        </ul>
+        <h2 id="sources">공식 출처로 확인하기</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;lsJoLnkSeq=1012828043&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=10" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 근로기준법 제56조(연장·야간 및 휴일 근로)</a></li>
+          <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부 — 근로시간·가산수당 안내</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 관공서의 공휴일에 관한 규정(2027년 설 연휴)</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="deep-dive" id="deep-faq">
+      <summary><span class="dd-title">❓ 자주 묻는 질문</span><span class="dd-sub">6개</span></summary>
+      <div class="deep-dive-body">
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>연장·야간·휴일근로수당은 어떻게 계산하나요?</summary>
+            <div><p>상시 5인 이상 사업장은 연장근로(1일 8시간·1주 40시간 초과) 1.5배, 야간근로(22:00~06:00) 0.5배 가산, 휴일근로 8시간 이내 1.5배·8시간 초과 2배를 적용합니다(근로기준법 제56조). 이 계산기는 통상시급과 시간을 넣으면 항목별 금액과 총액을 보여줍니다.</p></div>
+          </details>
+          <details>
+            <summary>통상시급은 어떻게 구하나요?</summary>
+            <div><p>월급제 근로자의 통상시급은 월 통상임금을 209시간(주 40시간 + 유급 주휴 8시간, 4.345주)으로 나눈 금액입니다. 이 계산기에서 월 통상임금을 넣으면 자동으로 209시간으로 나누어 계산합니다.</p></div>
+          </details>
+          <details>
+            <summary>야간근로가 연장·휴일과 겹치면 어떻게 되나요?</summary>
+            <div><p>가산율은 중첩됩니다. 예를 들어 휴일 22:00~06:00에 근무하면 휴일근로 가산(8시간 이내 1.5배)에 야간 가산 0.5배가 더해져 시간당 2배가 됩니다. 이 계산기는 야간 시간을 별도 항목으로 받아 0.5배 가산만 더합니다.</p></div>
+          </details>
+          <details>
+            <summary>5인 미만 사업장도 가산수당을 줘야 하나요?</summary>
+            <div><p>상시 근로자 5인 미만 사업장에는 근로기준법 제56조의 연장·야간·휴일 가산수당 규정이 적용되지 않습니다. 다만 근로한 시간에 대한 기본 임금(1배)은 지급해야 하고, 최저임금·주휴수당·연차 유급휴가는 적용됩니다. 계산기에서 5인 미만을 고르면 가산 없이 1배로 계산합니다.</p></div>
+          </details>
+          <details>
+            <summary>2027년 설날 연휴에 일하면 어떻게 계산하나요?</summary>
+            <div><p>2027년 설날은 2월 7일(일)이고 설 연휴는 2월 6일(토)~2월 8일(월), 대체공휴일은 2월 9일(화)입니다. 상시 5인 이상 사업장의 휴일근로는 8시간 이내 1.5배, 8시간 초과분은 2배입니다. 위 예시 칩으로 설날 연휴 근무를 바로 넣어 볼 수 있습니다.</p></div>
+          </details>
+          <details>
+            <summary>휴일근로 시간도 주 40시간 초과 연장근로에 포함되나요?</summary>
+            <div><p>휴일근로는 주 40시간 초과 여부와 따로 계산하는 것이 일반적입니다. 이 계산기는 휴일근로 시간을 휴일 항목(8시간 이내 1.5배, 초과 2배)으로 계산하고, 연장근로 시간은 별도 항목으로 받습니다. 회사 취업규칙과 근로계약에 따라 달라질 수 있으니 급여 담당자에게 확인하세요.</p></div>
+          </details>
+        </div>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:16px;">
+      <h2 class="mt-0" style="font-size:1.05rem;">이 계산기와 함께 보기</h2>
+      <div class="related">
+        <a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a>
+        <a href="./annual-leave.html">연차 일수·연차수당 계산기</a>
+        <a href="./salary.html">연봉 실수령액 계산기</a>
+        <a href="./guide-weekly-holiday-pay.html">주휴수당 가이드</a>
+        <a href="./guide-overtime-pay.html">연장·야간·휴일수당 계산법 가이드</a>
+        <a href="./guides.html">가이드 전체 보기</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://modudot.com/">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>생활·금융 계산기</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">돈과 계약에 관한 숫자를 2026·2027년 기준으로 계산하고, 그 근거를 함께 보여주는 무료 계산기 모음입니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./salary.html">연봉 실수령액 계산기</a></li>
+          <li><a href="./weekly-holiday-pay.html">주휴수당·최저임금 계산기</a></li>
+          <li><a href="./severance.html">퇴직금 계산기</a></li>
+          <li><a href="./unemployment.html">실업급여 계산기</a></li>
+          <li><a href="./loan.html">대출 이자 계산기</a></li>
+          <li><a href="./dsr.html">스트레스 DSR·주담대 한도 계산기</a></li>
+          <li><a href="./char-counter.html">글자수 세기</a></li>
+          <li><a href="./annual-leave.html">연차 일수·연차수당 계산기</a></li>
+          <li><a href="./realestate-tax.html">부동산 취득세·중개보수 계산기</a></li>
+          <li><a href="./subscription-score.html">주택청약 가점 계산기</a></li>
+          <li><a href="./electricity-bill.html">전기요금 누진세 계산기</a></li>
+          <li><a href="./yearend-card.html">연말정산 카드 25% 황금비율 계산기</a></li>
+          <li><a href="./rent-deduction.html">월세 세액공제 계산기</a></li>
+          <li><a href="./yearend-checklist.html">연말정산 누락 서류 체크리스트</a></li>
+          <li><a href="./gift-tax.html">증여세·면제한도 계산기</a></li>
+          <li><a href="./refinance.html">대환 손익분기 계산기</a></li>
+          <li><a href="./jeonse.html">전월세 전환율 계산기</a></li>
+          <li><a href="./freelance-tax.html">프리랜서 원천징수 환급·종합소득세 계산기</a></li>
+          <li><a href="./overseas-stock-tax.html">해외주식 양도소득세 계산기</a></li>
+          <li><a href="./duty-calc.html">해외직구 관세·부가세 계산기</a></li>
+          <li><a href="./car-finance-compare.html">자동차 할부·리스·장기렌트 총비용 비교 계산기</a></li>
+          <li><a href="./severance-irp-compare.html">퇴직금 vs IRP 연금 수령 세금 비교 계산기</a></li>
+          <li><a href="./isa-tax-compare.html">ISA 절세 효과 비교 계산기</a></li>
+          <li><a href="./car.html">자동차 취득세·유지비 계산기</a></li>
+          <li><a href="./overtime-pay.html">연장·야간·휴일근로수당 계산기</a></li>
+          <li><a href="./card.html">연말정산 카드 소득공제 계산기</a></li>
+          <li><a href="./payslip-check.html">급여명세서 역검증기</a></li>
+          <li><a href="./date-calc.html">만나이·D-day·날짜 계산기</a></li>
+          <li><a href="./percent.html">퍼센트·증감율·할인율 계산기</a></li>
+          <li><a href="./vat.html">부가세(VAT) 계산기</a></li>
+          <li><a href="./unit-convert.html">평수·단위 변환기</a></li>
+          <li><a href="./bmi.html">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="./gpa.html">학점(GPA) 계산기·변환기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guides.html">가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="./terms.html">이용약관·면책 고지</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li>문의 이메일: <a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 생활·금융 간편계산기. 계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+      <span>문의 <a href="mailto:contact@modudot.com">contact@modudot.com</a></span>
+      <span>기준일 2026-12-31</span>
+    </div>
+  </div>
+</footer>
+
+<script src="./assets/calc-core.js?v=32"></script>
+<script src="./common.js?v=32"></script>
+<script src="./assets/overtime-pay.js?v=32"></script>
+<script src="./assets/share-result.js?v=32"></script>
+<script src="./pwa.js?v=32" defer></script>
+</body>
+</html>

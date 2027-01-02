@@ -1,0 +1,7 @@
+# GitHub Pages(Jekyll) 빌드 설정 — 개발용 파일은 배포 산출물에서 제외한다.
+# (.nojekyll 을 두면 저장소 전체가 그대로 서빙되어 /tests/·/README.md 가 공개되므로 Jekyll 빌드를 사용)
+exclude:
+  - tests
+  - README.md
+  - .gitignore
+  - "*.py"
