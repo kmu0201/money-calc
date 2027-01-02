@@ -3628,6 +3628,575 @@ var FC = (function () {
     };
   }
 
+  /* =========================================================
+     2026년 귀속 연말정산 4종 (2027년 1~2월 연말정산에 적용)
+     - 소득세법 §59의2(자녀세액공제), §59의3(연금계좌세액공제), §59의4(특별세액공제 — 의료비·기부금),
+       §55(기본세율), 조세특례제한법 §58(고향사랑기부금), §95의2(월세액)
+     - 근거: 국세청 2026.12.16. 보도자료 "연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요",
+             국세청 "2026년 귀속 연말정산 종합 안내"(2026.12.), 국가법령정보센터 2026.1.1. 시행 법령
+     - 기준일 2027-01-02
+     ========================================================= */
+  var YE2026 = {
+    basicDeduction: 1500000,          // 기본공제 1인당 150만 원(본인 포함)
+    standardTaxCredit: 130000,        // 표준세액공제 연 13만 원(소득세법 §59의4⑨, 2025.12.23. 개정)
+    // 자녀세액공제(소득세법 §59의2): 2026년 귀속은 9세 이상(2016.12.31. 이전 출생), 2017년생 제외
+    childCredit1: 250000,
+    childCredit2: 550000,
+    childCreditBase3: 550000,
+    childCreditExtra: 400000,         // 3명 이상: 55만 원 + (2명 초과 1명당) 40만 원
+    birthFirst: 300000,               // 출산·입양: 첫째 30만 원
+    birthSecond: 500000,              // 둘째 50만 원
+    birthThird: 700000,               // 셋째 이상 70만 원
+    // 연금계좌 세액공제(소득세법 §59의3)
+    pension: {
+      savingsCap: 6000000,            // 연금저축 연 600만 원
+      totalCap: 9000000,              // 연금저축 + IRP(퇴직연금 포함) 합산 연 900만 원
+      isaRate: 0.10,                  // ISA 만기 전환금액의 10%
+      isaAddCap: 3000000,             // 최대 300만 원 추가
+      rateLow: 0.15,                  // 총급여 5,500만 원 이하 15%
+      rateHigh: 0.12,                 // 5,500만 원 초과 12%
+      salaryThreshold: 55000000
+    },
+    // 의료비 세액공제(소득세법 §59의4②, 시행령 §118의5)
+    medical: {
+      thresholdRate: 0.03,            // 총급여 3% 초과분
+      rateGeneral: 0.15,              // 일반 15%
+      rateSpecial: 0.15,              // 본인·65세 이상·6세 이하·장애인·산정특례 15%(한도 없음)
+      ratePremature: 0.20,            // 미숙아·선천성이상아 20%
+      rateInfertility: 0.30,          // 난임시술비 30%
+      generalCap: 7000000,            // 그 외 부양가족 연 700만 원 한도
+      glassesCapPerPerson: 500000,    // 시력보정용 안경·콘택트렌즈 1인당 연 50만 원
+      postpartumCap: 2000000          // 산후조리원 출산 1회당 200만 원
+    },
+    // 고향사랑기부금(조특법 §58, 2026.1.1. 이후 기부분부터 개정)
+    hometown: {
+      cap: 20000000,                  // 연 2,000만 원
+      rate2: 0.40,                    // 10만 원 초과~20만 원 이하 40%
+      rate3: 0.15,                    // 20만 원 초과~2,000만 원 이하 15%
+      rate3Disaster: 0.30,            // 특별재난지역 20만 원 초과분 30%
+      returnGiftRate: 0.30            // 답례품(기부금의 30% 한도)
+    },
+    // 특례·일반 기부금(소득세법 §59의4④)
+    donation: {
+      threshold: 10000000,            // 1,000만 원 이하 15%
+      rateLow: 0.15,
+      rateHigh: 0.30,                 // 1,000만 원 초과분 30%
+      generalLimitRate: 0.30          // 일반기부금 한도: (근로소득금액 − 앞선 기부금)의 30%
+    },
+    localTaxRate: 0.10                // 지방소득세 10%(세액공제액 × 10%)
+  };
+
+  /* 자녀세액공제(2026년 귀속): 나이 요건 자녀 수 + 올해 출산·입양 순위 */
+  function childCredit2026(children, birthOrder) {
+    var n = clamp(Math.round(num(children)), 0, 10);
+    var credit = 0;
+    if (n === 1) credit = YE2026.childCredit1;
+    else if (n === 2) credit = YE2026.childCredit2;
+    else if (n >= 3) credit = YE2026.childCreditBase3 + (n - 2) * YE2026.childCreditExtra;
+    var b = Math.round(num(birthOrder));
+    if (b === 1) credit += YE2026.birthFirst;
+    else if (b === 2) credit += YE2026.birthSecond;
+    else if (b >= 3) credit += YE2026.birthThird;
+    return credit;
+  }
+
+  /* 2026년 귀속 4대보험 근로자 부담 연간 추정치(급여 실수령액 계산과 같은 기준: 월 급여 × 요율, 10원 미만 절사) */
+  function insurance2026(totalSalary) {
+    var Y = YEAR_PROFILES[2026];
+    var salary = Math.max(0, num(totalSalary));
+    var monthly = salary / 12;
+    if (monthly <= 0) return { pension: 0, health: 0, ltc: 0, employment: 0, total: 0 };
+    var ltcRatio = Y.ltc.ratio != null ? Y.ltc.ratio : (Y.ltc.rate / Y.ltc.healthRate);
+    var pensionBase = clamp(floorUnit(monthly, 1000), Y.pension.minBase, Y.pension.maxBase);
+    var pension = floorUnit(pensionBase * Y.pension.employee, 10);
+    var health = floorUnit(monthly * Y.health.employee, 10);
+    if (monthly * Y.health.total < Y.health.minPremiumTotal) health = Y.health.minPremiumTotal / 2;
+    var ltc = Math.floor(health * ltcRatio);
+    var employment = floorUnit(monthly * Y.employment.employee, 10);
+    return {
+      pension: pension * 12,
+      health: (health + ltc) * 12,
+      ltc: ltc * 12,
+      employment: employment * 12,
+      total: (pension + health + ltc + employment) * 12
+    };
+  }
+
+  /* =========================================================
+     연금저축·IRP 세액공제 (소득세법 §59의3, 2026년 귀속)
+     - 연금저축 연 600만 원, 연금저축 + IRP(퇴직연금) 합산 연 900만 원
+     - ISA 만기 전환: 전환금액의 10%(최대 300만 원)를 한도에 더함
+       → 인정 납입액 = min(연금저축 600만 + IRP, 900만) + min(전환금액, 전환금액의 10%·300만 중 적은 금액)
+     - 공제율: 총급여 5,500만 원 이하 15% / 초과 12% (지방소득세 포함 16.5% / 13.2%)
+     ========================================================= */
+  function pensionTax(input) {
+    input = input || {};
+    var P = YE2026.pension;
+    var totalSalary = Math.max(0, num(input.totalSalary));
+    var savings = Math.max(0, num(input.pensionSavings));
+    var irp = Math.max(0, num(input.irp));
+    var isa = Math.max(0, num(input.isaConversion));
+
+    var savingsEligible = Math.min(savings, P.savingsCap);
+    var baseEligible = Math.min(savingsEligible + irp, P.totalCap);
+    var baseExcess = Math.max(0, savingsEligible + irp - P.totalCap) + Math.max(0, savings - P.savingsCap);
+    var isaAddLimit = Math.min(Math.floor(isa * P.isaRate), P.isaAddCap);
+    var isaEligible = Math.min(isa, isaAddLimit);
+    var eligible = baseEligible + isaEligible;
+
+    var lowRate = totalSalary <= P.salaryThreshold;
+    var rate = lowRate ? P.rateLow : P.rateHigh;
+    var credit = Math.floor(eligible * rate);
+    var local = Math.floor(credit * YE2026.localTaxRate);
+    var totalSaving = credit + local;
+    var ratePct = Math.round(rate * 1000) / 10;
+
+    var limitTotal = P.totalCap + isaAddLimit;
+    var remaining = Math.max(0, limitTotal - eligible);
+    var savingsRoom = Math.max(0, P.savingsCap - Math.min(savings, P.savingsCap));
+    var combinedRoom = Math.max(0, P.totalCap - baseEligible);
+    var moreCredit = Math.floor(remaining * rate);
+    var moreSaving = moreCredit + Math.floor(moreCredit * YE2026.localTaxRate);
+
+    return {
+      totalSalary: totalSalary,
+      hasSalary: totalSalary > 0,
+      pensionSavings: savings,
+      irp: irp,
+      isaConversion: isa,
+      savingsEligible: savingsEligible,
+      baseEligible: baseEligible,
+      baseExcess: baseExcess,
+      isaAddLimit: isaAddLimit,
+      isaEligible: isaEligible,
+      eligible: eligible,
+      excess: Math.max(0, savings + irp + isa - eligible),
+      lowRate: lowRate,
+      rate: rate,
+      ratePct: ratePct,
+      rateTotalPct: Math.round(rate * 1100) / 10,
+      credit: credit,
+      localTax: local,
+      totalSaving: totalSaving,
+      savingsCap: P.savingsCap,
+      totalCap: P.totalCap,
+      isaAddCap: P.isaAddCap,
+      limitTotal: limitTotal,
+      remaining: remaining,
+      savingsRoom: savingsRoom,
+      combinedRoom: combinedRoom,
+      moreCredit: moreCredit,
+      moreSaving: moreSaving,
+      full: remaining <= 0
+    };
+  }
+
+  /* =========================================================
+     의료비 세액공제 (소득세법 §59의4②, 시행령 §118의5, 2026년 귀속)
+     - 총급여 3% 초과분만 공제. 3%는 ①일반 → ②본인·65세 이상·6세 이하·장애인·산정특례
+       → ③미숙아·선천성이상아 → ④난임시술비 순으로 차감(앞 항목이 3%에 못 미치면 다음 항목에서 차감)
+     - 700만 원 한도는 ①일반에만 적용. ②③④는 한도 없음.
+     - 실손의료보험금·본인부담상한액 초과환급금은 반드시 차감(일반 → 특정 대상 순으로 차감)
+     - 안경·콘택트렌즈(1인당 연 50만 원)와 산후조리원(출산 1회당 200만 원)은 일반 의료비에 합산
+     ========================================================= */
+  function medicalDeduction(input) {
+    input = input || {};
+    var M = YE2026.medical;
+    var totalSalary = Math.max(0, num(input.totalSalary));
+    var general = Math.max(0, num(input.general));
+    var special = Math.max(0, num(input.special));
+    var premature = Math.max(0, num(input.premature));
+    var infertility = Math.max(0, num(input.infertility));
+    var glasses = Math.max(0, num(input.glasses));
+    var glassesPersons = clamp(Math.round(num(input.glassesPersons, 1)), 0, 20);
+    var postpartum = Math.max(0, num(input.postpartum));
+    var postpartumCount = clamp(Math.round(num(input.postpartumCount, 1)), 0, 20);
+    var reimbursement = Math.max(0, num(input.reimbursement));
+
+    var glassesCap = M.glassesCapPerPerson * glassesPersons;
+    var glassesCapped = Math.min(glasses, glassesCap);
+    var postpartumCap = M.postpartumCap * postpartumCount;
+    var postpartumCapped = Math.min(postpartum, postpartumCap);
+
+    var generalGross = general + glassesCapped + postpartumCapped;
+    var threshold = totalSalary * M.thresholdRate;
+
+    /* 실손의료보험금·환급금 차감: 일반 의료비 → 특정 대상 의료비 순 */
+    var reimbFromGeneral = Math.min(generalGross, reimbursement);
+    var generalAfterReimb = generalGross - reimbFromGeneral;
+    var reimbLeft = reimbursement - reimbFromGeneral;
+    var reimbFromSpecial = Math.min(special, reimbLeft);
+    var specialAfterReimb = special - reimbFromSpecial;
+    var reimbLeft2 = reimbLeft - reimbFromSpecial;
+    var reimbFromPremature = Math.min(premature, reimbLeft2);
+    var prematureAfterReimb = premature - reimbFromPremature;
+    var reimbLeft3 = reimbLeft2 - reimbFromPremature;
+    var reimbFromInfertility = Math.min(infertility, reimbLeft3);
+    var infertilityAfterReimb = infertility - reimbFromInfertility;
+    var reimbUnused = reimbLeft3 - reimbFromInfertility;
+
+    /* 총급여 3% 문턱: ①일반 → ②특정 → ③미숙아 → ④난임 순으로 차감 */
+    var need = threshold;
+    var cutGeneral = Math.min(generalAfterReimb, need); need -= cutGeneral;
+    var generalAfterThreshold = generalAfterReimb - cutGeneral;
+    var cutSpecial = Math.min(specialAfterReimb, need); need -= cutSpecial;
+    var specialEligible = specialAfterReimb - cutSpecial;
+    var cutPremature = Math.min(prematureAfterReimb, need); need -= cutPremature;
+    var prematureEligible = prematureAfterReimb - cutPremature;
+    var cutInfertility = Math.min(infertilityAfterReimb, need); need -= cutInfertility;
+    var infertilityEligible = infertilityAfterReimb - cutInfertility;
+    var thresholdUnmet = need; // 의료비 총액이 총급여 3%에 못 미친 금액
+
+    var generalEligible = Math.min(generalAfterThreshold, M.generalCap);
+    var generalCapCut = generalAfterThreshold - generalEligible;
+
+    var baseEligible = generalEligible + specialEligible;                  // 15% 구간
+    var creditGeneral = Math.floor(baseEligible * M.rateGeneral);
+    var creditPremature = Math.floor(prematureEligible * M.ratePremature);
+    var creditInfertility = Math.floor(infertilityEligible * M.rateInfertility);
+    var credit = creditGeneral + creditPremature + creditInfertility;
+    var local = Math.floor(credit * YE2026.localTaxRate);
+    var totalEligible = baseEligible + prematureEligible + infertilityEligible;
+    var medicalTotal = general + special + premature + infertility + glasses + postpartum;
+
+    return {
+      totalSalary: totalSalary,
+      hasSalary: totalSalary > 0,
+      threshold: threshold,
+      medicalTotal: medicalTotal,
+      generalInput: general,
+      specialInput: special,
+      prematureInput: premature,
+      infertilityInput: infertility,
+      glasses: glasses,
+      glassesPersons: glassesPersons,
+      glassesCap: glassesCap,
+      glassesCapped: glassesCapped,
+      postpartum: postpartum,
+      postpartumCount: postpartumCount,
+      postpartumCap: postpartumCap,
+      postpartumCapped: postpartumCapped,
+      generalGross: generalGross,
+      reimbursement: reimbursement,
+      reimbFromGeneral: reimbFromGeneral,
+      reimbFromSpecial: reimbFromSpecial,
+      reimbUnused: reimbUnused,
+      generalAfterReimb: generalAfterReimb,
+      specialAfterReimb: specialAfterReimb,
+      prematureAfterReimb: prematureAfterReimb,
+      infertilityAfterReimb: infertilityAfterReimb,
+      cutGeneral: cutGeneral,
+      cutSpecial: cutSpecial,
+      cutPremature: cutPremature,
+      cutInfertility: cutInfertility,
+      generalAfterThreshold: generalAfterThreshold,
+      generalEligible: generalEligible,
+      generalCapCut: generalCapCut,
+      specialEligible: specialEligible,
+      prematureEligible: prematureEligible,
+      infertilityEligible: infertilityEligible,
+      thresholdUnmet: thresholdUnmet,
+      generalCap: M.generalCap,
+      baseEligible: baseEligible,
+      totalEligible: totalEligible,
+      creditGeneral: creditGeneral,
+      creditPremature: creditPremature,
+      creditInfertility: creditInfertility,
+      credit: credit,
+      localTax: local,
+      totalSaving: credit + local
+    };
+  }
+
+  /* =========================================================
+     고향사랑기부금·기부금 세액공제 (2026년 귀속)
+     - 고향사랑기부금(조특법 §58, 2026.1.1. 이후 기부분부터 개정):
+         10만 원 이하: 기부금 × 100/110
+         10만 원 초과~20만 원 이하: 10만 원 × 100/110 + (기부금 − 10만 원) × 40%
+         20만 원 초과~2,000만 원 이하: 위 + (기부금 − 20만 원) × 15% (특별재난지역 30%)
+         → 지방소득세는 세액공제액의 10%가 함께 줄어 실효 100% / 44% / 16.5%(33%)
+     - 특례·일반 기부금(소득세법 §59의4④): 합계 1,000만 원 이하 15%, 초과분 30% (지방세 포함 16.5%/33%)
+         한도: 고향사랑 (근로소득금액) × 100%, 연 2,000만 원 → 특례 (남은 근로소득금액) × 100%
+               → 일반 (남은 근로소득금액) × 30%
+     - 공제순서: 고향사랑 → 특례 → 일반. 한도 초과분은 일반·특례만 10년 이월(고향사랑은 이월 없음)
+     ========================================================= */
+  function donationTax(input) {
+    input = input || {};
+    var H = YE2026.hometown;
+    var D = YE2026.donation;
+    var totalSalary = Math.max(0, num(input.totalSalary));
+    var hometownInput = Math.max(0, num(input.hometown));
+    var specialInput = Math.max(0, num(input.specialDonation));
+    var generalInput = Math.max(0, num(input.generalDonation));
+    var disaster = !!input.disaster;
+    var hasSalary = totalSalary > 0;
+    var earnedIncome = hasSalary ? Math.max(0, totalSalary - earnedIncomeDeduction(totalSalary)) : 0;
+
+    /* 고향사랑기부금: 연 2,000만 원 한도, 근로소득금액 한도(근로소득만 있는 경우) */
+    var hometownCap = hasSalary ? Math.min(H.cap, earnedIncome) : H.cap;
+    var hometownEligible = Math.min(hometownInput, hometownCap);
+    var hometownOver = hometownInput - hometownEligible;
+
+    var first = Math.floor(Math.min(hometownEligible, 100000) * 100 / 110);
+    var second = Math.round(Math.min(Math.max(hometownEligible - 100000, 0), 100000) * H.rate2);
+    var thirdRate = disaster ? H.rate3Disaster : H.rate3;
+    var third = Math.round(Math.max(hometownEligible - 200000, 0) * thirdRate);
+    var hometownCredit = first + second + third;
+    var hometownLocal = Math.floor(hometownCredit * YE2026.localTaxRate);
+
+    /* 특례기부금·일반기부금 한도(남은 근로소득금액 기준) */
+    var afterHometown = hasSalary ? Math.max(0, earnedIncome - hometownEligible) : null;
+    var specialEligible = specialInput;
+    if (hasSalary) specialEligible = Math.min(specialInput, afterHometown);
+    var afterSpecial = hasSalary ? Math.max(0, afterHometown - specialEligible) : null;
+    var generalLimit = hasSalary ? afterSpecial * D.generalLimitRate : generalInput;
+    var generalEligible = Math.min(generalInput, generalLimit);
+    var generalBase = specialEligible + generalEligible;
+    var generalCredit = Math.floor(Math.min(generalBase, D.threshold) * D.rateLow) +
+      Math.floor(Math.max(generalBase - D.threshold, 0) * D.rateHigh);
+    var generalLocal = Math.floor(generalCredit * YE2026.localTaxRate);
+
+    var credit = hometownCredit + generalCredit;
+    var localTax = hometownLocal + generalLocal;
+    var totalSaving = credit + localTax;
+
+    /* 결정세액(낼 세금)을 입력하면 실제 활용 가능한 공제액 한도 확인 */
+    var taxProvided = input.taxAmount !== undefined && input.taxAmount !== null && input.taxAmount !== "";
+    var taxAmount = taxProvided ? Math.max(0, num(input.taxAmount)) : null;
+    var usableCredit = taxProvided ? Math.min(credit, taxAmount) : credit;
+    var excessCredit = taxProvided ? Math.max(0, credit - taxAmount) : 0;
+
+    var carryOver = Math.max(0, specialInput - specialEligible) + Math.max(0, generalInput - generalEligible);
+    var returnGift = Math.floor(hometownInput * H.returnGiftRate);
+
+    return {
+      totalSalary: totalSalary,
+      hasSalary: hasSalary,
+      earnedIncome: earnedIncome,
+      hometownInput: hometownInput,
+      hometownCap: hometownCap,
+      hometownEligible: hometownEligible,
+      hometownOver: hometownOver,
+      hometownParts: { first: first, second: second, third: third, thirdRate: thirdRate },
+      hometownCredit: hometownCredit,
+      hometownLocal: hometownLocal,
+      disaster: disaster,
+      specialInput: specialInput,
+      specialEligible: specialEligible,
+      afterHometown: afterHometown,
+      generalInput: generalInput,
+      generalLimit: generalLimit,
+      generalEligible: generalEligible,
+      generalBase: generalBase,
+      generalCredit: generalCredit,
+      generalLocal: generalLocal,
+      donationEligible: hometownEligible + generalBase,
+      credit: credit,
+      localTax: localTax,
+      totalSaving: totalSaving,
+      returnGift: returnGift,
+      carryOver: carryOver,
+      taxProvided: taxProvided,
+      taxAmount: taxAmount,
+      usableCredit: usableCredit,
+      excessCredit: excessCredit
+    };
+  }
+
+  /* =========================================================
+     연말정산 환급금(13월의 월급) 통합 계산 (2026년 귀속)
+     - 단계: 총급여 → 근로소득공제 → 근로소득금액 → 종합소득공제(기본·연금·건강/고용보험)→
+       조특법 소득공제(신용카드 등) → 과세표준 → 산출세액 → 세액공제 합계 → 결정세액 → 차감징수세액
+     - 세액공제: 근로소득세액공제 → 자녀세액공제 → 의료비·기부금(특례/일반) → 표준세액공제(요건 충족 시 13만 원)
+       → 월세액 세액공제 → 연금계좌 세액공제 → 고향사랑기부금 세액공제
+     - 기납부세액: 직접 입력(원천징수영수증) 또는 간이세액표 기반 추정 × 80% / 100% / 120%
+     ========================================================= */
+  function yearendRefund(input) {
+    input = input || {};
+    var totalSalary = Math.max(0, num(input.totalSalary));
+    var dependentsIncl = clamp(Math.round(num(input.dependents)), 1, 20); // 본인 포함 인원(최소 1명 = 본인)
+    var dependentsEntered = num(input.dependents) > 0;
+    var childCount = clamp(Math.round(num(input.childCount)), 0, 10);
+    var birthOrder = clamp(Math.round(num(input.birthOrder)), 0, 3);
+
+    /* 4대보험: 직접 입력이 없으면 총급여로 자동 추정 */
+    var pensionInsIn = Math.max(0, num(input.pensionInsurance));
+    var healthInsIn = Math.max(0, num(input.healthInsurance));
+    var employmentInsIn = Math.max(0, num(input.employmentInsurance));
+    var insuranceAuto = false;
+    var ins;
+    if (pensionInsIn + healthInsIn + employmentInsIn <= 0 && totalSalary > 0) {
+      ins = insurance2026(totalSalary);
+      insuranceAuto = true;
+    } else {
+      ins = { pension: pensionInsIn, health: healthInsIn, employment: employmentInsIn,
+              total: pensionInsIn + healthInsIn + employmentInsIn };
+    }
+
+    /* 소득공제 */
+    var earnedDeduction = earnedIncomeDeduction(totalSalary);
+    var earnedIncome = Math.max(0, totalSalary - earnedDeduction);
+    var basicDeduction = YE2026.basicDeduction * (totalSalary > 0 ? dependentsIncl : 0);
+    var pensionDeduction = ins.pension;
+    var healthDeduction = ins.health;
+    var employmentDeduction = ins.employment;
+    var insuranceDeduction = pensionDeduction + healthDeduction + employmentDeduction;
+    var cardDeduction = Math.max(0, num(input.cardDeduction));
+    var incomeDeductions = basicDeduction + insuranceDeduction + cardDeduction;
+    var incomeDeductionsApplied = Math.min(incomeDeductions, Math.max(0, earnedIncome));
+    var taxBase = Math.max(0, earnedIncome - incomeDeductionsApplied);
+
+    /* 산출세액 */
+    var calculatedTax = Math.round(incomeTax(taxBase));
+
+    /* 세액공제 */
+    var earnedCredit = earnedIncomeTaxCredit(calculatedTax, totalSalary);
+    var childCredit = childCredit2026(childCount, birthOrder);
+
+    /* 의료비 */
+    var medicalType = input.medicalType === "special" ? "special" : (input.medicalType === "infertility" ? "infertility" : "general");
+    var medicalAmount = Math.max(0, num(input.medicalAmount));
+    var med = medicalDeduction({
+      totalSalary: totalSalary,
+      general: medicalType === "general" ? medicalAmount : 0,
+      special: medicalType === "special" ? medicalAmount : 0,
+      infertility: medicalType === "infertility" ? medicalAmount : 0
+    });
+    var medicalCredit = med.credit;
+
+    /* 월세액 세액공제 (조특법 §95의2: 총급여 8천만 원 이하, 연 1,000만 원 한도, 17%/15%) */
+    var annualRent = Math.max(0, num(input.monthlyRent));
+    var rent = rentDeduction({ totalSalary: totalSalary, annualRent: annualRent });
+    var rentCredit = rent.credit;
+
+    /* 연금계좌 세액공제 (연금저축 600만·합산 900만) */
+    var pensionPaid = Math.max(0, num(input.pensionPaid));
+    var pen = pensionTax({ totalSalary: totalSalary, pensionSavings: pensionPaid, irp: 0, isaConversion: 0 });
+    var pensionCredit = pen.credit;
+
+    /* 기부금: 고향사랑기부금 + 특례·일반 기부금 */
+    var hometownInput = Math.max(0, num(input.hometown));
+    var specialDonation = Math.max(0, num(input.specialDonation));
+    var generalDonation = Math.max(0, num(input.generalDonation));
+    var don = donationTax({
+      totalSalary: totalSalary,
+      hometown: hometownInput,
+      disaster: !!input.hometownDisaster,
+      specialDonation: specialDonation,
+      generalDonation: generalDonation
+    });
+    var hometownCredit = don.hometownCredit;
+    var donationCredit = don.generalCredit;
+
+    /* 표준세액공제 13만 원: 특별소득공제(건강·고용보험료), 특별세액공제(의료비·기부금), 월세액 세액공제를
+       하나도 신청하지 않은 경우에만 적용 (고향사랑기부금은 특별세액공제가 아니므로 배제하지 않음) */
+    var specialDeductionUsed = (healthDeduction + employmentDeduction) > 0;
+    var specialCreditUsed = (medicalCredit + donationCredit) > 0;
+    var rentUsed = rentCredit > 0;
+    var standardEligible = totalSalary > 0 && !specialDeductionUsed && !specialCreditUsed && !rentUsed;
+    var standardCredit = standardEligible ? YE2026.standardTaxCredit : 0;
+
+    var creditsTotal = earnedCredit + childCredit + medicalCredit + donationCredit + standardCredit +
+      rentCredit + pensionCredit + hometownCredit;
+    var creditApplied = Math.min(creditsTotal, calculatedTax);
+    var creditUnused = Math.max(0, creditsTotal - creditApplied);
+    var determinedTax = Math.max(0, calculatedTax - creditApplied);
+    var localTax = Math.floor(determinedTax * YE2026.localTaxRate);
+
+    /* 기납부세액: 직접 입력 또는 간이세액표 기반 추정 × 선택 비율 */
+    var mode = input.prepaidMode === "80" ? "80" : (input.prepaidMode === "120" ? "120" : (input.prepaidMode === "100" ? "100" : "direct"));
+    var est = null;
+    var prepaid = 0;
+    var hasPrepaid = false;
+    if (mode === "direct") {
+      prepaid = Math.max(0, num(input.prepaid));
+      hasPrepaid = prepaid > 0 && totalSalary > 0;
+    } else {
+      var estBase = Math.max(0, totalSalary - earnedDeduction - basicDeduction - insuranceDeduction);
+      var estTax = Math.round(incomeTax(estBase));
+      var estEarned = earnedIncomeTaxCredit(estTax, totalSalary);
+      var estChild = childCredit2026(childCount, 0);
+      var estAnnual = Math.max(0, estTax - estEarned - estChild);
+      var factor = Number(mode) / 100;
+      prepaid = Math.floor(estAnnual * factor / 10) * 10;
+      hasPrepaid = totalSalary > 0;
+      est = { taxBase: estBase, calculatedTax: estTax, earnedCredit: estEarned, childCredit: estChild, annual: estAnnual, factor: factor };
+    }
+
+    var diff = determinedTax - prepaid;               // + 추가 납부 / − 환급
+    var refund = Math.max(0, -diff);
+    var extraPayment = Math.max(0, diff);
+    var settled = totalSalary > 0 && hasPrepaid;
+    var installmentEligible = settled && extraPayment > 100000;
+    var installmentMax = installmentEligible ? Math.floor((extraPayment - 100000) * 0.5 / 10) * 10 : 0;
+
+    return {
+      totalSalary: totalSalary,
+      dependents: dependentsIncl,
+      dependentsEntered: dependentsEntered,
+      childCount: childCount,
+      birthOrder: birthOrder,
+      insuranceAuto: insuranceAuto,
+      pensionInsurance: ins.pension,
+      healthInsurance: ins.health,
+      employmentInsurance: ins.employment,
+      insuranceTotal: ins.total,
+      earnedDeduction: earnedDeduction,
+      earnedIncome: earnedIncome,
+      basicDeduction: basicDeduction,
+      pensionDeduction: pensionDeduction,
+      healthDeduction: healthDeduction,
+      employmentDeduction: employmentDeduction,
+      insuranceDeduction: insuranceDeduction,
+      cardDeduction: cardDeduction,
+      incomeDeductions: incomeDeductions,
+      incomeDeductionsApplied: incomeDeductionsApplied,
+      taxBase: taxBase,
+      calculatedTax: calculatedTax,
+      earnedCredit: earnedCredit,
+      childCredit: childCredit,
+      medicalCredit: medicalCredit,
+      medicalThreshold: med.threshold,
+      medicalEligible: med.totalEligible,
+      medicalType: medicalType,
+      medicalAmount: medicalAmount,
+      rentCredit: rentCredit,
+      rentEligible: rent.eligible,
+      rentRatePct: rent.ratePct,
+      rentAnnual: annualRent,
+      pensionCredit: pensionCredit,
+      pensionEligible: pen.eligible,
+      pensionRatePct: pen.ratePct,
+      pensionPaid: pensionPaid,
+      hometownCredit: hometownCredit,
+      donationCredit: donationCredit,
+      hometownInput: hometownInput,
+      specialDonation: specialDonation,
+      generalDonation: generalDonation,
+      hometownEligible: don.hometownEligible,
+      donationCarryOver: don.carryOver,
+      standardEligible: standardEligible,
+      standardCredit: standardCredit,
+      creditsTotal: creditsTotal,
+      creditApplied: creditApplied,
+      creditUnused: creditUnused,
+      determinedTax: determinedTax,
+      localTax: localTax,
+      prepaidMode: mode,
+      prepaid: prepaid,
+      hasPrepaid: hasPrepaid,
+      prepaidEstimate: est,
+      settled: settled,
+      diff: diff,
+      refund: refund,
+      extraPayment: extraPayment,
+      refundInclLocal: refund + Math.floor(refund * YE2026.localTaxRate),
+      extraInclLocal: extraPayment + Math.floor(extraPayment * YE2026.localTaxRate),
+      installmentEligible: installmentEligible,
+      installmentMax: installmentMax
+    };
+  }
+
   /* ---------------- 노출 ---------------- */
   return {
     RATES: RATES,
@@ -3704,7 +4273,13 @@ var FC = (function () {
     gpaConvert: gpaConvert,
     GPA_SCALES: GPA_SCALES,
     GPA_GRADE_ORDER: GPA_GRADE_ORDER,
-    payslipCheck: payslipCheck
+    payslipCheck: payslipCheck,
+    YE2026: YE2026,
+    childCredit2026: childCredit2026,
+    pensionTax: pensionTax,
+    medicalDeduction: medicalDeduction,
+    donationTax: donationTax,
+    yearendRefund: yearendRefund
   };
 })();
 

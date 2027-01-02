@@ -1031,6 +1031,218 @@ checks.append(("연장수당 10,700×10h×1.5", hr["expected"]["overtimePay"], e
 checks.append(("야간수당 10,700×4h×0.5", hr["expected"]["nightPay"], exp_nt, 0))
 checks.append(("시급 모드 총액", hr["expected"]["gross"], 10700 * 209 + exp_hol + exp_ot + exp_nt, 0))
 
+# 35) 2026년 귀속 연말정산 4종 (파이썬 독립 재계산)
+import math
+
+
+def r0(x):
+    return int(math.floor(x + 0.5))
+
+
+def earned_ded_py(s):
+    if s <= 5000000:
+        d = s * 0.7
+    elif s <= 15000000:
+        d = 3500000 + (s - 5000000) * 0.4
+    elif s <= 45000000:
+        d = 7500000 + (s - 15000000) * 0.15
+    elif s <= 100000000:
+        d = 12000000 + (s - 45000000) * 0.05
+    else:
+        d = 14750000 + (s - 100000000) * 0.02
+    return min(d, 20000000, s)
+
+
+def inc_tax_py(base):
+    brackets = [(14000000, 0.06, 0), (50000000, 0.15, 1260000), (88000000, 0.24, 5760000),
+                (150000000, 0.35, 15440000), (300000000, 0.38, 19940000), (500000000, 0.40, 25940000),
+                (1000000000, 0.42, 35940000), (10 ** 15, 0.45, 65940000)]
+    base = max(0, base)
+    for up, rate, prog in brackets:
+        if base <= up:
+            return base * rate - prog
+    return 0
+
+
+def earned_credit_py(tax, salary):
+    tax = max(0, tax)
+    credit = tax * 0.55 if tax <= 1300000 else 715000 + (tax - 1300000) * 0.3
+    if salary <= 33000000:
+        limit = 740000
+    elif salary <= 70000000:
+        limit = max(660000, 740000 - (salary - 33000000) * 0.008)
+    elif salary <= 120000000:
+        limit = max(500000, 660000 - (salary - 70000000) * 0.5)
+    else:
+        limit = max(200000, 500000 - (salary - 120000000) * 0.5)
+    return r0(min(credit, limit))
+
+
+def child_credit_py(n, birth=0):
+    if n == 1:
+        c = 250000
+    elif n == 2:
+        c = 550000
+    elif n >= 3:
+        c = 550000 + (n - 2) * 400000
+    else:
+        c = 0
+    c += {0: 0, 1: 300000, 2: 500000, 3: 700000}.get(birth, 700000 if birth > 3 else 0)
+    return c
+
+
+def ins2026_py(salary):
+    m = salary / 12
+    if m <= 0:
+        return 0, 0, 0
+    base = min(max(math.floor(m / 1000) * 1000, 410000), 6590000)
+    pension = math.floor(base * 0.0475 / 10) * 10 * 12
+    health = math.floor(m * 0.03595 / 10) * 10
+    if m * 0.0719 < 20160:
+        health = 10080
+    ltc = math.floor(health * (0.009448 / 0.0719))
+    emp = math.floor(m * 0.009 / 10) * 10 * 12
+    return pension, (health + ltc) * 12, emp
+
+
+def medical_py(salary, general=0, special=0, premature=0, infertility=0, reimb=0):
+    th = salary * 0.03
+    g = max(0, general - reimb)
+    reimb2 = max(0, reimb - general)
+    s = max(0, special - reimb2)
+    reimb3 = max(0, reimb2 - special)
+    p = max(0, premature - reimb3)
+    reimb4 = max(0, reimb3 - premature)
+    i = max(0, infertility - reimb4)
+    need = th
+    cut = min(g, need); g -= cut; need -= cut
+    cut = min(s, need); s -= cut; need -= cut
+    cut = min(p, need); p -= cut; need -= cut
+    cut = min(i, need); i -= cut; need -= cut
+    g = min(g, 7000000)
+    credit = math.floor(g * 0.15 + s * 0.15 + p * 0.20 + i * 0.30)
+    return credit, credit + math.floor(credit * 0.10), g + s + p + i
+
+
+def pension_py(salary, savings, irp, isa=0):
+    base = min(min(savings, 6000000) + irp, 9000000)
+    add = min(isa, min(math.floor(isa * 0.10), 3000000))
+    eligible = base + add
+    rate = 0.15 if salary <= 55000000 else 0.12
+    credit = math.floor(eligible * rate)
+    return credit, credit + math.floor(credit * 0.10), eligible
+
+
+def donation_py(salary, hometown=0, disaster=False, special=0, general=0):
+    earned = max(0, salary - earned_ded_py(salary)) if salary > 0 else 0
+    hcap = min(20000000, earned) if salary > 0 else 20000000
+    h = min(hometown, hcap)
+    first = math.floor(min(h, 100000) * 100 / 110)
+    second = r0(min(max(h - 100000, 0), 100000) * 0.40)
+    third = r0(max(h - 200000, 0) * (0.30 if disaster else 0.15))
+    hc = first + second + third
+    sp = min(special, max(earned - h, 0)) if salary > 0 else special
+    glimit = max(earned - h - sp, 0) * 0.30 if salary > 0 else general
+    ge = min(general, glimit)
+    gbase = sp + ge
+    gc = math.floor(min(gbase, 10000000) * 0.15) + math.floor(max(gbase - 10000000, 0) * 0.30)
+    total = hc + gc
+    return total, total + math.floor(total * 0.10)
+
+
+def rent_py2(salary, annual_rent):
+    if salary <= 0 or salary > 80000000 or annual_rent <= 0:
+        return 0
+    rate = 0.17 if salary <= 55000000 else 0.15
+    return math.floor(min(annual_rent, 10000000) * rate)
+
+
+def refund_py(salary, dependents=1, child=0, birth=0, prepaid=0, card=0, rent_annual=0, pension_paid=0,
+              medical=0, medical_type="general", hometown=0, disaster=False, special_don=0, general_don=0,
+              pin=None, hin=None, ein=None):
+    earned_ded = earned_ded_py(salary)
+    earned = max(0, salary - earned_ded)
+    if pin is None and hin is None and ein is None:
+        pin, hin, ein = ins2026_py(salary)
+    basic = 1500000 * (dependents if salary > 0 else 0)
+    ins = pin + hin + ein
+    applied = min(basic + ins + card, earned)
+    tb = max(0, earned - applied)
+    ct = r0(inc_tax_py(tb))
+    ec = earned_credit_py(ct, salary)
+    cc = child_credit_py(child, birth)
+    if medical_type == "general":
+        mc = medical_py(salary, general=medical)[0]
+    elif medical_type == "special":
+        mc = medical_py(salary, special=medical)[0]
+    else:
+        mc = medical_py(salary, infertility=medical)[0]
+    rc = rent_py2(salary, rent_annual)
+    pc = pension_py(salary, pension_paid, 0, 0)[0] if pension_paid > 0 else 0
+    dc = donation_py(salary, hometown, disaster, special_don, general_don)[0]
+    hc = donation_py(salary, hometown, disaster, 0, 0)[0] if hometown > 0 else 0
+    gen_dc = dc - hc
+    std_elig = salary > 0 and (hin + ein) == 0 and (mc + gen_dc) == 0 and rc == 0
+    stdc = 130000 if std_elig else 0
+    credits = ec + cc + mc + gen_dc + stdc + rc + pc + hc
+    applied_c = min(credits, ct)
+    det = max(0, ct - applied_c)
+    return tb, ct, det, applied_c, credits - applied_c
+
+
+for sal, ps, irp, isa in [(50000000, 6000000, 3000000, 0), (60000000, 6000000, 3000000, 30000000),
+                          (40000000, 10000000, 0, 0), (60000000, 6000000, 3000000, 20000000)]:
+    r = js(f"FC.pensionTax({{totalSalary:{sal},pensionSavings:{ps},irp:{irp},isaConversion:{isa}}})")
+    cr, tot, elig = pension_py(sal, ps, irp, isa)
+    checks.append((f"연금계좌 공제대상 {sal}/{ps}/{irp}/{isa}", r["eligible"], elig, 0))
+    checks.append((f"연금계좌 소득세 공제 {sal}/{ps}/{irp}/{isa}", r["credit"], cr, 0))
+    checks.append((f"연금계좌 지방세 포함 절세 {sal}/{ps}/{irp}/{isa}", r["totalSaving"], tot, 0))
+
+for sal, g, s, p, i, reimb in [(40000000, 1500000, 2500000, 0, 0, 0), (50000000, 1000000, 2000000, 0, 0, 0),
+                               (60000000, 0, 1000000, 0, 5000000, 0), (50000000, 10000000, 0, 0, 0, 0),
+                               (30000000, 0, 500000, 2000000, 4000000, 0), (50000000, 3000000, 0, 0, 0, 500000),
+                               (40000000, 2000000, 3000000, 1000000, 1000000, 2500000)]:
+    r = js(f"FC.medicalDeduction({{totalSalary:{sal},general:{g},special:{s},premature:{p},infertility:{i},reimbursement:{reimb}}})")
+    cr, tot, elig = medical_py(sal, g, s, p, i, reimb)
+    checks.append((f"의료비 공제대상 {sal}/{g}/{s}/{p}/{i}/{reimb}", r["totalEligible"], elig, 0))
+    checks.append((f"의료비 세액공제 {sal}/{g}/{s}/{p}/{i}/{reimb}", r["credit"], cr, 0))
+    checks.append((f"의료비 지방세 포함 {sal}/{g}/{s}/{p}/{i}/{reimb}", r["totalSaving"], tot, 0))
+
+for sal, h, dis, sp, ge in [(50000000, 100000, False, 0, 0), (50000000, 200000, False, 0, 0), (50000000, 1000000, False, 0, 0),
+                            (50000000, 1000000, True, 0, 0), (50000000, 20000000, False, 0, 0),
+                            (50000000, 0, False, 5000000, 5000000), (30000000, 0, False, 3000000, 8000000),
+                            (100000000, 0, False, 5000000, 15000000), (50000000, 300000, False, 1000000, 2000000)]:
+    r = js(f"FC.donationTax({{totalSalary:{sal},hometown:{h},disaster:{'true' if dis else 'false'},specialDonation:{sp},generalDonation:{ge}}})")
+    cr, tot = donation_py(sal, h, dis, sp, ge)
+    checks.append((f"기부금 세액공제 {sal}/{h}/{dis}/{sp}/{ge}", r["credit"], cr, 0))
+    checks.append((f"기부금 지방세 포함 {sal}/{h}/{dis}/{sp}/{ge}", r["totalSaving"], tot, 0))
+
+refund_cases = [
+    dict(salary=50000000, dependents=1, child=0, birth=0, prepaid=3000000, card=3000000),
+    dict(salary=50000000, dependents=2, child=2, birth=2, prepaid=2000000),
+    dict(salary=20000000, dependents=1, prepaid=100000, pin=1000000, hin=0, ein=0),
+    dict(salary=30000000, dependents=1, prepaid=50000, rent_annual=6000000, pension_paid=3000000,
+         hometown=200000, special_don=1000000, general_don=1000000),
+    dict(salary=70000000, dependents=1, prepaid=1000000, card=3000000),
+]
+for c in refund_cases:
+    inp = {"totalSalary": c["salary"], "dependents": c.get("dependents", 1), "childCount": c.get("child", 0),
+           "birthOrder": c.get("birth", 0), "prepaidMode": "direct", "prepaid": c.get("prepaid", 0),
+           "cardDeduction": c.get("card", 0), "monthlyRent": c.get("rent_annual", 0),
+           "pensionPaid": c.get("pension_paid", 0), "medicalAmount": c.get("medical", 0),
+           "hometown": c.get("hometown", 0), "specialDonation": c.get("special_don", 0),
+           "generalDonation": c.get("general_don", 0)}
+    if "pin" in c:
+        inp.update({"pensionInsurance": c["pin"], "healthInsurance": c["hin"], "employmentInsurance": c["ein"]})
+    r = js("FC.yearendRefund(" + json.dumps(inp) + ")")
+    tb, ct, det, appc, unused = refund_py(**c)
+    label = f"연말정산 {c['salary']}/{c.get('dependents', 1)}/{c.get('child', 0)}/{c.get('prepaid', 0)}"
+    checks.append((label + " 과세표준", r["taxBase"], tb, 0))
+    checks.append((label + " 산출세액", r["calculatedTax"], ct, 0))
+    checks.append((label + " 세액공제 반영", r["creditApplied"], appc, 0))
+    checks.append((label + " 미반영 공제", r["creditUnused"], unused, 0))
+    checks.append((label + " 결정세액", r["determinedTax"], det, 0))
+
 fails = 0
 for name, actual, expected, tol in checks:
     diff = abs(actual - expected)

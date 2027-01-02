@@ -16,8 +16,8 @@ errors = []
 warnings = []
 
 # 자산( CSS·JS ) 링크의 버전 쿼리(?v=N) — 캐시 불일치 방지용. 버전은 sw.js VERSION 과 같아야 한다.
-EXPECTED_SW_VERSION = "v32"
-EXPECTED_ASSET_Q = "?v=32"
+EXPECTED_SW_VERSION = "v33"
+EXPECTED_ASSET_Q = "?v=33"
 
 
 def unver(s):
@@ -225,7 +225,8 @@ for name in ["index.html", "loan.html", "jeonse.html", "severance.html",
              "rent-deduction.html", "yearend-checklist.html", "overtime-pay.html",
              "subscription-score.html", "electricity-bill.html", "isa-tax-compare.html",
              "severance-irp-compare.html", "car-finance-compare.html", "report.html", "salary-table.html",
-             "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html"]:
+             "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html",
+             "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html"]:
     body = (ROOT / name).read_text(encoding="utf-8")
     if "Google AdSense Slot:" not in body:
         errors.append(f"{name}: AdSense 슬롯 주석 없음")
@@ -257,6 +258,8 @@ PAGE_SCRIPTS = {
     "payslip-check.html": "assets/payslip-check.js", "date-calc.html": "assets/date-calc.js",
     "percent.html": "assets/percent.js", "vat.html": "assets/vat.js",
     "unit-convert.html": "assets/unit-convert.js", "bmi.html": "assets/bmi.js", "gpa.html": "assets/gpa.js",
+    "yearend-refund.html": "assets/yearend-refund.js", "medical-deduction.html": "assets/medical-deduction.js",
+    "donation-tax.html": "assets/donation-tax.js", "pension-tax.html": "assets/pension-tax.js",
 }
 TOOL_SCRIPTS = {"char-counter.html": "assets/char-counter.js", "yearend-checklist.html": "assets/yearend-checklist.js", "report.html": "assets/report.js"}
 for name, script in list(PAGE_SCRIPTS.items()) + list(TOOL_SCRIPTS.items()):
@@ -284,7 +287,8 @@ for script in ["assets/refinance.js", "assets/overseas-stock-tax.js", "assets/du
                "assets/subscription-score.js", "assets/electricity-bill.js", "assets/isa-tax-compare.js",
                "assets/severance-irp-compare.js", "assets/car-finance-compare.js", "assets/report.js",
                "assets/payslip-check.js", "assets/date-calc.js", "assets/percent.js", "assets/vat.js",
-               "assets/unit-convert.js", "assets/bmi.js", "assets/gpa.js"]:
+               "assets/unit-convert.js", "assets/bmi.js", "assets/gpa.js",
+               "assets/yearend-refund.js", "assets/medical-deduction.js", "assets/donation-tax.js", "assets/pension-tax.js"]:
     src = (ROOT / script).read_text(encoding="utf-8")
     for m in re.finditer(r"innerHTML\s*=\s*([^;]+);", src):
         if m.group(1).strip() not in ('""', "''"):
@@ -334,7 +338,8 @@ pwa_pages = ['index.html', 'loan.html', 'jeonse.html', 'severance.html', 'unempl
              'payslip-check.html', 'date-calc.html', 'percent.html', 'vat.html', 'unit-convert.html', 'bmi.html', 'gpa.html',
              'guide-yearend-card.html', 'guide-rent-deduction.html', 'guide-overtime-pay.html', 'guide-subscription-score.html',
              'guide-electricity-bill.html', 'guide-isa-tax.html', 'guide-severance-irp.html', 'guide-car-finance.html',
-             'guide-vat.html', 'guide-payslip-check.html']
+             'guide-vat.html', 'guide-payslip-check.html',
+             'yearend-refund.html', 'medical-deduction.html', 'donation-tax.html', 'pension-tax.html']
 if (ROOT / "manifest.json").exists():
     errors.append("PWA: 개별 manifest.json 이 아직 존재함")
 if not all((ROOT / f).is_file() for f in ["icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]):
@@ -372,7 +377,7 @@ print(f"PWA 검사: 개별 manifest·설치 바 없음 · sw.js {EXPECTED_SW_VER
 index_html = (ROOT / "index.html").read_text(encoding="utf-8")
 CALC_GROUPS = [
     ("🏠 대출·부동산", ["loan.html", "dsr.html", "realestate-tax.html", "subscription-score.html", "electricity-bill.html", "jeonse.html", "refinance.html"]),
-    ("🧾 세금·투자", ["yearend-card.html", "rent-deduction.html", "yearend-checklist.html", "gift-tax.html", "freelance-tax.html", "isa-tax-compare.html", "card.html", "overseas-stock-tax.html", "duty-calc.html"]),
+    ("🧾 세금·투자", ["yearend-card.html", "rent-deduction.html", "yearend-checklist.html", "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html", "gift-tax.html", "freelance-tax.html", "isa-tax-compare.html", "card.html", "overseas-stock-tax.html", "duty-calc.html"]),
     ("💼 급여·직장", ["salary.html", "salary-table.html", "payslip-check.html", "weekly-holiday-pay.html", "severance.html", "unemployment.html", "annual-leave.html", "overtime-pay.html", "severance-irp-compare.html", "report.html"]),
     ("🧮 생활 기본", ["date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html"]),
     ("📝 문서·글쓰기", ["char-counter.html"]),
@@ -459,6 +464,8 @@ PICK_BADGES = {
     "payslip-check.html": ["신규", "2027 반영"], "date-calc.html": ["신규", "인기"],
     "percent.html": ["신규", "인기"], "vat.html": ["신규", "인기"],
     "unit-convert.html": ["신규"], "bmi.html": ["신규"], "gpa.html": ["신규"],
+    "yearend-refund.html": ["신규", "시즌"], "medical-deduction.html": ["신규", "시즌"],
+    "donation-tax.html": ["신규", "시즌"], "pension-tax.html": ["신규", "시즌"],
 }
 PICK_ORDER = ["신규", "인기", "시즌", "2027 반영"]
 PICK_CLASSES = {"신규": "is-new", "인기": "is-pop", "시즌": "is-season", "2027 반영": "is-2027"}
@@ -482,8 +489,8 @@ for cm in re.finditer(r'<a class="calc-card" href="\./([^"]+)"[^>]*>(.*?)</a>', 
         errors.append(f"index.html: {slug} 허용되지 않은 배지 → {got}")
 if 'id="popular-title"' not in index_html:
     errors.append("index.html: 인기 TOP 섹션 누락")
-if len(re.findall(r'<a class="calc-card"', index_html)) != 47:
-    errors.append(f"index.html: 카드 수 {len(re.findall(r'<a class=.calc-card.', index_html))} (인기 12 + 분류 35 = 47 기대)")
+if len(re.findall(r'<a class="calc-card"', index_html)) != 51:
+    errors.append(f"index.html: 카드 수 {len(re.findall(r'<a class=.calc-card.', index_html))} (인기 12 + 분류 39 = 51 기대)")
 print(f"카드 배지: 4종(신규·인기·시즌·2027 반영) · {seen_cards}개 카드 검사 · 인기 TOP 12 섹션 확인")
 
 # 14) 운영자 문의 이메일 (전 페이지 공통 푸터 + 정책 페이지)
@@ -524,7 +531,8 @@ for src_page in ["loan.html", "unemployment.html", "compound.html", "refinance.h
                  "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html",
                  "guide-yearend-card.html", "guide-rent-deduction.html", "guide-overtime-pay.html", "guide-subscription-score.html",
                  "guide-electricity-bill.html", "guide-isa-tax.html", "guide-severance-irp.html", "guide-car-finance.html",
-                 "guide-vat.html", "guide-payslip-check.html"]:
+                 "guide-vat.html", "guide-payslip-check.html",
+                 "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html"]:
     body = (ROOT / src_page).read_text(encoding="utf-8")
     if not any(f'href="https://' in m and any(d in m for d in OFFICIAL) for m in re.findall(r'<a\b[^>]*href="[^"]+"[^>]*>', body)):
         errors.append(f"{src_page}: 공식 출처 외부 링크 누락")
@@ -539,15 +547,15 @@ print("공식 출처 링크 41페이지 · about 예적금 복리 언급 확인"
 #     · 26종 계산기 전부 ≡ 시트로 접근 가능 · compound 제외 · 옛 패밀리 바(modudot-bar) 없음
 NAV_GROUPS = [
     ("🏠 대출 · 부동산", ["loan.html", "dsr.html", "realestate-tax.html", "subscription-score.html", "electricity-bill.html", "jeonse.html", "refinance.html"]),
-    ("🧾 세금 · 투자", ["yearend-card.html", "rent-deduction.html", "yearend-checklist.html", "gift-tax.html", "freelance-tax.html", "isa-tax-compare.html", "card.html", "overseas-stock-tax.html", "duty-calc.html"]),
+    ("🧾 세금 · 투자", ["yearend-card.html", "rent-deduction.html", "yearend-checklist.html", "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html", "gift-tax.html", "freelance-tax.html", "isa-tax-compare.html", "card.html", "overseas-stock-tax.html", "duty-calc.html"]),
     ("💼 급여 · 직장", ["salary.html", "salary-table.html", "payslip-check.html", "weekly-holiday-pay.html", "severance.html", "unemployment.html", "annual-leave.html", "overtime-pay.html", "severance-irp-compare.html", "report.html"]),
     ("🧮 생활 기본", ["date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html"]),
     ("📝 문서 · 글쓰기", ["char-counter.html"]),
     ("🚗 자동차", ["car-finance-compare.html", "car.html"]),
 ]
 NAV_CALCS = [c for _, hrefs in NAV_GROUPS for c in hrefs]
-if len(NAV_CALCS) != 35 or len(set(NAV_CALCS)) != 35:
-    errors.append("NAV_GROUPS: 계산기 35종 구성이 중복/누락")
+if len(NAV_CALCS) != 39 or len(set(NAV_CALCS)) != 39:
+    errors.append("NAV_GROUPS: 계산기 39종 구성이 중복/누락")
 for name in sorted(pages):
     body = (ROOT / name).read_text(encoding="utf-8")
     if 'class="site-nav"' not in body:
@@ -609,8 +617,8 @@ for name in sorted(pages):
         want = [(t, len(hs), hs) for t, hs in NAV_GROUPS]
         if got != want:
             errors.append(f"{name}: 계산기 시트 분류 그룹 구성 불일치 → {got}")
-        if sum(len(g[2] or []) for g in got) != 35:
-            errors.append(f"{name}: 계산기 시트 링크가 35개가 아님")
+        if sum(len(g[2] or []) for g in got) != 39:
+            errors.append(f"{name}: 계산기 시트 링크가 39개가 아님")
         if any(g[1] is not None and g[1] != len(g[2]) for g in got):
             errors.append(f"{name}: 분류별 개수 표시가 링크 수와 다름 → {got}")
     if "compound.html" in nav_hrefs:
@@ -627,7 +635,7 @@ for name in sorted(pages):
         due = {h for g, hs in NAV_GROUPS for h in hs}
         if not due.issubset(set(nav_hrefs)):
             errors.append(f"{name}: 상단 메뉴바에 빠진 계산기 → {sorted(due - set(nav_hrefs))}")
-print("상단 헤더: 전 페이지 1줄 유리 네이비 · [↓ 설치] → 전체 도구 → 가이드 → 소개 → ≡ 시트(계산기 26종 5분류) · ‘계산기 26종’ 버튼 없음 확인")
+print("상단 헤더: 전 페이지 1줄 유리 네이비 · [↓ 설치] → 전체 도구 → 가이드 → 소개 → ≡ 시트(계산기 39종 6분류) · ‘계산기 26종’ 버튼 없음 확인")
 
 # 18) 헤더 CSS — 모두닷 홈 헤더와 같은 토큰(짙은 네이비 유리 · 1px hairline · blur · 60px/54px · 유리 알약)
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -721,7 +729,8 @@ CALC_PAGES = ["dsr.html", "loan.html", "refinance.html", "realestate-tax.html", 
               "rent-deduction.html", "yearend-checklist.html", "overtime-pay.html",
               "subscription-score.html", "electricity-bill.html", "isa-tax-compare.html",
               "severance-irp-compare.html", "car-finance-compare.html", "salary-table.html", "report.html",
-              "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html"]
+              "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html",
+              "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html"]
 for cname in CALC_PAGES:
     body = (ROOT / cname).read_text(encoding="utf-8")
     main = body.split('<main id="main">')[1].split("</main>")[0]
@@ -737,7 +746,7 @@ for cname in CALC_PAGES:
         errors.append(f"{cname}: 상세 해설 아코디언 {n_deep}개 (2~3개여야 함)")
     if not (0 <= pos_summary < pos_chips < pos_first_deep):
         errors.append(f"{cname}: 핵심 요약·칩이 아코디언보다 앞에 있어야 함 ({pos_summary}/{pos_chips}/{pos_first_deep})")
-print("가독성 개선: 모두닷 서비스 3그룹 9개 · 가이드 27편 상단 CTA · 계산기 27종 요약·아코디언·칩 확인")
+print("가독성 개선: 모두닷 서비스 3그룹 9개 · 가이드 27편 상단 CTA · 계산기 39종 요약·아코디언·칩 확인")
 
 # 20) 캐시 불일치 방지: 전 페이지 CSS·JS 링크에 ?v=버전 쿼리 + sw.js 프리캐시 일치 + 카드 배지 CSS 규칙
 core_entries = set(pwa_core)

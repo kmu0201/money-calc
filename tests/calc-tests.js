@@ -1497,6 +1497,120 @@
       ok(r.expected.holidayHours === 8 && r.belowMinimum === false, "주휴시간 " + r.expected.holidayHours);
     });
 
+    /* ---------- 2026년 귀속 연말정산 4종 ---------- */
+    check("자녀세액공제(2026년 귀속): 1명 25만·2명 55만·3명 95만·4명 135만 + 출산·입양 첫째 30만·둘째 50만·셋째 70만", function () {
+      ok(FC.childCredit2026(1, 0) === 250000, "1명");
+      ok(FC.childCredit2026(2, 0) === 550000, "2명");
+      ok(FC.childCredit2026(3, 0) === 950000, "3명");
+      ok(FC.childCredit2026(4, 0) === 1350000, "4명");
+      ok(FC.childCredit2026(0, 1) === 300000 && FC.childCredit2026(0, 2) === 500000 && FC.childCredit2026(0, 3) === 700000, "출산·입양");
+      ok(FC.childCredit2026(1, 3) === 950000, "1명+셋째 출산");
+      ok(FC.childCredit2026(2, 2) === 1050000, "2명+둘째 출산");
+      ok(FC.childCredit2026(0, 0) === 0, "없음");
+    });
+
+    check("연금계좌 세액공제: 총급여 5,000만·연금저축 600만·IRP 300만 → 공제대상 900만·15%·소득세 135만·지방세 포함 148.5만", function () {
+      var r = FC.pensionTax({ totalSalary: 50000000, pensionSavings: 6000000, irp: 3000000 });
+      ok(r.eligible === 9000000 && r.ratePct === 15 && r.credit === 1350000, "공제 " + r.eligible + "/" + r.credit);
+      ok(r.localTax === 135000 && r.totalSaving === 1485000 && r.remaining === 0 && r.full === true, "절세 " + r.totalSaving);
+    });
+
+    check("연금계좌 세액공제: 연금저축만 1,000만 → 600만만 인정(한도 초과 400만) · 남은 300만 채우면 +49.5만 절세", function () {
+      var r = FC.pensionTax({ totalSalary: 40000000, pensionSavings: 10000000 });
+      ok(r.eligible === 6000000 && r.excess === 4000000 && r.remaining === 3000000, "공제 " + r.eligible + "/" + r.remaining);
+      ok(r.credit === 900000 && r.totalSaving === 990000, "15% " + r.totalSaving);
+      ok(r.moreSaving === 495000, "추가 절세 " + r.moreSaving);
+    });
+
+    check("연금계좌 세액공제: 총급여 6,000만(12%) + ISA 전환 3,000만 → 추가 한도 300만, 공제대상 1,200만·소득세 144만", function () {
+      var r = FC.pensionTax({ totalSalary: 60000000, pensionSavings: 6000000, irp: 3000000, isaConversion: 30000000 });
+      ok(r.ratePct === 12 && r.isaAddLimit === 3000000 && r.eligible === 12000000, "공제 " + r.eligible + "/" + r.ratePct);
+      ok(r.credit === 1440000 && r.totalSaving === 1584000 && r.limitTotal === 12000000, "절세 " + r.totalSaving);
+      var small = FC.pensionTax({ totalSalary: 60000000, pensionSavings: 6000000, irp: 3000000, isaConversion: 20000000 });
+      ok(small.isaAddLimit === 2000000 && small.eligible === 11000000 && small.totalSaving === 1452000, "ISA 2,000만 " + small.totalSaving);
+    });
+
+    check("의료비 세액공제: 총급여 4,000만·일반 150만·본인 등 250만 → 문턱 120만 차감 후 280만 × 15% = 42만", function () {
+      var r = FC.medicalDeduction({ totalSalary: 40000000, general: 1500000, special: 2500000 });
+      ok(r.threshold === 1200000 && r.generalEligible === 300000 && r.specialEligible === 2500000, "대상 " + r.generalEligible + "/" + r.specialEligible);
+      ok(r.credit === 420000 && r.totalSaving === 462000, "세액공제 " + r.credit);
+    });
+
+    check("의료비 세액공제: 일반이 문턱에 못 미치면 본인·65세 의료비에서 차감 (총급여 5,000만·일반 100만·본인 200만 → 150만 × 15% = 22.5만)", function () {
+      var r = FC.medicalDeduction({ totalSalary: 50000000, general: 1000000, special: 2000000 });
+      ok(r.cutSpecial === 500000 && r.specialEligible === 1500000 && r.credit === 225000, "차감 " + r.cutSpecial + "/" + r.credit);
+    });
+
+    check("의료비 세액공제: 일반 한도 700만 (총급여 5,000만·일반 1,000만 → 문턱 150만 차감 850만 중 700만 인정 → 105만)", function () {
+      var r = FC.medicalDeduction({ totalSalary: 50000000, general: 10000000 });
+      ok(r.generalAfterThreshold === 8500000 && r.generalEligible === 7000000 && r.generalCapCut === 1500000, "한도 " + r.generalEligible);
+      ok(r.credit === 1050000, "세액공제 " + r.credit);
+    });
+
+    check("의료비 세액공제: 실손보험금 차감·안경 1인 50만·산후조리원 200만·난임 30%·미숙아 20%", function () {
+      var r = FC.medicalDeduction({ totalSalary: 50000000, general: 3000000, glasses: 700000, glassesPersons: 1, postpartum: 3000000, postpartumCount: 1, reimbursement: 500000 });
+      ok(r.glassesCapped === 500000 && r.postpartumCapped === 2000000 && r.generalGross === 5500000, "한도 " + r.generalGross);
+      ok(r.generalAfterReimb === 5000000 && r.generalAfterThreshold === 3500000 && r.credit === 525000, "일반 " + r.credit);
+      var n = FC.medicalDeduction({ totalSalary: 30000000, special: 500000, premature: 2000000, infertility: 4000000 });
+      ok(n.threshold === 900000 && n.cutSpecial === 500000 && n.cutPremature === 400000, "문턱 " + n.cutSpecial + "/" + n.cutPremature);
+      ok(n.prematureEligible === 1600000 && n.infertilityEligible === 4000000, "대상 " + n.prematureEligible + "/" + n.infertilityEligible);
+      ok(n.creditPremature === 320000 && n.creditInfertility === 1200000 && n.credit === 1520000, "세액공제 " + n.credit);
+    });
+
+    check("고향사랑기부금(2026년 개정): 10만 원 → 90,909원·10만~20만 원 40%·200만 원 → 144,000원 수준", function () {
+      var a = FC.donationTax({ totalSalary: 50000000, hometown: 100000 });
+      ok(a.hometownCredit === 90909 && a.localTax === 9090 && a.totalSaving === 99999 && a.returnGift === 30000, "10만 " + a.hometownCredit + "/" + a.totalSaving);
+      var b = FC.donationTax({ totalSalary: 50000000, hometown: 200000 });
+      ok(b.hometownParts.second === 40000 && b.hometownCredit === 130909 && b.totalSaving === 143999 && b.returnGift === 60000, "20만 " + b.hometownCredit);
+      var c = FC.donationTax({ totalSalary: 50000000, hometown: 1000000 });
+      ok(c.hometownCredit === 250909 && c.localTax === 25090 && c.totalSaving === 275999, "100만 " + c.hometownCredit);
+      var d = FC.donationTax({ totalSalary: 50000000, hometown: 1000000, disaster: true });
+      ok(d.hometownCredit === 370909 && d.totalSaving === 407999, "특별재난 " + d.hometownCredit);
+    });
+
+    check("특례·일반 기부금: 1,000만 원 이하 15%·초과 30% · 한도 초과분은 이월 · 결정세액 한도", function () {
+      var r = FC.donationTax({ totalSalary: 50000000, specialDonation: 5000000, generalDonation: 5000000 });
+      ok(r.specialEligible === 5000000 && r.generalEligible === 5000000 && r.generalCredit === 1500000, "10%·15% " + r.generalCredit);
+      ok(r.localTax === 150000 && r.totalSaving === 1650000 && r.carryOver === 0, "절세 " + r.totalSaving);
+      var over = FC.donationTax({ totalSalary: 30000000, specialDonation: 3000000, generalDonation: 8000000 });
+      ok(over.earnedIncome === 20250000 && over.generalLimit === 5175000 && over.generalEligible === 5175000, "한도 " + over.generalLimit);
+      ok(over.generalCredit === 1226250 && over.carryOver === 2825000, "이월 " + over.carryOver);
+      var big = FC.donationTax({ totalSalary: 100000000, specialDonation: 5000000, generalDonation: 15000000 });
+      ok(big.generalBase === 20000000 && big.generalCredit === 4500000, "30% 구간 " + big.generalCredit);
+      var zero = FC.donationTax({ totalSalary: 50000000, hometown: 200000, taxAmount: 0 });
+      ok(zero.taxProvided === true && zero.usableCredit === 0 && zero.excessCredit === 130909, "결정세액 0원");
+    });
+
+    check("연말정산 환급금: 총급여 5,000만·부양가족 1·카드 소득공제 300만·기납부 300만 → 결정세액 2,338,783·환급 661,217", function () {
+      var r = FC.yearendRefund({ totalSalary: 50000000, dependents: 1, prepaidMode: "direct", prepaid: 3000000, cardDeduction: 3000000 });
+      ok(r.insuranceAuto === true && r.earnedDeduction === 12250000 && r.basicDeduction === 1500000, "소득공제 " + r.earnedDeduction);
+      ok(r.pensionInsurance === 2374560 && r.healthInsurance === 2033676 && r.employmentInsurance === 449880, "4대보험 자동추정 " + r.pensionInsurance);
+      ok(r.taxBase === 28391884 && r.calculatedTax === 2998783, "과세표준 " + r.taxBase + "/" + r.calculatedTax);
+      ok(r.earnedCredit === 660000 && r.creditApplied === 660000 && r.determinedTax === 2338783, "세액공제·결정세액 " + r.determinedTax);
+      ok(r.diff === -661217 && r.refund === 661217 && r.extraPayment === 0 && r.localTax === 233878, "환급 " + r.refund);
+      ok(r.refundInclLocal === 727338, "지방세 포함 " + r.refundInclLocal);
+    });
+
+    check("연말정산: 자녀 2명+둘째 출산 → 자녀세액공제 105만 / 추가 납부 10만 원 초과 시 2~4월 분납 한도", function () {
+      var r = FC.yearendRefund({ totalSalary: 50000000, dependents: 2, childCount: 2, birthOrder: 2, prepaidMode: "direct", prepaid: 2000000 });
+      ok(r.childCredit === 1050000 && r.basicDeduction === 3000000 && r.determinedTax === 1513783 && r.refund === 486217, "자녀 " + r.childCredit + "/" + r.refund);
+      var e = FC.yearendRefund({ totalSalary: 50000000, dependents: 1, prepaidMode: "direct", prepaid: 100000 });
+      ok(e.extraPayment === 2688783 && e.diff === 2688783 && e.installmentEligible === true && e.installmentMax === 1294390, "분납 " + e.installmentMax);
+      var small = FC.yearendRefund({ totalSalary: 20000000, dependents: 1, prepaidMode: "direct", prepaid: 100000, pensionInsurance: 1000000 });
+      ok(small.standardEligible === true && small.standardCredit === 130000 && small.determinedTax === 119750, "표준세액공제 " + small.determinedTax);
+      ok(small.installmentEligible === false && small.installmentMax === 0, "분납 대상 아님");
+    });
+
+    check("연말정산: 연금·의료비·월세·고향사랑기부금 공제 + 세액공제는 산출세액 한도", function () {
+      var r = FC.yearendRefund({ totalSalary: 30000000, dependents: 1, prepaidMode: "direct", prepaid: 50000, monthlyRent: 6000000,
+        pensionPaid: 3000000, hometown: 200000, specialDonation: 1000000, generalDonation: 1000000 });
+      ok(r.rentCredit === 1020000 && r.rentRatePct === 17, "월세 " + r.rentCredit);
+      ok(r.pensionCredit === 450000 && r.hometownCredit === 130909 && r.donationCredit === 300000, "연금·기부 " + [r.pensionCredit, r.hometownCredit, r.donationCredit]);
+      ok(r.standardEligible === false && r.determinedTax === 0 && r.creditUnused > 0 && r.refund === 50000, "한도 " + r.creditUnused);
+      var est = FC.yearendRefund({ totalSalary: 50000000, dependents: 1, prepaidMode: "100", cardDeduction: 0 });
+      ok(est.hasPrepaid === true && est.prepaid === 2788780 && est.diff === 3 && est.extraPayment === 3, "간이세액 100% 추정 " + est.prepaid);
+    });
+
     /* ---------- 공통 ---------- */
     check("금액 포맷", function () {
       ok(FC.formatWon(1234567) === "1,234,567", "천단위");

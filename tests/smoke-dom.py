@@ -49,6 +49,10 @@ PAGES = {
     "unit-convert.html": "assets/unit-convert.js",
     "bmi.html": "assets/bmi.js",
     "gpa.html": "assets/gpa.js",
+    "yearend-refund.html": "assets/yearend-refund.js",
+    "medical-deduction.html": "assets/medical-deduction.js",
+    "donation-tax.html": "assets/donation-tax.js",
+    "pension-tax.html": "assets/pension-tax.js",
 }
 
 
@@ -243,6 +247,11 @@ SCENARIO = {
     "gpa.html": {"gpa-credit-1": "3", "gpa-credit-2": "3", "gpa-credit-3": "3", "gpa-credit-4": "2",
                  "gpa-score-1": "92", "gpa-score-2": "85", "gpa-score-3": "78", "gpa-score-4": "74",
                  "gpa-grade-1": "A+", "gpa-grade-2": "A", "gpa-grade-3": "B+", "gpa-grade-4": "B"},
+    "yearend-refund.html": {"total-salary": "50,000,000", "dependents": "1", "child-count": "0",
+                            "prepaid-mode": "direct", "prepaid": "3,000,000", "card-deduction": "3,000,000"},
+    "medical-deduction.html": {"total-salary": "40,000,000", "general": "1,500,000", "special": "2,500,000"},
+    "donation-tax.html": {"total-salary": "50,000,000", "hometown": "1,000,000"},
+    "pension-tax.html": {"total-salary": "50,000,000", "pension-savings": "6,000,000", "irp": "3,000,000"},
 }
 
 
@@ -282,7 +291,9 @@ for page, script in PAGES.items():
                "isa-tax-compare.html": "hero-value", "severance-irp-compare.html": "hero-value",
                "car-finance-compare.html": "hero-value",
                "payslip-check.html": "hero-value", "date-calc.html": "hero-value", "percent.html": "hero-value",
-               "vat.html": "hero-value", "unit-convert.html": "hero-value", "bmi.html": "hero-value", "gpa.html": "hero-value"}[page]
+               "vat.html": "hero-value", "unit-convert.html": "hero-value", "bmi.html": "hero-value", "gpa.html": "hero-value",
+               "yearend-refund.html": "hero-value", "medical-deduction.html": "hero-value",
+               "donation-tax.html": "hero-value", "pension-tax.html": "hero-value"}[page]
     hero_text = json.loads(ctx.eval(f"JSON.stringify((__els[{hero_id!r}]||{{}}).textContent || '')"))
     out["hero"] = hero_text
     if not hero_text.strip():
@@ -309,7 +320,8 @@ for page, script in PAGES.items():
                 "weekly-holiday-pay.html", "annual-leave.html", "char-counter.html", "yearend-card.html",
                 "rent-deduction.html", "overtime-pay.html", "subscription-score.html", "electricity-bill.html",
                 "isa-tax-compare.html", "severance-irp-compare.html", "car-finance-compare.html",
-                "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html"):
+                "payslip-check.html", "date-calc.html", "percent.html", "vat.html", "unit-convert.html", "bmi.html", "gpa.html",
+                "yearend-refund.html", "medical-deduction.html", "donation-tax.html", "pension-tax.html"):
         if out["created"] < 12:
             problems.append(f"결과 표 셀 생성 부족 ({out['created']})")
     if detail_id:
@@ -456,6 +468,23 @@ for page, script in PAGES.items():
     if page == "gpa.html":
         if out["hero"].strip() != "3.82":
             problems.append(f"GPA 기본 예시 이상 ({out['hero']})")
+    if page == "yearend-refund.html":
+        if out["hero"].strip() != "661,217":
+            problems.append(f"연말정산 환급금 기본 예시(총급여 5,000만·기납부 300만) 이상 ({out['hero']})")
+        for sid, expect in [("step-taxbase", "28,391,884"), ("step-calctax", "2,998,783"), ("step-credit", "660,000"),
+                            ("step-determined", "2,338,783"), ("step-diff", "환급 661,217원")]:
+            val = json.loads(ctx.eval(f"JSON.stringify((__els[{sid!r}]||{{}}).textContent || '')"))
+            if val != expect:
+                problems.append(f"{sid} 값 이상 → {val!r} (기대 {expect!r})")
+    if page == "medical-deduction.html":
+        if out["hero"].strip() != "420,000":
+            problems.append(f"의료비 세액공제 기본 예시 이상 ({out['hero']})")
+    if page == "donation-tax.html":
+        if out["hero"].strip() != "250,909":
+            problems.append(f"고향사랑기부금 100만 원 세액공제 이상 ({out['hero']})")
+    if page == "pension-tax.html":
+        if out["hero"].strip() != "1,485,000":
+            problems.append(f"연금저축 600만+IRP 300만 절세액 이상 ({out['hero']})")
 
     results.append((page, out["hero"], len(out["detail"]), len(out["schedule"])))
     if problems:
@@ -508,6 +537,10 @@ BLANK_EXPECT = {
     "unit-convert.html": "값을 입력해 주세요",
     "bmi.html": "키와 체중을 입력해 주세요",
     "gpa.html": "과목 성적을 입력해 주세요",
+    "yearend-refund.html": "총급여를 입력해 주세요",
+    "medical-deduction.html": "총급여와 의료비를 입력해 주세요",
+    "donation-tax.html": "고향사랑기부금이나 기부금을 입력해 주세요",
+    "pension-tax.html": "총급여와 납입액을 입력해 주세요",
 }
 blank_fail = []
 for page, script in PAGES.items():
@@ -538,8 +571,8 @@ def s_query(q):
 
 total_items = json.loads(sctx.eval("JSON.stringify(CalcSearch.ITEMS.length)"))
 search_fail = []
-if total_items != 61:
-    search_fail.append(f"검색 항목 수 {total_items} (35 계산기 + 26 가이드 = 61 기대)")
+if total_items != 65:
+    search_fail.append(f"검색 항목 수 {total_items} (39 계산기 + 26 가이드 = 65 기대)")
 if any("compound" in h for h in json.loads(sctx.eval("JSON.stringify(CalcSearch.ITEMS.map(function(i){return i.href;}))"))):
     search_fail.append("제외 대상 compound 가 검색 목록에 있음")
 cases = [
@@ -581,6 +614,10 @@ cases = [
     ("평수", "./unit-convert.html"), ("평수 계산기", "./unit-convert.html"), ("단위 변환", "./unit-convert.html"), ("CBM", "./unit-convert.html"),
     ("BMI", "./bmi.html"), ("BMI 계산기", "./bmi.html"), ("기초대사량", "./bmi.html"), ("TDEE", "./bmi.html"),
     ("학점 계산기", "./gpa.html"), ("GPA", "./gpa.html"), ("학점 환산", "./gpa.html"), ("4.5 만점", "./gpa.html"),
+    ("연말정산 환급금", "./yearend-refund.html"), ("13월의 월급", "./yearend-refund.html"), ("차감징수세액", "./yearend-refund.html"),
+    ("의료비 세액공제", "./medical-deduction.html"), ("실손의료보험금", "./medical-deduction.html"), ("난임시술비", "./medical-deduction.html"),
+    ("고향사랑기부금", "./donation-tax.html"), ("답례품", "./donation-tax.html"), ("특례기부금", "./donation-tax.html"),
+    ("연금저축 세액공제", "./pension-tax.html"), ("연금저축", "./pension-tax.html"), ("ISA 만기 전환", "./pension-tax.html"),
 ]
 for q, expected in cases:
     got = s_query(q)
