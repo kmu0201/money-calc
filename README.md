@@ -9,7 +9,7 @@
 ## 구성
 
 ```
-index.html            메인 허브 (인기 TOP 12 + 계산기 39종 카테고리별 목록·검색량 순 + 배지 + 통합 검색창 + FAQPage JSON-LD)
+index.html            메인 허브 (인기 TOP 12 + 계산기 40종 카테고리별 목록·검색량 순 + 배지 + 통합 검색창 + FAQPage JSON-LD)
 dsr.html              스트레스 DSR · 주담대 한도 (2026 하반기~2027 상반기 가산금리)
 loan.html             대출 이자 · 중도상환수수료
 refinance.html        대환(갈아타기) 손익분기 · 중도상환수수료 일할
